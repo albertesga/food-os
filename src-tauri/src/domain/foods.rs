@@ -144,6 +144,9 @@ pub struct Intolerance {
     pub food_id: Option<String>,
     pub label: Option<String>,
     pub severity: Severity,
+    /// Estricta: bloquea como una exclusión. Si no, solo avisa (comportamiento de la Fase 1).
+    #[serde(default)]
+    pub strict: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -236,8 +239,16 @@ pub struct Food {
 #[serde(rename_all = "snake_case")]
 pub enum BlockKind {
     Allergy,
+    /// Registro sin alérgenos/origen revisados con restricciones que dependen de ellos.
+    UnverifiedData,
+    Intolerance,
+    Medical,
+    /// Patrón dietético (vegano, vegetariano…), una restricción religiosa o ética.
     Pattern,
+    ReligiousEthical,
+    /// Exclusión personal.
     Exclusion,
+    Temporary,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -263,158 +274,11 @@ pub struct FoodStatus {
     pub warnings: Vec<IntoleranceWarning>,
 }
 
-/// Regla única de alimentos permitidos. Toda recomendación futura MUST usarla.
-pub fn evaluate_food(food: &Food, r: &Restrictions, personally_excluded: bool) -> FoodStatus {
-    let mut blocks = Vec::new();
-    for a in &food.allergens {
-        if r.allergies.allergens.contains(a) {
-            blocks.push(Block {
-                kind: BlockKind::Allergy,
-                message: format!("Contiene {} (alergia)", a.label_es()),
-            });
-        }
-    }
-    if r.allergies.food_ids.iter().any(|f| f == &food.id) {
-        blocks.push(Block {
-            kind: BlockKind::Allergy,
-            message: format!("Alergia declarada a {}", food.name.to_lowercase()),
-        });
-    }
-    let allergy_blocked = !blocks.is_empty();
-    if !r.pattern.pattern.allows(food.origin) {
-        blocks.push(Block {
-            kind: BlockKind::Pattern,
-            message: format!("No compatible con patrón {}", r.pattern.pattern.label_es()),
-        });
-    }
-    if personally_excluded {
-        blocks.push(Block {
-            kind: BlockKind::Exclusion,
-            message: "Excluido por preferencia personal".into(),
-        });
-    }
-    let mut warnings = Vec::new();
-    for it in &r.intolerances {
-        let hit = it.allergen.is_some_and(|a| food.allergens.contains(&a))
-            || it.food_id.as_deref() == Some(food.id.as_str());
-        if hit {
-            let what = it
-                .allergen
-                .map(|a| a.label_es().to_string())
-                .unwrap_or_else(|| food.name.to_lowercase());
-            let sev = match it.severity {
-                Severity::Mild => "leve",
-                Severity::Moderate => "moderada",
-                Severity::Severe => "grave",
-            };
-            warnings.push(IntoleranceWarning {
-                severity: it.severity,
-                message: format!("Intolerancia {sev} a {what}"),
-            });
-        }
-    }
-    FoodStatus {
-        allowed: blocks.is_empty(),
-        allergy_blocked,
-        blocks,
-        warnings,
-    }
-}
-
-/// Una alergia impide valorar el alimento como encanta, gusta o neutral.
-pub fn check_preference_allowed(
-    food: &Food,
-    status: &FoodStatus,
-    level: PreferenceLevel,
-) -> AppResult<()> {
-    if status.allergy_blocked
-        && matches!(
-            level,
-            PreferenceLevel::Love | PreferenceLevel::Like | PreferenceLevel::Neutral
-        )
-    {
-        let why = status
-            .blocks
-            .iter()
-            .find(|b| b.kind == BlockKind::Allergy)
-            .map(|b| b.message.clone())
-            .unwrap_or_default();
-        return Err(AppError::validation(
-            format!("food.{}", food.id),
-            format!("{}: {why}. No se puede marcar como preferido.", food.name),
-        ));
-    }
-    Ok(())
-}
+// La regla única de alimentos permitidos vive en `domain::preferences::evaluate` (Fase 5).
 
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn food(id: &str, origin: Origin, allergens: &[Allergen]) -> Food {
-        Food {
-            id: id.into(),
-            name: id.into(),
-            category: "x".into(),
-            culinary_role: "protein".into(),
-            origin,
-            emoji: "🍽".into(),
-            allergens: allergens.to_vec(),
-        }
-    }
-
-    fn with_allergy(a: &[Allergen]) -> Restrictions {
-        let mut r = Restrictions::default();
-        r.allergies.allergens = a.to_vec();
-        r
-    }
-
-    #[test]
-    fn alergia_bloquea_con_aviso() {
-        let r = with_allergy(&[Allergen::TreeNuts]);
-        let s = evaluate_food(
-            &food("walnuts", Origin::Plant, &[Allergen::TreeNuts]),
-            &r,
-            false,
-        );
-        assert!(!s.allowed && s.allergy_blocked);
-        assert_eq!(s.blocks[0].message, "Contiene frutos de cáscara (alergia)");
-    }
-
-    #[test]
-    fn alergia_impide_favorito_pero_no_excluir() {
-        let r = with_allergy(&[Allergen::TreeNuts]);
-        let f = food("walnuts", Origin::Plant, &[Allergen::TreeNuts]);
-        let s = evaluate_food(&f, &r, false);
-        assert!(check_preference_allowed(&f, &s, PreferenceLevel::Love).is_err());
-        assert!(check_preference_allowed(&f, &s, PreferenceLevel::Neutral).is_err());
-        assert!(check_preference_allowed(&f, &s, PreferenceLevel::Exclude).is_ok());
-    }
-
-    #[test]
-    fn alergia_a_alimento_concreto() {
-        let mut r = Restrictions::default();
-        r.allergies.food_ids = vec!["kiwi".into()];
-        assert!(evaluate_food(&food("kiwi", Origin::Plant, &[]), &r, false).allergy_blocked);
-    }
-
-    #[test]
-    fn intolerancia_avisa_sin_bloquear() {
-        let mut r = Restrictions::default();
-        r.intolerances.push(Intolerance {
-            allergen: Some(Allergen::Milk),
-            food_id: None,
-            label: None,
-            severity: Severity::Mild,
-        });
-        let s = evaluate_food(
-            &food("plain-yogurt", Origin::Dairy, &[Allergen::Milk]),
-            &r,
-            false,
-        );
-        assert!(s.allowed);
-        assert_eq!(s.warnings[0].message, "Intolerancia leve a leche");
-    }
 
     #[test]
     fn patrones() {
@@ -434,33 +298,6 @@ mod tests {
     }
 
     #[test]
-    fn varios_motivos() {
-        let mut r = with_allergy(&[Allergen::Milk]);
-        r.pattern.pattern = DietaryPattern::Vegan;
-        let s = evaluate_food(
-            &food("fresh-cheese", Origin::Dairy, &[Allergen::Milk]),
-            &r,
-            true,
-        );
-        let kinds: Vec<_> = s.blocks.iter().map(|b| b.kind).collect();
-        assert_eq!(
-            kinds,
-            vec![BlockKind::Allergy, BlockKind::Pattern, BlockKind::Exclusion]
-        );
-        assert!(s.blocks[1].message.contains("vegano"));
-    }
-
-    #[test]
-    fn exclusion_personal_no_es_alergia() {
-        let s = evaluate_food(
-            &food("prawns", Origin::FishSeafood, &[Allergen::Crustaceans]),
-            &Restrictions::default(),
-            true,
-        );
-        assert!(!s.allowed && !s.allergy_blocked);
-    }
-
-    #[test]
     fn validacion_intolerancias_y_patron() {
         let mut r = Restrictions::default();
         r.intolerances.push(Intolerance {
@@ -468,6 +305,7 @@ mod tests {
             food_id: Some("milk".into()),
             label: None,
             severity: Severity::Mild,
+            strict: false,
         });
         assert!(r.clone().validated().is_err());
         r.intolerances.clear();

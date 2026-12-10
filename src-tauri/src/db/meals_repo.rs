@@ -14,6 +14,7 @@ use crate::domain::composition::enum_parse;
 use crate::domain::engine::food::CulinaryRole;
 use crate::domain::engine::meal::{calculate_meal, MealResult};
 use crate::domain::engine::quantity::QuantityInput;
+use crate::domain::preferences::learning::EventKind;
 use crate::error::{AppError, AppResult};
 
 pub const MAX_NAME: usize = 120;
@@ -290,6 +291,14 @@ pub fn save_meal(conn: &mut Connection, input: SaveMealInput) -> AppResult<MealD
     let tags = clean_tags(&input.tags)?;
     input.draft.validate()?;
     require_ingredients(&input.draft)?;
+    // Fase 5: las exclusiones estrictas se aplican en el backend, no solo en la UI.
+    let ids: Vec<&str> = input
+        .draft
+        .ingredients
+        .iter()
+        .map(|i| i.food_id.as_str())
+        .collect();
+    super::preferences_repo::ensure_allowed(conn, &ids)?;
     let at = now(conn)?;
     let tx = conn.transaction()?;
     let id = match input.meal_id {
@@ -312,6 +321,7 @@ pub fn save_meal(conn: &mut Connection, input: SaveMealInput) -> AppResult<MealD
     insert_version(&tx, id, &input.draft, &at)?;
     write_tags(&tx, id, &tags)?;
     tx.commit()?;
+    super::preferences_repo::record_meal_event(conn, EventKind::MealSaved, id)?;
     get_meal(conn, id, None)
 }
 
@@ -615,7 +625,14 @@ pub fn duplicate_meal(conn: &mut Connection, id: i64) -> AppResult<MealDetail> {
     insert_version(&tx, new_id, &src.version.draft, &at)?;
     write_tags(&tx, new_id, &src.tags)?;
     tx.commit()?;
+    super::preferences_repo::record_meal_event(conn, EventKind::MealRepeated, new_id)?;
     get_meal(conn, new_id, None)
+}
+
+/// «No me gustó»: alimenta el aprendizaje (si está activado). No modifica la comida.
+pub fn mark_disliked(conn: &mut Connection, id: i64) -> AppResult<()> {
+    require_meal(conn, id)?;
+    super::preferences_repo::record_meal_event(conn, EventKind::MealDisliked, id)
 }
 
 pub fn rename_meal(conn: &Connection, id: i64, name: &str) -> AppResult<MealDetail> {

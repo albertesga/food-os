@@ -2,6 +2,7 @@
 pub mod calc_repo;
 pub mod foods_repo;
 pub mod meals_repo;
+pub mod preferences_repo;
 pub mod repo;
 
 use rusqlite::Connection;
@@ -26,6 +27,10 @@ const MIGRATIONS: &[(&str, &str)] = &[
     (
         "0004_meals",
         include_str!("../../migrations/0004_meals.sql"),
+    ),
+    (
+        "0005_food_preferences",
+        include_str!("../../migrations/0005_food_preferences.sql"),
     ),
 ];
 
@@ -224,7 +229,7 @@ mod tests {
         assert_eq!((concepts, without_norm), (before.len() as i64, 0));
         let kept: i64 = c
             .query_row(
-                "SELECT (SELECT COUNT(*) FROM food_preference) + (SELECT COUNT(*) FROM food_exclusion) + (SELECT COUNT(*) FROM food_allergy)",
+                "SELECT (SELECT COUNT(*) FROM food_preference) + (SELECT COUNT(*) FROM exclusion_rule) + (SELECT COUNT(*) FROM food_allergy)",
                 [],
                 |r| r.get(0),
             )
@@ -235,5 +240,60 @@ mod tests {
             .query_row("SELECT COUNT(*) FROM food_nutrient", [], |r| r.get(0))
             .unwrap();
         assert_eq!(nutrients, 0);
+    }
+
+    #[test]
+    fn migracion_0005_conserva_preferencias_exclusiones_y_favoritos() {
+        let mut c = Connection::open_in_memory().unwrap();
+        c.execute_batch("PRAGMA foreign_keys = ON;").unwrap();
+        let tx = c.transaction().unwrap();
+        for (_, sql) in &MIGRATIONS[..4] {
+            tx.execute_batch(sql).unwrap();
+        }
+        tx.pragma_update(None, "user_version", 4).unwrap();
+        tx.commit().unwrap();
+        c.execute_batch(
+            "INSERT INTO food_preference VALUES ('salmon', 'love', '2026-12-10T00:00:00Z');
+             INSERT INTO food_preference VALUES ('lentils', 'dislike', '2026-12-10T00:00:00Z');
+             INSERT INTO food_exclusion (food_id, updated_at) VALUES ('beef-liver', '2026-12-10T00:00:00Z');
+             INSERT INTO food_favorite VALUES ('lentils', '2026-12-10T00:00:00Z');
+             INSERT INTO food_favorite VALUES ('quinoa', '2026-12-10T00:00:00Z');
+             INSERT INTO food_favorite VALUES ('beef-liver', '2026-12-10T00:00:00Z');
+             INSERT INTO food_intolerance (allergen, severity) VALUES ('milk', 'mild');",
+        )
+        .unwrap();
+        migrate(&mut c).unwrap();
+        let level = |id: &str| -> Option<String> {
+            c.query_row(
+                "SELECT level FROM food_preference WHERE food_id = ?1",
+                [id],
+                |r| r.get(0),
+            )
+            .ok()
+        };
+        assert_eq!(level("salmon").as_deref(), Some("love"));
+        assert_eq!(level("lentils").as_deref(), Some("dislike"));
+        assert_eq!(level("quinoa").as_deref(), Some("love"));
+        assert_eq!(level("beef-liver"), None);
+        let excl: Vec<(String, String, String)> = c
+            .prepare("SELECT kind, scope, scope_value FROM exclusion_rule")
+            .unwrap()
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
+            .unwrap()
+            .collect::<Result<_, _>>()
+            .unwrap();
+        assert_eq!(
+            excl,
+            vec![("personal".into(), "food".into(), "beef-liver".into())]
+        );
+        let strict: i64 = c
+            .query_row("SELECT strict FROM food_intolerance", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(strict, 0);
+        let prefs = repo::get_preferences(&c).unwrap();
+        assert_eq!(
+            prefs.get("beef-liver"),
+            Some(&crate::domain::foods::PreferenceLevel::Exclude)
+        );
     }
 }

@@ -334,7 +334,9 @@ pub fn get_preferences(conn: &Connection) -> AppResult<HashMap<String, Preferenc
 }
 
 pub fn get_exclusions(conn: &Connection) -> AppResult<HashSet<String>> {
-    let mut st = conn.prepare("SELECT food_id FROM food_exclusion")?;
+    let mut st = conn.prepare(
+        "SELECT scope_value FROM exclusion_rule WHERE kind = 'personal' AND scope = 'food'",
+    )?;
     let set = st
         .query_map([], |r| r.get::<_, String>(0))?
         .collect::<Result<_, _>>()?;
@@ -344,11 +346,15 @@ pub fn get_exclusions(conn: &Connection) -> AppResult<HashSet<String>> {
 pub fn set_preference(tx: &Transaction, food_id: &str, level: PreferenceLevel) -> AppResult<()> {
     let ts = now(tx)?;
     tx.execute("DELETE FROM food_preference WHERE food_id = ?1", [food_id])?;
-    tx.execute("DELETE FROM food_exclusion WHERE food_id = ?1", [food_id])?;
+    tx.execute(
+        "DELETE FROM exclusion_rule WHERE kind = 'personal' AND scope = 'food' AND scope_value = ?1",
+        [food_id],
+    )?;
     match level {
+        // «Excluido» es una exclusión estricta de tipo personal (Fase 5), no una preferencia blanda.
         PreferenceLevel::Exclude => {
             tx.execute(
-                "INSERT INTO food_exclusion (food_id, reason, updated_at) VALUES (?1, 'personal', ?2)",
+                "INSERT INTO exclusion_rule (kind, scope, scope_value, created_at) VALUES ('personal', 'food', ?1, ?2)",
                 params![food_id, ts],
             )?;
         }
@@ -383,8 +389,9 @@ pub fn get_restrictions(conn: &Connection) -> AppResult<Restrictions> {
             _ => {}
         }
     }
-    let mut st = conn
-        .prepare("SELECT allergen, food_id, label, severity FROM food_intolerance ORDER BY id")?;
+    let mut st = conn.prepare(
+        "SELECT allergen, food_id, label, severity, strict FROM food_intolerance ORDER BY id",
+    )?;
     let intolerances = st
         .query_map([], |r| {
             Ok(Intolerance {
@@ -394,6 +401,7 @@ pub fn get_restrictions(conn: &Connection) -> AppResult<Restrictions> {
                 food_id: r.get(1)?,
                 label: r.get(2)?,
                 severity: e(r.get(3)?)?,
+                strict: r.get(4)?,
             })
         })?
         .collect::<Result<_, _>>()?;
@@ -449,8 +457,8 @@ pub fn save_restrictions(tx: &Transaction, r: &Restrictions) -> AppResult<()> {
     tx.execute("DELETE FROM food_intolerance", [])?;
     for i in &r.intolerances {
         tx.execute(
-            "INSERT INTO food_intolerance (allergen, food_id, label, severity) VALUES (?1, ?2, ?3, ?4)",
-            params![i.allergen.map(|a| a.as_str()), i.food_id, i.label, s(i.severity)],
+            "INSERT INTO food_intolerance (allergen, food_id, label, severity, strict) VALUES (?1, ?2, ?3, ?4, ?5)",
+            params![i.allergen.map(|a| a.as_str()), i.food_id, i.label, s(i.severity), i.strict],
         )?;
     }
     tx.execute(

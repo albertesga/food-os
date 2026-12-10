@@ -31,9 +31,9 @@
 - `evaluate_food` se amplía (misma firma conceptual: una sola regla) y devuelve `strict_blocks` con tipo y motivo. Estricta siempre gana: un alimento con exclusión estricta nunca aparece como candidato, ni aunque tenga «Favorito».
 - Aplicación en backend: `evaluate_meal` marca violaciones; `save_meal` y la añadidura desde la biblioteca las rechazan con `AppError::validation`. Las comidas guardadas antes no se modifican; al abrirlas se avisa.
 
-### D3. Registros sin alérgenos/origen conocidos — **pendiente de decisión de Tito**
+### D3. Registros sin alérgenos/origen conocidos — **decidido: opción A (Tito, 2026-12-10)**
 Efectivos = propios ∪ concepto vinculado ∪ revisión del usuario (`food_restriction_review(food_id, origin, allergens_json, reviewed_at)`). Sugerencia para revisar (prerrellenada, el usuario confirma): concepto vinculado + mapeo fijo de grupos USDA a origen (p. ej., «Finfish and Shellfish Products» → pescado/marisco, «Dairy and Egg Products» → lácteo/huevo). La sugerencia por grupo solo puede **añadir** bloqueos, nunca quitarlos.
-- **Opción A (recomendada)**: si el usuario tiene alergias o patrón que dependan de esos datos, un registro sin revisar queda bloqueado («sin datos de alérgenos verificados») hasta que lo revise. Revisión masiva en el gestor. Usuarios sin alergias ni patrón no se ven afectados.
+- **Opción A (elegida)**: si el usuario tiene alergias o patrón que dependan de esos datos, un registro sin revisar queda bloqueado («sin datos de alérgenos verificados») hasta que lo revise. Revisión masiva en el gestor. Usuarios sin alergias ni patrón no se ven afectados.
 - **Opción B**: se permite con aviso destacado y solo se bloquea lo sospechoso por grupo. Menos fricción, pero no garantiza «las exclusiones estrictas nunca se violan».
 
 ### D4. Sustituciones

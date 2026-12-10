@@ -832,7 +832,7 @@ const SUMMARY_JOINS: &str = "
   LEFT JOIN food_nutrient nct ON nct.food_id = f.id AND nct.nutrient_code = 'carbohydrate_total'
   JOIN food_source s ON s.id = f.source_id
   LEFT JOIN food_group g ON g.id = f.food_group_id
-  LEFT JOIN food_favorite fav ON fav.food_id = f.id";
+  LEFT JOIN food_preference fav ON fav.food_id = f.id AND fav.level = 'love'";
 
 const CARB: &str = "COALESCE(nca.value, ncl.value, nct.value)";
 
@@ -958,7 +958,7 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchPage> {
             FILTER_JOINS
         },
         if q.favorites_only {
-            "LEFT JOIN food_favorite fav ON fav.food_id = f.id"
+            "LEFT JOIN food_preference fav ON fav.food_id = f.id AND fav.level = 'love'"
         } else {
             ""
         }
@@ -1430,15 +1430,25 @@ pub fn correct(conn: &mut Connection, id: &str, input: CustomFoodInput) -> AppRe
     get_food(conn, &new_id)
 }
 
+/// Estrella de favorito = preferencia «Favorito» (Fase 5). Quitarla deja el alimento en neutral.
 pub fn set_favorite(conn: &Connection, id: &str, favorite: bool) -> AppResult<bool> {
     kind_of(conn, id)?;
     if favorite {
+        super::preferences_repo::check_levels_allowed(
+            conn,
+            &[id.to_string()],
+            crate::domain::foods::PreferenceLevel::Love,
+        )?;
         conn.execute(
-            "INSERT OR IGNORE INTO food_favorite (food_id, created_at) VALUES (?1, ?2)",
+            "INSERT INTO food_preference (food_id, level, updated_at) VALUES (?1, 'love', ?2)
+             ON CONFLICT (food_id) DO UPDATE SET level = 'love', updated_at = excluded.updated_at",
             params![id, now(conn)?],
         )?;
     } else {
-        conn.execute("DELETE FROM food_favorite WHERE food_id = ?1", [id])?;
+        conn.execute(
+            "DELETE FROM food_preference WHERE food_id = ?1 AND level = 'love'",
+            [id],
+        )?;
     }
     Ok(favorite)
 }
