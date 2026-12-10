@@ -183,6 +183,19 @@ describe('constructor de platos', () => {
   });
 });
 
+describe('biblioteca', () => {
+  beforeEach(() => useBuilder.getState().reset());
+  it('avisa mientras hay una importación de alimentos en curso', async () => {
+    setup(<MealBuilderPage />, (cmd) => {
+      if (cmd === 'get_onboarding_state') return completeState;
+      if (cmd === 'list_import_jobs') return [{ id: 1, sourceId: 'usda-fdc-sr-legacy', status: 'running' }];
+      if (cmd === 'search_foods') return { items: [], hasMore: false };
+      return [];
+    });
+    expect(await screen.findByText(/Importando la base de alimentos USDA/)).toBeInTheDocument();
+  });
+});
+
 describe('ilustración y roles', () => {
   const items = [
     { key: 'a', foodId: 'x:1', name: 'Rice, white, cooked', role: 'carbohydrate' as const, grams: 160 },

@@ -253,6 +253,53 @@ pub async fn import_food_file(
     start(&state, spec, format, Input::File(path)).map(Some)
 }
 
+/// Datasets que se importan solos en el primer arranque (CC0). FNDDS queda para importar a mano.
+pub const FIRST_RUN: [&str; 2] = ["usda-foundation-2026-10", "usda-sr-legacy-2018-04"];
+
+/// Importa `datasets` uno tras otro si la base no tiene ningún trabajo de importación (primer
+/// arranque). Devuelve los trabajos creados; vacío si no tocaba. No reintenta fallos.
+pub fn first_run_import(conn: &rusqlite::Connection, datasets: &[&str]) -> AppResult<Vec<i64>> {
+    let jobs: i64 = conn.query_row("SELECT COUNT(*) FROM food_import_job", [], |r| r.get(0))?;
+    if jobs > 0 {
+        return Ok(vec![]);
+    }
+    let mut created = Vec::new();
+    for id in datasets {
+        let d = bundled::find(id)?;
+        let job = foods_repo::create_job(
+            conn,
+            &ImportSpec {
+                source_id: d.source_id.into(),
+                format: ImportFormat::UsdaFdcJson.label().into(),
+                file_name: d.file_name.into(),
+                conflict_policy: ConflictPolicy::Skip,
+                // Dominio público (CC0): no hay condiciones que aceptar.
+                license_accepted: true,
+            },
+        )?;
+        created.push(job);
+        let read = |sink: &mut import::Sink| {
+            bundled::with_reader(d, |r| import::read(ImportFormat::UsdaFdcJson, r, sink))
+        };
+        if let Err(e) = foods_repo::run_import(conn, job, ConflictPolicy::Skip, read) {
+            let _ = conn.execute(
+                "UPDATE food_import_job SET status = 'failed', failure = ?1, finished_at = strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE id = ?2 AND status = 'running'",
+                rusqlite::params![e.to_string(), job],
+            );
+        }
+    }
+    Ok(created)
+}
+
+/// Lanza `first_run_import` en segundo plano con su propia conexión.
+pub fn spawn_first_run_import(path: PathBuf) {
+    std::thread::spawn(move || {
+        if let Ok(conn) = crate::db::open(&path) {
+            let _ = first_run_import(&conn, &FIRST_RUN);
+        }
+    });
+}
+
 #[tauri::command]
 pub async fn import_bundled_dataset(
     state: State<'_, AppState>,
@@ -269,4 +316,41 @@ pub async fn import_bundled_dataset(
         license_accepted,
     };
     start(&state, spec, ImportFormat::UsdaFdcJson, Input::Bundled(d))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::db::open_in_memory;
+
+    #[test]
+    fn primer_arranque_importa_una_sola_vez() {
+        let c = open_in_memory();
+        let jobs = first_run_import(&c, &["usda-foundation-2026-10"]).unwrap();
+        assert_eq!(jobs.len(), 1);
+        let job = foods_repo::get_job(&c, jobs[0]).unwrap();
+        assert_eq!(job.status, "completed", "{job:?}");
+        assert!(job.imported > 300, "{job:?}");
+        let page = foods_repo::search(
+            &c,
+            &SearchQuery {
+                text: Some("broccoli".into()),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        assert!(!page.items.is_empty());
+        // Arranques posteriores: no se repite.
+        assert!(first_run_import(&c, &["usda-foundation-2026-10"])
+            .unwrap()
+            .is_empty());
+        assert_eq!(
+            FIRST_RUN
+                .iter()
+                .map(|id| bundled::find(id).is_ok())
+                .filter(|x| *x)
+                .count(),
+            2
+        );
+    }
 }

@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useEffect, useRef, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useDraggable } from '@dnd-kit/core';
-import { Clock, GripVertical, Plus, Search, SlidersHorizontal, Star } from 'lucide-react';
+import { Clock, GripVertical, Loader2, Plus, Search, SlidersHorizontal, Star } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { fmt, foodApi, PREP_STATES, type FoodSummary, type PreparationState, type SearchQuery } from '@/lib/foodDb';
 import { errorMessage } from '@/lib/ipc';
@@ -56,6 +56,20 @@ export function FoodLibrary({ onAdd }: { onAdd: (f: FoodSummary) => void }) {
   const [highProtein, setHighProtein] = useState(false);
   const [highFiber, setHighFiber] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
+  const qc = useQueryClient();
+  // Importación en curso (p. ej., la del primer arranque): aviso y refresco al terminar.
+  const jobs = useQuery({
+    queryKey: fk.jobs,
+    queryFn: foodApi.jobs,
+    staleTime: 0,
+    refetchInterval: (q) => (q.state.data?.some((j) => j.status === 'running') ? 2000 : false),
+  });
+  const importing = jobs.data?.filter((j) => j.status === 'running') ?? [];
+  const wasImporting = useRef(false);
+  useEffect(() => {
+    if (wasImporting.current && importing.length === 0) void qc.invalidateQueries({ queryKey: fk.all });
+    wasImporting.current = importing.length > 0;
+  }, [importing.length, qc]);
   const groups = useQuery({ queryKey: fk.groups, queryFn: foodApi.groups });
   const sources = useQuery(sourcesQuery);
 
@@ -148,6 +162,11 @@ export function FoodLibrary({ onAdd }: { onAdd: (f: FoodSummary) => void }) {
             </div>
           )}
         </>
+      )}
+      {importing.length > 0 && (
+        <p role="status" className="flex items-center gap-2 rounded-xl bg-brand-soft px-3 py-2 text-xs text-brand">
+          <Loader2 className="size-3.5 animate-spin" /> Importando la base de alimentos USDA (dominio público)… La lista se actualiza al terminar.
+        </p>
       )}
       <div className="min-h-0 flex-1 overflow-y-auto">
         {list.error ? (

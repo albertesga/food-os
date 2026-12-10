@@ -11,6 +11,8 @@ Estado: implementada. Especificación en `openspec/specs/` (meal-builder, plate-
 - **Ilustración**: SVG generado por render (sin fotos): contenedor por formato (plato, plato frío, bowl, bowl caliente, ensalada, wrap en corte, sándwich por capas, batido en vaso, tabla libre) y piezas procedimentales por textura y color según el alimento. Determinista y con descripción accesible.
 - **Comidas guardadas** (migración 0004): cada guardado = versión inmutable con cantidades, bloqueos, objetivos, resultado completo del motor e instantánea normalizada (nutrientes total/ración/ingrediente y composición). Nombre, notas, preparación, etiquetas, favorito e imagen (≤ 2 MB, JPEG/PNG/WebP, reducida a 1024 px en el equipo) son metadatos editables. Duplicar crea otra comida. No se borran comidas.
 
+- **Primer arranque**: si la base no tiene ningún trabajo de importación, la app importa sola en segundo plano USDA Foundation y SR Legacy (CC0) y la biblioteca avisa mientras tanto. Si falla, no se reintenta; se puede importar a mano en «Base de alimentos». FNDDS sigue siendo manual (decisión de Tito, 2026-12-10).
+
 ## Limitaciones
 - Sin ajuste automático de cantidades (otra fase).
 - La categoría de la biblioteca usa los grupos de la fuente (USDA); los registros sin grupo solo aparecen sin filtrar.

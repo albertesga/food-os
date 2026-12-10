@@ -1,6 +1,6 @@
 # Datasets incluidos
 
-Ficheros oficiales **sin modificar**, descargados de <https://fdc.nal.usda.gov/download-datasets> el 2026-12-10. La app los incrusta y permite importarlos sin conexión (Base de alimentos → Importar).
+Ficheros oficiales **sin modificar**, descargados de <https://fdc.nal.usda.gov/download-datasets> el 2026-12-10. La app los incrusta y permite importarlos sin conexión (Base de alimentos → Importar). Foundation y SR Legacy se importan solos en el primer arranque.
 
 | Fichero | Tipo de datos | Publicación | Registros | SHA-256 |
 |---|---|---|---|---|

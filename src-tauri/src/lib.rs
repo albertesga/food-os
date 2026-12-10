@@ -21,6 +21,8 @@ pub fn run() {
             let path = dir.join("food-os.sqlite3");
             let db = db::open(&path)?;
             db::foods_repo::fail_stale_jobs(&db)?;
+            // Primer arranque: importa los alimentos USDA incluidos (CC0) en segundo plano.
+            commands::spawn_first_run_import(path.clone());
             app.manage::<AppState>(Mutex::new(AppStateInner {
                 db,
                 db_path: Some(path),
