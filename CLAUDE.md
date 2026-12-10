@@ -2,16 +2,33 @@
 
 App de escritorio (Tauri 2) de fitness y nutrición: registro de comidas y entrenamientos, programación de entrenamiento, evaluaciones físicas y analítica de progreso. Datos locales, offline-first.
 
-> Estado: entorno de Claude Code preparado. **La app aún no está iniciada.** No generes código de la app sin que se pida explícitamente.
+> Estado: entorno de Claude Code preparado; la app aún no tiene código. El desarrollo empieza por fases a petición de Tito.
+
+## Visión de producto
+
+Sistema operativo nutricional personal y constructor visual de platos (no es un recetario ni un contador de calorías). Flujo: definir requisitos → elegir alimentos que gustan → elegir comida y objetivos → montar el plato por ingredientes → cálculo automático → ajustar cantidades → guardar y reutilizar → plan diario/semanal → seguimiento de adherencia.
+
+Principios permanentes (Tito, 2026-12-10):
+1. **Simplicidad**: comidas fáciles de construir, preparar y repetir.
+2. **Personalización**: el usuario controla alimentos, cantidades, preferencias y objetivos.
+3. **Exactitud**: valores nutricionales de bases de composición de alimentos reales; la IA nunca inventa valores ni cambia cantidades en silencio.
+4. **Flexibilidad**: añadir, sustituir, bloquear y quitar ingredientes en cualquier momento.
+5. **Histórico**: nunca sobrescribir registros de comidas, valores nutricionales ni logs diarios.
+
+- Mantener separadas dos visualizaciones: **distribución de macros** (% de energía de HC, proteína y grasa, con gramos y kcal) y **composición del plato** por rol culinario principal (HC, proteína, verdura, fruta, grasa añadida, legumbres/mixtos). Si se muestran % de composición, indicar la medida (peso comestible, ración…); nunca presentarlos como % de superficie del plato.
+- No afirmar que exista un reparto porcentual universalmente óptimo.
+- El desarrollo va por fases; no reconstruir el proyecto desde cero entre fases.
 
 ## Stack
 
 | Capa | Elección | Estado |
 |---|---|---|
 | Shell de escritorio | Tauri 2 (Rust) | Decidido |
-| Frontend | React + TypeScript + Vite | Propuesta, confirmar antes de scaffold |
-| Persistencia | SQLite local (`tauri-plugin-sql` o `rusqlite` en Rust) | Propuesta, decidir con ADR |
-| Lógica de dominio | Rust puro, sin dependencias de Tauri | Decidido |
+| Frontend | React + TypeScript + Vite | Confirmado por Tito (2026-12-10) |
+| UI | Tailwind CSS + shadcn/ui + Lucide icons; gráficas con Recharts | Decidido (Tito) |
+| Estado y validación | Zustand, Zod; TanStack Query cuando aporte | Decidido (Tito) |
+| Persistencia | SQLite local, con migraciones versionadas | Confirmado por Tito (2026-12-10). Librería (`tauri-plugin-sql` o `rusqlite` en Rust): decidir en ADR al hacer el scaffold |
+| Lógica de dominio | Rust puro, sin dependencias de Tauri; cálculos nutricionales deterministas | Decidido |
 | Tests | `cargo test` (dominio), Vitest + `@tauri-apps/api/mocks` (frontend) | Propuesta |
 
 Si cambias una decisión de esta tabla, escribe un ADR en `docs/adr/NNNN-titulo.md`.
