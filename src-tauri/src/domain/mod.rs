@@ -1,4 +1,5 @@
 //! Lógica pura de FOOD OS. No importa `tauri` (regla de capas de CLAUDE.md).
+pub mod composition;
 pub mod cooking;
 pub mod foods;
 pub mod meals;

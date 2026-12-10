@@ -1,4 +1,5 @@
 //! Persistencia SQLite con rusqlite (ADR 0001). Migraciones versionadas con `PRAGMA user_version`.
+pub mod foods_repo;
 pub mod repo;
 
 use rusqlite::Connection;
@@ -16,6 +17,10 @@ const MIGRATIONS: &[(&str, &str)] = &[
         "0002_food_catalog",
         include_str!("../../migrations/0002_food_catalog.sql"),
     ),
+    (
+        "0003_food_composition",
+        include_str!("../../migrations/0003_food_composition.sql"),
+    ),
 ];
 
 pub fn schema_version() -> i64 {
@@ -24,6 +29,8 @@ pub fn schema_version() -> i64 {
 
 fn configure(conn: &Connection) -> AppResult<()> {
     conn.execute_batch("PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL;")?;
+    // Varias conexiones (UI + importación en segundo plano): espera en vez de fallar si hay bloqueo.
+    conn.busy_timeout(std::time::Duration::from_secs(30))?;
     Ok(())
 }
 
@@ -39,6 +46,7 @@ pub fn migrate(conn: &mut Connection) -> AppResult<()> {
         tx.pragma_update(None, "user_version", version)?;
         tx.commit()?;
     }
+    foods_repo::backfill_name_norm(conn)?;
     Ok(())
 }
 
@@ -144,5 +152,78 @@ mod tests {
             .execute("UPDATE daily_nutrition_target SET energy_kcal = 1", [])
             .is_err());
         assert!(c.execute("DELETE FROM daily_nutrition_target", []).is_err());
+    }
+
+    #[test]
+    fn definiciones_de_nutrientes_coinciden_con_el_dominio() {
+        let c = open_in_memory();
+        let db: Vec<(String, String)> = c
+            .prepare("SELECT code, unit FROM nutrient_definition ORDER BY code")
+            .unwrap()
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
+            .unwrap()
+            .collect::<Result<_, _>>()
+            .unwrap();
+        let mut dom: Vec<(String, String)> = crate::domain::composition::nutrients::NUTRIENTS
+            .iter()
+            .map(|n| (n.code.to_string(), n.unit.as_str().to_string()))
+            .collect();
+        dom.sort();
+        assert_eq!(db, dom);
+    }
+
+    #[test]
+    fn migracion_0003_conserva_la_fase_1() {
+        // Base en el estado de la Fase 1 (v2) con preferencias, exclusiones y alergias.
+        let mut c = Connection::open_in_memory().unwrap();
+        c.execute_batch("PRAGMA foreign_keys = ON;").unwrap();
+        let tx = c.transaction().unwrap();
+        tx.execute_batch(MIGRATIONS[0].1).unwrap();
+        tx.execute_batch(MIGRATIONS[1].1).unwrap();
+        tx.pragma_update(None, "user_version", 2).unwrap();
+        tx.commit().unwrap();
+        c.execute_batch(
+            "INSERT INTO food_preference VALUES ('white-rice', 'love', '2026-12-10T00:00:00Z');
+             INSERT INTO food_exclusion (food_id, updated_at) VALUES ('lamb', '2026-12-10T00:00:00Z');
+             INSERT INTO food_allergy (food_id) VALUES ('prawns');",
+        )
+        .unwrap();
+        let before: Vec<(String, String, String)> = c
+            .prepare("SELECT id, name_es, category FROM food ORDER BY id")
+            .unwrap()
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
+            .unwrap()
+            .collect::<Result<_, _>>()
+            .unwrap();
+        migrate(&mut c).unwrap();
+        let after: Vec<(String, String, String)> = c
+            .prepare("SELECT id, name_es, category FROM food ORDER BY id")
+            .unwrap()
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
+            .unwrap()
+            .collect::<Result<_, _>>()
+            .unwrap();
+        assert_eq!(before, after);
+        let (concepts, without_norm): (i64, i64) = c
+            .query_row(
+                "SELECT COUNT(*), SUM(name_norm = '') FROM food WHERE kind = 'concept' AND source_id = 'foodos-catalog' AND preparation_state = 'unspecified'",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .unwrap();
+        assert_eq!((concepts, without_norm), (before.len() as i64, 0));
+        let kept: i64 = c
+            .query_row(
+                "SELECT (SELECT COUNT(*) FROM food_preference) + (SELECT COUNT(*) FROM food_exclusion) + (SELECT COUNT(*) FROM food_allergy)",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(kept, 3);
+        assert_eq!(repo::list_foods(&c).unwrap().len(), before.len());
+        let nutrients: i64 = c
+            .query_row("SELECT COUNT(*) FROM food_nutrient", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(nutrients, 0);
     }
 }
