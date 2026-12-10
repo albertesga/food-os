@@ -303,7 +303,7 @@ pub fn list_foods(conn: &Connection) -> AppResult<Vec<Food>> {
         }
     }
     let mut st = conn.prepare(
-        "SELECT id, name_es, category, culinary_role, origin, emoji FROM food ORDER BY sort_order",
+        "SELECT id, name_es, category, culinary_role, origin, emoji FROM food WHERE kind = 'concept' ORDER BY sort_order",
     )?;
     let foods = st
         .query_map([], |r| {

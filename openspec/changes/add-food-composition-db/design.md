@@ -8,7 +8,8 @@
   - USDA FoodData Central: "public domain and not copyrighted", CC0 1.0 (FDC API Guide). Descargas JSON: Foundation ≈ 9 MB, SR Legacy ≈ 205 MB, FNDDS ≈ 64 MB, Branded ≈ 3 GB (descomprimidos).
   - Open Food Facts: base de datos ODbL, contenidos DbCL, imágenes CC BY-SA; exige atribución (página "License: be on the legal side" de la documentación de la API).
   - BEDCA: "no puede ser reproducida sin clara indicación de la fuente original", cita "AESAN/BEDCA Base de Datos Española de Composición de Alimentos v1.0 (2010)", datos no modificables en su significado; uso no personal/educativo/no comercial requiere autorización expresa (bedca.net/bdpub/UsoBD.pdf). Sin descarga masiva oficial (datos.gob.es, solicitud sin respuesta de formato).
-- Desde el entorno de desarrollo no hay acceso de red a fdc.nal.usda.gov, bedca.net ni openfoodfacts.org: los adaptadores se escriben contra la documentación oficial de esquemas y se prueban con fixtures sintéticos marcados como tales.
+- Los ZIP JSON de USDA (Foundation 2026-10-29, SR Legacy 2018-04, FNDDS 2024-10-31) se descargaron de fdc.nal.usda.gov el 2026-12-10 y se inspeccionaron: claves raíz `FoundationFoods`, `SRLegacyFoods`, `SurveyFoods`; cada alimento con `fdcId`, `description`, `dataType`, `publicationDate`, `foodCategory.description` o `wweiaFoodCategory.wweiaFoodCategoryDescription`, `foodPortions[]` (`gramWeight`, `amount`, `measureUnit`, `modifier`, `portionDescription`) y `foodNutrients[]` (`nutrient.{id, number, name, unitName}`, `amount`, `foodNutrientDerivation.{code, description}`). En Foundation, solo 95 de 424 alimentos traen energía 1008; 279 traen energía Atwater (2047 general, 2048 específica).
+- No hay acceso de red a bedca.net ni openfoodfacts.org desde el entorno de desarrollo: el lector OFF se escribe contra `data-fields.txt` y se prueba con fixtures sintéticos marcados como tales.
 
 ## Goals / Non-Goals
 
@@ -27,8 +28,8 @@ Non-Goals: recalcular energía a partir de macros (se guarda la energía que dec
 
 ### D2. Nutrientes fila-por-valor (capa: db + domain)
 - `nutrient_definition(code PK, name_es, unit, nutrient_group, infoods_tag, sort_order)`. Códigos estables en inglés snake_case (`energy_kcal`, `protein`, `carbohydrate_total`, `carbohydrate_available`, `sugars`, `fat_total`, `fat_saturated`, `fat_monounsaturated`, `fat_polyunsaturated`, `fiber`, `sodium`, `salt`, `calcium`, …, `vitamin_b12`). Unidades: `kcal`, `kJ`, `g`, `mg`, `µg`. `carbohydrate_total` (por diferencia, incluye fibra: USDA) y `carbohydrate_available` (definición UE 1169/2011 anexo I) son nutrientes distintos; nunca se convierten entre sí.
-- `nutrient_source_code(source_id, external_code, nutrient_code, unit)` mapea códigos externos (número de nutriente USDA, campo OFF) a canónicos. Los números USDA se toman de `nutrient.csv` / del objeto `nutrient` del JSON; el mapeo se fija en la migración y se verifica con un fichero real antes de archivar (tarea marcada).
-- `food_nutrient(food_id, nutrient_code, value REAL NULL, status, derivation, PRIMARY KEY(food_id, nutrient_code))` con `status ∈ {measured, calculated, label, trace, below_detection, not_available}`; `CHECK (value IS NOT NULL OR status IN ('trace','below_detection','not_available'))`. Triggers `BEFORE UPDATE`/`BEFORE DELETE` → `RAISE(ABORT)`.
+- El mapeo de códigos externos a canónicos vive en Rust (`import/usda.rs`, `import/off.rs`), verificado contra los ID de nutriente reales del JSON de USDA (p. ej., 1003 proteína, 1004 grasa total, 1005 HC por diferencia, 1008 energía kcal, 1062 energía kJ, 2000 azúcares totales, 1079 fibra, 1093 sodio, 1258/1292/1293 grasas saturada/mono/poli, 1106 vitamina A RAE, 1114 vitamina D µg, 1109 vitamina E, 1185 vitamina K1, 1177 folato). Alternativas por orden cuando falta el principal: energía 1008 → 2048 → 2047 (la derivación registra cuál), azúcares 2000 → 1063, fibra 1079 → 2033, grasa 1004 → 1085.
+- `food_nutrient(food_id, nutrient_code, value REAL NULL, status, derivation, PRIMARY KEY(food_id, nutrient_code))` con `status ∈ {reported, calculated, label, trace, below_detection, not_available}` (`reported` = valor dado por la fuente; su derivación original, p. ej. "USDA A: Analytical", se guarda literal en `derivation`); `CHECK (value IS NOT NULL OR status IN ('trace','below_detection','not_available'))`. Triggers `BEFORE UPDATE`/`BEFORE DELETE` → `RAISE(ABORT)`.
 - Conversión de unidades solo dentro de masa (g↔mg↔µg) y kJ/kcal no se convierten: si la fuente da solo kJ se guarda solo kJ. Excepción: OFF expresa minerales/vitaminas en g (data-fields.txt) → se convierten a mg/µg canónicos.
 - Sal↔sodio: `salt = sodium × 2,5` [EU1169-I-11], solo cuando falta uno de los dos, con `status = calculated`. Referencia nueva en `fitness-science/references/food-composition.md`.
 
@@ -65,8 +66,11 @@ Non-Goals: recalcular energía a partir de macros (se guarda la energía que dec
 ### D8. Frontend (capa: frontend)
 `src/features/food-db/`: `FoodSearch` (buscador, filtros, resultados paginados con fuente, estado de preparación y aviso de colaborativo), `FoodDetail` (nutrientes con "sin dato", procedencia, licencia, porciones, vincular a concepto, duplicar/corregir/favorito), `ImportWizard` (fuente → licencia → formato → política de conflicto → progreso → informe), `CustomFoodForm` (Zod), `SourcesPage` (atribuciones). Navegación simple en `App.tsx` entre "Configuración" (onboarding/ajustes) y "Base de alimentos". El frontend no calcula nada nutricional: solo muestra y redondea.
 
-### D9. Red (pendiente de decisión de Tito)
-CLAUDE.md prohíbe red sin ADR. Opción recomendada en la pausa: adaptadores de API (USDA FDC con clave del usuario, Open Food Facts por código de barras) en Rust con cliente HTTP, desactivados por defecto, activables en ajustes, documentados en ADR 0003, enviando solo el término o código buscado. Si Tito prefiere no añadir red, la Fase 2 queda solo con ficheros y las tareas 5.x de API se eliminan.
+### D9b. Datasets incluidos (capa: data + import)
+`data/usda/` contiene los ZIP oficiales sin modificar y `data/README.md` (URL, fecha de descarga, SHA-256, licencia CC0, cita recomendada). Se incrustan con `include_bytes!` (sin tocar `tauri.conf.json`) y el comando `import_bundled_dataset(dataset_id)` los importa por streaming desde el ZIP en memoria. Un test importa Foundation real completo.
+
+### D9. Sin red (decidido por Tito, 2026-12-10)
+La Fase 2 importa solo ficheros descargados por el usuario. No hay adaptadores de API ni cliente HTTP; las API de USDA FDC y Open Food Facts quedan para una fase posterior con su propio ADR.
 
 ## Risks / Trade-offs
 

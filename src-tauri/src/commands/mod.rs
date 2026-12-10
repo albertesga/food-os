@@ -1,7 +1,10 @@
 //! Capa IPC fina: obtiene la conexión, delega en `handlers` y devuelve `Result<T, AppError>`.
 //! Comandos `async`: Tauri los ejecuta fuera del hilo principal, así SQLite no bloquea la UI.
 //! El `Mutex` es de std porque el guard nunca cruza un `.await`.
+pub mod food_db;
 pub mod handlers;
+
+pub use food_db::*;
 
 use rusqlite::Connection;
 use std::sync::{Mutex, MutexGuard};
@@ -18,10 +21,12 @@ use handlers::{FoodView, OnboardingState};
 
 pub struct AppStateInner {
     pub db: Connection,
+    /// Fichero de la BD, para abrir conexiones adicionales (importaciones en segundo plano).
+    pub db_path: Option<std::path::PathBuf>,
 }
 pub type AppState = Mutex<AppStateInner>;
 
-fn lock<'a>(s: &'a State<'_, AppState>) -> AppResult<MutexGuard<'a, AppStateInner>> {
+pub(crate) fn lock<'a>(s: &'a State<'_, AppState>) -> AppResult<MutexGuard<'a, AppStateInner>> {
     s.lock()
         .map_err(|_| AppError::State("estado bloqueado".into()))
 }

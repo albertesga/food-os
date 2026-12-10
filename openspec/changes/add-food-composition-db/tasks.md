@@ -1,7 +1,7 @@
 # Tasks
 
 ## 1. Documentación y decisiones
-- [ ] 1.1 ADR 0002 (modelo de composición: ampliar `food`, nutrientes fila-por-valor, inmutabilidad) y ADR 0003 (red: según decisión de Tito)
+- [ ] 1.1 ADR 0002 (modelo de composición: ampliar `food`, nutrientes fila-por-valor, inmutabilidad) ; registra la decisión de Tito (2026-12-10) de no usar red en esta fase
 - [ ] 1.2 `docs/data-sources.md` (licencias, atribución, condiciones BEDCA/USDA/OFF, cómo descargar e importar) y referencia `fitness-science/references/food-composition.md` (EU1169 anexo I y XIV, EU1924 anexo, GS1)
 
 ## 2. Esquema
@@ -22,8 +22,8 @@
 - [ ] 4.4 `ImportWriter`: lotes transaccionales, duplicados/conflictos/política, incidencias, recuento de nutrientes faltantes, trabajo de importación; tests de reimportación y conflicto
 - [ ] 4.5 Comandos `list_food_sources`, `import_food_file` (diálogo nativo desde Rust con `tauri-plugin-dialog`, hilo de fondo), `get_import_job`, `list_import_jobs`, `list_import_issues`
 
-## 5. Red (solo si Tito la aprueba)
-- [ ] 5.1 Adaptadores API USDA FDC (búsqueda/detalle con clave del usuario) y Open Food Facts (código de barras), desactivados por defecto, con ajustes y tests con respuestas simuladas
+## 5. Datasets incluidos
+- [ ] 5.1 `data/usda/` con los ZIP oficiales, `data/README.md` (procedencia, SHA-256, CC0) y comando `import_bundled_dataset`; test que importa Foundation real
 
 ## 6. Búsqueda y alimentos personalizados
 - [ ] 6.1 Repositorio de búsqueda (FTS5 + filtros + código de barras + paginación) y comando `search_foods`; test de rendimiento `#[ignore]` con 500 000 filas
@@ -36,5 +36,5 @@
 - [ ] 7.4 Tests Vitest + mockIPC de búsqueda, ficha, formulario e informe de importación
 
 ## 8. Verificación
-- [ ] 8.1 Revisión con `tauri-security-reviewer` y `science-reviewer`; verificar mapeos USDA/OFF con ficheros reales (pendiente si no hay acceso) y documentarlo
+- [ ] 8.1 Revisión con `tauri-security-reviewer` y `science-reviewer`; verificar mapeo OFF con un fichero real (pendiente si no hay acceso) y documentarlo
 - [ ] 8.2 Verificar con scripts/check.sh en verde

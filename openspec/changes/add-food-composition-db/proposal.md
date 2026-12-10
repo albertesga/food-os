@@ -13,15 +13,17 @@ La exactitud nutricional de FOOD OS depende de una base de datos de composición
 - **Histórico inmutable**: los valores nutricionales guardados no se actualizan ni borran (triggers); una corrección crea un registro nuevo que referencia al original.
 - **Motor de importación**: CSV y JSON en plantilla canónica de FOOD OS, adaptadores de ficheros descargados de USDA FoodData Central (JSON) y Open Food Facts (CSV/JSONL), import masivo en streaming, normalización, validación de campos, detección de duplicados y conflictos, y un informe por trabajo de importación (importados, omitidos, errores, duplicados, campos que faltan). Nunca sobrescribe en silencio.
 - **Búsqueda rápida** (índice FTS5 sin tildes): nombre, alias, categoría, grupo, código de barras, marca y características nutricionales, con filtros basados en umbrales del Reglamento (CE) 1924/2006 (alto en proteínas, alto en fibra, bajo en grasas saturadas, bajo en azúcares), ordenar por carbohidratos y rango de energía. Sin etiquetas de "sano/no sano".
+- **Datasets USDA incluidos** (petición de Tito, 2026-12-10): los ZIP oficiales sin modificar de FoodData Central Foundation (2026-10-29), SR Legacy (2018-04) y FNDDS (2024-10-31), dominio público CC0, se guardan en `data/usda/` con su procedencia y SHA-256, se incrustan en la app y se importan con un botón, sin red.
 - **Alimentos personalizados**: crear, introducir datos de etiqueta, raciones, duplicar, corregir (nueva versión) y favoritos, preservando el registro original.
 - **UI**: pantalla "Base de alimentos" con buscador, ficha con procedencia, importador con informe y "Mis alimentos".
 - Los 137 alimentos de la Fase 1 se conservan íntegros como **conceptos de catálogo** (tipo `concept`, estado `unspecified`, fuente `foodos-catalog`); los registros con nutrientes se pueden vincular a un concepto solo por acción explícita del usuario o mapeo curado con ID de fuente, nunca por similitud de nombre.
 
-**Sensible**: migración de BD nueva, dependencias nuevas (crates `csv`, `tauri-plugin-dialog`; posible cliente HTTP según decisión de red) y licencias de datos de terceros.
+**Sensible**: migración de BD nueva, dependencias nuevas (crates `csv`, `zip`, `tauri-plugin-dialog`) y ~18 MB de datasets en el repositorio y licencias de datos de terceros.
 
 Fuera de alcance:
+- Adaptadores de API en línea (USDA FDC, Open Food Facts) y cualquier acceso a red: decisión de Tito del 2026-12-10, solo ficheros offline en esta fase.
 - Constructor de platos, cálculo de platos, planes y seguimiento (Fases 3+).
-- **Datos nutricionales incluidos en el repositorio**: el repo es público y BEDCA no autoriza redistribución ni uso no personal sin permiso expreso de AESAN/BEDCA. Ningún dataset se sube; el usuario importa los ficheros que descarga.
+- Datasets que no se pueden redistribuir o no caben en el repositorio: BEDCA (no autoriza redistribución ni uso no personal sin permiso expreso de AESAN/BEDCA), USDA Branded (187 MB comprimido, supera el límite de 100 MB por fichero de GitHub) y los volcados completos de Open Food Facts (varios GB). Se importan como ficheros del usuario.
 - Adaptador BEDCA: BEDCA no ofrece descarga masiva oficial y su formato de exportación no se ha podido verificar desde este entorno. Queda pendiente hasta disponer de un fichero real; mientras tanto, la plantilla CSV canónica permite importar datos BEDCA obtenidos por el usuario para uso personal.
 - Ficheros CSV multi-tabla de USDA (se usa la descarga JSON, equivalente y más pequeña).
 - Fotos de producto de Open Food Facts (CC BY-SA, otra licencia).
@@ -43,5 +45,5 @@ Fuera de alcance:
 
 - `src-tauri/migrations/0003_food_composition.sql` (nueva), `src-tauri/src/domain/composition/` (modelo, nutrientes, validación, prioridad, duplicados, filtros), `src-tauri/src/import/` adaptadores, `src-tauri/src/db/foods_repo.rs`, comandos IPC nuevos.
 - Frontend: `src/features/food-db/`, navegación entre onboarding/ajustes y base de alimentos.
-- Dependencias (crates): `csv` (MIT/Unlicense), `tauri-plugin-dialog` (MIT/Apache-2.0, usado solo desde Rust: el diálogo de fichero lo abre el backend y la webview nunca envía rutas; no se añaden permisos a `capabilities/`).
-- Documentación: `docs/data-sources.md` (licencias y atribución), ADR 0002 (modelo de datos de composición), ADR 0003 (red, según decisión), referencia nueva `fitness-science/references/food-composition.md`.
+- Dependencias (crates): `csv` (MIT/Unlicense), `zip` (MIT, solo descompresión deflate de los datasets incluidos), `tauri-plugin-dialog` (MIT/Apache-2.0, usado solo desde Rust: el diálogo de fichero lo abre el backend y la webview nunca envía rutas; no se añaden permisos a `capabilities/`).
+- Documentación: `docs/data-sources.md` (licencias y atribución), ADR 0002 (modelo de datos de composición), referencia nueva `fitness-science/references/food-composition.md`.

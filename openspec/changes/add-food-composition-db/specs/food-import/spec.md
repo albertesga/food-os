@@ -21,11 +21,18 @@ Las importaciones SHALL procesar el fichero en streaming, por lotes transacciona
 - **THEN** la memoria usada no crece con el tamaño del fichero y el progreso se puede consultar
 
 ### Requirement: Normalización y validación
-Cada registro SHALL normalizarse (unidades a la unidad canónica, nombres sin espacios sobrantes, estado de preparación) y validarse: nombre obligatorio, valores numéricos finitos y no negativos, unidades conocidas, código de barras con dígito de control GS1 válido, y coherencia básica (ningún componente en gramos supera 100 g por 100 g; azúcares ≤ carbohidratos; saturada ≤ grasa total). Un registro inválido SHALL omitirse con su error, sin detener el resto.
+Cada registro SHALL normalizarse (unidades canónicas, nombre, estado de preparación) y validarse: nombre obligatorio, valores finitos, unidades conocidas, código de barras GS1 válido y ningún componente en gramos por encima de 100 g/100 g. Un registro inválido SHALL omitirse con su error, sin detener el resto.
 
-#### Scenario: Valor negativo
-- **WHEN** una fila trae proteína -3 g
+#### Scenario: Unidad desconocida
+- **WHEN** una fila trae vitamina D en "ng"
 - **THEN** la fila se omite y el informe muestra fila, campo y motivo
+
+### Requirement: Valores negativos y coherencia
+Un valor negativo de la fuente SHALL descartarse solo para ese nutriente (queda sin dato, nunca 0) con un aviso; las incoherencias (azúcares > carbohidratos, saturada > grasa total) SHALL informarse como aviso sin descartar el registro.
+
+#### Scenario: Carbohidratos por diferencia negativos
+- **WHEN** un registro oficial trae carbohidratos por diferencia de -0,4 g
+- **THEN** el alimento se importa sin dato de carbohidratos totales y el informe muestra el aviso
 
 ### Requirement: Duplicados y conflictos
 Un registro con la misma fuente e ID de fuente que uno existente SHALL tratarse como duplicado si sus valores coinciden (se omite) o como conflicto si difieren. Ante un conflicto, por defecto se omite y se informa; solo si el usuario elige "crear nueva versión" se crea un registro nuevo que sustituye al anterior sin borrarlo. Coincidencias de código de barras o de nombre normalizado + estado + marca con otra fuente SHALL marcarse como posible duplicado sin fusionar.
@@ -58,3 +65,10 @@ Tras importar, todas las búsquedas y fichas SHALL funcionar sin conexión.
 #### Scenario: Sin red
 - **WHEN** el equipo no tiene red
 - **THEN** la búsqueda y las fichas de los alimentos importados funcionan igual
+
+### Requirement: Datasets oficiales incluidos
+La app SHALL incluir, sin modificar, los ficheros oficiales de USDA FoodData Central Foundation, SR Legacy y FNDDS (dominio público) y permitir importarlos sin conexión con una acción del usuario, registrando el trabajo de importación como cualquier otro.
+
+#### Scenario: Importar Foundation incluido
+- **WHEN** el usuario pulsa "Importar USDA Foundation" sin red
+- **THEN** se importan sus alimentos con fuente "USDA FDC Foundation", FDC ID y licencia CC0, y el informe muestra los recuentos
