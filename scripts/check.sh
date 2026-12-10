@@ -19,6 +19,8 @@ else skipped+=("openspec (CLI no instalado)"); fi
 
 # Rust / Tauri
 if [ -f src-tauri/Cargo.toml ]; then
+  # tauri::generate_context! necesita el frontend compilado (frontendDist = ../dist).
+  if [ -f package.json ] && [ ! -f dist/index.html ]; then step "npm run build (para Tauri)" npm run -s build; fi
   step "cargo fmt"    cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
   step "cargo clippy" cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
   step "cargo test"   cargo test --manifest-path src-tauri/Cargo.toml

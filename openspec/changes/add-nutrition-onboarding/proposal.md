@@ -8,7 +8,7 @@ FOOD OS necesita conocer al usuario antes de construir platos: perfil, objetivos
 
 - Esqueleto de la app: Tauri 2 (Rust) + React + TypeScript + Vite + Tailwind CSS + componentes estilo shadcn/ui + Lucide; Zustand, Zod, TanStack Query.
 - Base de datos SQLite local (`rusqlite`, ADR 0001) con migraciones versionadas y un catálogo inicial de alimentos **sin valores nutricionales** (nombre, categoría, rol culinario, alérgenos UE, origen animal). Los valores de composición llegarán en una fase posterior desde una base de datos real.
-- Onboarding en 8 pasos visuales con indicador de progreso: perfil, objetivos, objetivos diarios, comidas, preferencias de alimentos, restricciones, cocina, resumen.
+- Onboarding en 8 pasos visuales con indicador de progreso: perfil, objetivos, objetivos diarios, comidas, restricciones, preferencias de alimentos, cocina, resumen (restricciones antes que alimentos para que el explorador ya muestre los bloqueos).
 - Estimación opcional de energía (Mifflin-St Jeor × PAL FAO/OMS/UNU) etiquetada como estimación, con método explicado y editable.
 - Alergias como restricción estricta; intolerancias con gravedad; patrón dietético; preferencias personales separadas.
 - Edición posterior de toda la configuración desde una pantalla de ajustes; persistencia tras reiniciar.

@@ -23,6 +23,8 @@ export default defineConfig({
     target: 'es2022',
     minify: !process.env.TAURI_ENV_DEBUG,
     sourcemap: !!process.env.TAURI_ENV_DEBUG,
+    // App de escritorio: el bundle se carga en local, el tamaño del chunk no penaliza.
+    chunkSizeWarningLimit: 2000,
   },
   test: {
     environment: 'jsdom',

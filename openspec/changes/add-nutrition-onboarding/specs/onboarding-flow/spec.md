@@ -7,7 +7,7 @@ Guía al usuario en la configuración inicial con un asistente visual por pasos 
 ## ADDED Requirements
 
 ### Requirement: Asistente por pasos
-El sistema SHALL mostrar el onboarding en pasos (perfil, objetivos, objetivos diarios, comidas, alimentos, restricciones, cocina, resumen) con indicador de progreso, navegación adelante/atrás y validación por paso.
+El sistema SHALL mostrar el onboarding en pasos (perfil, objetivos, objetivos diarios, comidas, restricciones, alimentos, cocina, resumen; restricciones antes de alimentos para que el explorador ya muestre los bloqueos) con indicador de progreso, navegación adelante/atrás y validación por paso.
 
 #### Scenario: Primer arranque
 - **WHEN** el usuario abre la app sin onboarding completado
