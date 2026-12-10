@@ -39,12 +39,8 @@ pub fn read_csv(reader: impl Read, sink: &mut Sink) -> AppResult<()> {
         .iter()
         .map(|h| h.trim().to_lowercase())
         .collect();
-    for req in ["name"] {
-        if !headers.iter().any(|h| h == req) {
-            return Err(super::file_error(format!(
-                "Falta la columna obligatoria «{req}»."
-            )));
-        }
+    if !headers.iter().any(|h| h == "name") {
+        return Err(super::file_error("Falta la columna obligatoria «name»."));
     }
     if !headers
         .iter()
