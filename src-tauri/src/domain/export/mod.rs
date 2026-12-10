@@ -97,7 +97,12 @@ pub fn units() -> serde_json::Value {
 }
 
 /// Cabecera de un JSON de exportación en streaming; se cierra con [`JSON_TAIL`].
-pub fn json_head(dataset: &str, generated_at: &str, app_version: &str, extra: serde_json::Value) -> String {
+pub fn json_head(
+    dataset: &str,
+    generated_at: &str,
+    app_version: &str,
+    extra: serde_json::Value,
+) -> String {
     let head = serde_json::json!({
         "schema": SCHEMA,
         "dataset": dataset,
@@ -121,7 +126,12 @@ mod tests {
     fn cabecera_json_valida() {
         let s = format!(
             "{}{}{}",
-            json_head("foods", "2027-01-01T00:00:00Z", "0.1.0", serde_json::json!({})),
+            json_head(
+                "foods",
+                "2027-01-01T00:00:00Z",
+                "0.1.0",
+                serde_json::json!({})
+            ),
             "{\"a\":1}",
             JSON_TAIL
         );

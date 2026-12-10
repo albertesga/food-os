@@ -187,7 +187,10 @@ mod tests {
         assert!(m.weight.is_none());
         assert!(m.averages.iter().all(|a| a.value.is_none()));
         let w = weekly(&c, "2027-02-10").unwrap();
-        assert_eq!((w.from.as_str(), w.to.as_str()), ("2027-02-08", "2027-02-14"));
+        assert_eq!(
+            (w.from.as_str(), w.to.as_str()),
+            ("2027-02-08", "2027-02-14")
+        );
         assert_eq!(w.days_without_logs.len(), 7);
         assert_eq!(w.shopping, ShoppingSummary::default());
     }

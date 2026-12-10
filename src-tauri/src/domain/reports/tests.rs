@@ -8,7 +8,13 @@ fn mv(v: Option<f64>, partial: bool) -> MetricValue {
     MetricValue { value: v, partial }
 }
 
-fn day(date: &str, has_log: bool, complete: bool, kcal: Option<f64>, target: Option<f64>) -> DayPoint {
+fn day(
+    date: &str,
+    has_log: bool,
+    complete: bool,
+    kcal: Option<f64>,
+    target: Option<f64>,
+) -> DayPoint {
     let mut registered = vec![mv(None, false); 7];
     registered[0] = mv(kcal, false);
     let mut targets = vec![None; 7];
@@ -41,13 +47,19 @@ fn item(food: &str, g: f64, role: Option<CulinaryRole>) -> ItemFact {
 
 #[test]
 fn rangos_de_mes_y_semana() {
-    assert_eq!(month_range("2027-02").unwrap(), ("2027-02-01".into(), "2027-02-28".into()));
+    assert_eq!(
+        month_range("2027-02").unwrap(),
+        ("2027-02-01".into(), "2027-02-28".into())
+    );
     assert_eq!(month_range("2028-02").unwrap().1, "2028-02-29");
     assert_eq!(month_range("2026-12").unwrap().1, "2026-12-31");
     assert!(month_range("2026-13").is_err());
     assert!(month_range("2026-1").is_err());
     // 2026-12-10 es jueves: semana del lunes 7 al domingo 13.
-    assert_eq!(week_range("2026-12-10").unwrap(), ("2026-12-07".into(), "2026-12-13".into()));
+    assert_eq!(
+        week_range("2026-12-10").unwrap(),
+        ("2026-12-07".into(), "2026-12-13".into())
+    );
 }
 
 #[test]
@@ -89,25 +101,37 @@ fn rankings_variedad_y_regularidad() {
     a.date = "2027-04-01".into();
     a.meal_id = Some(7);
     a.label = "Bol de avena".into();
-    a.items = vec![item("avena", 60.0, Some(CulinaryRole::Carbohydrate)), item("fresa", 100.0, Some(CulinaryRole::Fruit))];
+    a.items = vec![
+        item("avena", 60.0, Some(CulinaryRole::Carbohydrate)),
+        item("fresa", 100.0, Some(CulinaryRole::Fruit)),
+    ];
     let mut b = a.clone();
     b.id = 2;
     b.date = "2027-04-02".into();
     let mut c = facts(3, ValueKind::Estimated, Some(1), 700.0);
     c.date = "2027-04-02".into();
-    c.items = vec![item("brocoli", 150.0, Some(CulinaryRole::Vegetable)), item("fresa", 50.0, Some(CulinaryRole::Fruit))];
+    c.items = vec![
+        item("brocoli", 150.0, Some(CulinaryRole::Vegetable)),
+        item("fresa", 50.0, Some(CulinaryRole::Fruit)),
+    ];
     let intake = vec![a, b, c];
     let fav: BTreeSet<i64> = [7].into();
     let m = top_meals(&intake, &fav, 10);
     assert_eq!(m.len(), 2);
-    assert_eq!((m[0].name.as_str(), m[0].count, m[0].favorite), ("Bol de avena", 2, true));
+    assert_eq!(
+        (m[0].name.as_str(), m[0].count, m[0].favorite),
+        ("Bol de avena", 2, true)
+    );
     let ing = top_ingredients(&intake, 15);
     assert_eq!(ing[0].food_id, "fresa");
     assert_eq!((ing[0].entries, ing[0].grams), (3, 250.0));
     let v = variety(&intake, weekly_variety(&intake));
     assert_eq!(v.distinct_foods, 3);
     assert_eq!(v.groups_present, 2); // verdura y fruta; la avena sin marca no cuenta como integral
-    let days = vec![day("2027-04-01", true, false, None, None), day("2027-04-02", true, true, None, None)];
+    let days = vec![
+        day("2027-04-01", true, false, None, None),
+        day("2027-04-02", true, true, None, None),
+    ];
     let slots = vec!["Desayuno".to_string(), "Comida".to_string()];
     let skipped = vec![("2027-04-01".to_string(), 1)];
     let r = slot_regularity(&days, &intake, &slots, &skipped);
@@ -120,7 +144,11 @@ fn desviaciones_y_faltantes() {
     let mut f = facts(1, ValueKind::Consumed, Some(0), 500.0);
     f.date = "2027-04-07".into();
     let d = day("2027-04-07", true, false, Some(2100.0), Some(2000.0));
-    let slots = vec!["Desayuno".to_string(), "Comida".to_string(), "Cena".to_string()];
+    let slots = vec![
+        "Desayuno".to_string(),
+        "Comida".to_string(),
+        "Cena".to_string(),
+    ];
     let skipped = vec![("2027-04-07".to_string(), 1)];
     let input = ReportInput {
         from: "2027-04-05",
@@ -143,8 +171,14 @@ fn desviaciones_y_faltantes() {
     assert_eq!((e.diff, e.status), (Some(100.0), DeviationStatus::Ok));
     assert!((e.pct.unwrap() - 5.0).abs() < 1e-9);
     // Fibra sin objetivo: «sin objetivo», no 0.
-    assert_eq!(wd.deviations[PlanMetric::FiberG as usize].status, DeviationStatus::NoTarget);
-    assert!(w.notices.iter().any(|n| n.contains("nutricionalmente adecuada")));
+    assert_eq!(
+        wd.deviations[PlanMetric::FiberG as usize].status,
+        DeviationStatus::NoTarget
+    );
+    assert!(w
+        .notices
+        .iter()
+        .any(|n| n.contains("nutricionalmente adecuada")));
 }
 
 #[test]
@@ -157,7 +191,7 @@ fn peso_y_objetivos() {
             .map(|d| SeriesPoint {
                 date: format!("2027-04-{d:02}"),
                 value: 80.0 - d as f64 * 0.1,
-                sma7: (d >= 7).then(|| 80.0 - d as f64 * 0.1 + 0.3),
+                sma7: (d >= 7).then_some(80.0 - d as f64 * 0.1 + 0.3),
             })
             .collect(),
     };
@@ -176,7 +210,10 @@ fn peso_y_objetivos() {
             ..Default::default()
         },
     };
-    let versions = vec![v(1, "2027-03-01T10:00:00Z", 2200.0), v(2, "2027-04-12T09:00:00Z", 2000.0)];
+    let versions = vec![
+        v(1, "2027-03-01T10:00:00Z", 2200.0),
+        v(2, "2027-04-12T09:00:00Z", 2000.0),
+    ];
     let t = target_changes(&versions, "2027-04-01", "2027-04-30");
     assert_eq!(t.at_start.unwrap().id, 1);
     assert_eq!(t.changes.len(), 1);

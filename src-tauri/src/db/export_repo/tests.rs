@@ -47,7 +47,12 @@ fn alimentos_json_con_procedencia_y_sin_dato_null() {
     assert_eq!(n, 4);
     let v: Value = serde_json::from_str(&s).unwrap();
     assert_eq!(v["schema"], "foodos.export.v1");
-    let pollo = v["records"].as_array().unwrap().iter().find(|r| r["food_id"] == POLLO).unwrap();
+    let pollo = v["records"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["food_id"] == POLLO)
+        .unwrap();
     assert_eq!(pollo["preparation_state"], "raw");
     assert_eq!(pollo["basis"], "per_100g");
     assert_eq!(pollo["nutrients"]["protein"]["value"], 22.0);
@@ -70,7 +75,10 @@ fn reimport(c: &Connection, format: ImportFormat, data: &str) -> crate::db::food
         },
     )
     .unwrap();
-    run_import(c, job, ConflictPolicy::Skip, |sink| crate::import::read(format, data.as_bytes(), sink)).unwrap()
+    run_import(c, job, ConflictPolicy::Skip, |sink| {
+        crate::import::read(format, data.as_bytes(), sink)
+    })
+    .unwrap()
 }
 
 #[test]
@@ -80,10 +88,18 @@ fn alimentos_reimportables_en_csv_y_json() {
     assert!(csv.lines().next().unwrap().contains("protein[g]"));
     // En la misma base: mismos ID de fuente y valores → duplicados, sin errores de formato.
     let job = reimport(&c, ImportFormat::CanonicalCsv, &csv);
-    assert_eq!((job.records_read, job.errors, job.duplicates), (4, 0, 4), "{job:?}");
+    assert_eq!(
+        (job.records_read, job.errors, job.duplicates),
+        (4, 0, 4),
+        "{job:?}"
+    );
     let (_, json) = export(&c, Dataset::CustomFoods, ExportFormat::Json);
     let job = reimport(&c, ImportFormat::CanonicalJson, &json);
-    assert_eq!((job.records_read, job.errors, job.duplicates), (4, 0, 4), "{job:?}");
+    assert_eq!(
+        (job.records_read, job.errors, job.duplicates),
+        (4, 0, 4),
+        "{job:?}"
+    );
     // En una base vacía se crean con los mismos nutrientes y estado.
     let c2 = crate::db::open_in_memory();
     let job = reimport(&c2, ImportFormat::CanonicalCsv, &csv);
@@ -128,8 +144,16 @@ fn copia_completa_con_manifiesto() {
     assert!(m.counts.iter().any(|(k, n)| k == "intake" && *n == 1));
     assert_eq!(m.migration_version, crate::db::schema_version());
     let mut z = zip::ZipArchive::new(std::io::Cursor::new(buf.into_inner())).unwrap();
-    let names: Vec<String> = (0..z.len()).map(|i| z.by_index(i).unwrap().name().to_string()).collect();
-    for f in ["foods.json", "meals.json", "intake.json", "body_measurements.json", "manifest.json"] {
+    let names: Vec<String> = (0..z.len())
+        .map(|i| z.by_index(i).unwrap().name().to_string())
+        .collect();
+    for f in [
+        "foods.json",
+        "meals.json",
+        "intake.json",
+        "body_measurements.json",
+        "manifest.json",
+    ] {
         assert!(names.contains(&f.to_string()), "{f}");
     }
     let mut s = String::new();
@@ -140,7 +164,12 @@ fn copia_completa_con_manifiesto() {
 
 #[test]
 fn rango_incompleto_y_pdf_rechazados() {
-    let r = ExportRequest { dataset: Dataset::Intake, format: ExportFormat::Csv, from: Some("2027-01-01".into()), to: None };
+    let r = ExportRequest {
+        dataset: Dataset::Intake,
+        format: ExportFormat::Csv,
+        from: Some("2027-01-01".into()),
+        to: None,
+    };
     assert!(range(&r).is_err());
     let c = setup();
     let mut buf = Vec::new();

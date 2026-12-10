@@ -425,6 +425,8 @@ struct Importer<'c> {
     obtained_at: String,
     c: Counters,
     in_batch: usize,
+    /// Vista previa (Fase 10): todo ocurre dentro de una transacción externa que se deshace.
+    dry: bool,
 }
 
 impl Importer<'_> {
@@ -451,6 +453,10 @@ impl Importer<'_> {
     }
 
     fn row(&mut self, row: Row) -> AppResult<()> {
+        if self.dry {
+            self.c.read += 1;
+            return self.process(row);
+        }
         if self.in_batch == 0 {
             self.conn.execute_batch("BEGIN IMMEDIATE")?;
         }
@@ -633,6 +639,7 @@ pub fn run_import(
         obtained_at: now(conn)?,
         c: Counters::default(),
         in_batch: 0,
+        dry: false,
     };
     let result = read(&mut |row| imp.row(row));
     let result = result.and_then(|_| imp.commit());
@@ -663,6 +670,128 @@ pub fn run_import(
         }
     }
     get_job(conn, job)
+}
+
+/// Resultado de la vista previa de una importación de alimentos: nada queda escrito.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FoodImportPreview {
+    pub counts: ImportJob,
+    pub issues: Vec<ImportIssue>,
+    pub sample: Vec<PreviewFood>,
+    /// Se analizaron solo los primeros registros (fichero grande o tiempo agotado).
+    pub partial: bool,
+    pub records_limit: Option<u64>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PreviewFood {
+    pub name: String,
+    pub preparation_state: String,
+    pub basis: String,
+    pub brand: Option<String>,
+    pub source_food_id: Option<String>,
+    /// (código, valor, unidad, estado) de energía y macronutrientes principales.
+    pub nutrients: Vec<(String, Option<f64>, String, String)>,
+}
+
+const PREVIEW_STOP: &str = "\u{0}preview-limit";
+
+/// Analiza `read` con la misma validación, duplicados y conflictos que una importación real, dentro
+/// de una transacción que se deshace al terminar. Se detiene tras `limit` registros o `deadline`.
+pub fn preview_import(
+    conn: &Connection,
+    spec: &ImportSpec,
+    limit: Option<u64>,
+    deadline: std::time::Instant,
+    read: impl FnOnce(&mut Sink) -> AppResult<()>,
+) -> AppResult<FoodImportPreview> {
+    conn.execute_batch("BEGIN")?;
+    let result = (|| {
+        let job = create_job(conn, spec)?;
+        let mut imp = Importer {
+            conn,
+            job,
+            spec_source: spec.source_id.clone(),
+            policy: spec.conflict_policy,
+            obtained_at: now(conn)?,
+            c: Counters::default(),
+            in_batch: 0,
+            dry: true,
+        };
+        let mut partial = false;
+        let res = read(&mut |row| {
+            if limit.is_some_and(|l| imp.c.read as u64 >= l) || std::time::Instant::now() > deadline
+            {
+                partial = true;
+                return Err(AppError::validation("preview", PREVIEW_STOP));
+            }
+            imp.row(row)
+        });
+        match res {
+            Ok(()) => {}
+            Err(AppError::Validation { message, .. }) if message == PREVIEW_STOP => {}
+            Err(e) => return Err(e),
+        }
+        save_counters(conn, job, &imp.c)?;
+        let counts = get_job(conn, job)?;
+        let issues = list_issues(conn, job, None, 200, 0)?;
+        let mut st = conn.prepare(
+            "SELECT id, name_es, preparation_state, basis, brand, source_food_id FROM food
+             WHERE import_job_id = ?1 ORDER BY rowid LIMIT 20",
+        )?;
+        type FoodRow = (
+            String,
+            String,
+            String,
+            String,
+            Option<String>,
+            Option<String>,
+        );
+        let foods: Vec<FoodRow> = st
+            .query_map([job], |r| {
+                Ok((
+                    r.get(0)?,
+                    r.get(1)?,
+                    r.get(2)?,
+                    r.get(3)?,
+                    r.get(4)?,
+                    r.get(5)?,
+                ))
+            })?
+            .collect::<Result<_, _>>()?;
+        let mut nst = conn.prepare(
+            "SELECT n.nutrient_code, n.value, d.unit, n.status FROM food_nutrient n
+             JOIN nutrient_definition d ON d.code = n.nutrient_code
+             WHERE n.food_id = ?1 AND n.nutrient_code IN
+               ('energy_kcal', 'protein', 'carbohydrate_total', 'carbohydrate_available', 'carbohydrate_label', 'fat_total', 'fiber')
+             ORDER BY n.nutrient_code",
+        )?;
+        let mut sample = Vec::new();
+        for (id, name, prep_state, basis, brand, sfid) in foods {
+            let nutrients = nst
+                .query_map([&id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))?
+                .collect::<Result<_, _>>()?;
+            sample.push(PreviewFood {
+                name,
+                preparation_state: prep_state,
+                basis,
+                brand,
+                source_food_id: sfid,
+                nutrients,
+            });
+        }
+        Ok(FoodImportPreview {
+            counts,
+            issues,
+            sample,
+            partial,
+            records_limit: limit,
+        })
+    })();
+    conn.execute_batch("ROLLBACK")?;
+    result
 }
 
 /// Marca como fallidos los trabajos que quedaron "en curso" (la app se cerró a mitad).

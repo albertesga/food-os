@@ -319,7 +319,8 @@ pub fn averages(days: &[DayPoint]) -> Vec<AverageRow> {
                 .filter(|d| d.has_log && d.registered[i].value.is_some())
                 .collect();
             let n = with.len();
-            let mean = |xs: Vec<f64>| (!xs.is_empty()).then(|| xs.iter().sum::<f64>() / xs.len() as f64);
+            let mean =
+                |xs: Vec<f64>| (!xs.is_empty()).then(|| xs.iter().sum::<f64>() / xs.len() as f64);
             let targets: Vec<f64> = with.iter().filter_map(|d| d.targets[i]).collect();
             AverageRow {
                 metric: m,
@@ -327,7 +328,11 @@ pub fn averages(days: &[DayPoint]) -> Vec<AverageRow> {
                 value: mean(with.iter().filter_map(|d| d.registered[i].value).collect()),
                 partial: with.iter().any(|d| d.registered[i].partial),
                 days_with_data: n as u32,
-                target: if targets.len() == n { mean(targets) } else { None },
+                target: if targets.len() == n {
+                    mean(targets)
+                } else {
+                    None
+                },
             }
         })
         .collect()
@@ -359,7 +364,11 @@ pub fn slot_regularity(
                 days_logged: logged.len() as u32,
                 days_skipped: sk.len() as u32,
                 days_in_range: n,
-                pct_logged: if n == 0 { 0.0 } else { logged.len() as f64 / n as f64 * 100.0 },
+                pct_logged: if n == 0 {
+                    0.0
+                } else {
+                    logged.len() as f64 / n as f64 * 100.0
+                },
             }
         })
         .collect()
@@ -401,13 +410,15 @@ pub fn top_ingredients(intake: &[IntakeFacts], limit: usize) -> Vec<IngredientRa
     for f in intake {
         let mut seen = BTreeSet::new();
         for i in f.items.iter().filter(|i| i.change != ItemChange::Removed) {
-            let r = by.entry(i.food_id.clone()).or_insert_with(|| IngredientRank {
-                food_id: i.food_id.clone(),
-                name: i.food_name.clone(),
-                entries: 0,
-                grams: 0.0,
-                ml: 0.0,
-            });
+            let r = by
+                .entry(i.food_id.clone())
+                .or_insert_with(|| IngredientRank {
+                    food_id: i.food_id.clone(),
+                    name: i.food_name.clone(),
+                    entries: 0,
+                    grams: 0.0,
+                    ml: 0.0,
+                });
             if seen.insert(i.food_id.as_str()) {
                 r.entries += 1;
             }
@@ -440,7 +451,11 @@ pub fn variety(intake: &[IntakeFacts], weekly: Vec<VarietyRow>) -> Variety {
     Variety {
         distinct_foods: distinct.len() as u32,
         weekly,
-        groups_present: g.groups.iter().filter(|r| r.grams >= GROUP_PRESENT_G).count() as u32,
+        groups_present: g
+            .groups
+            .iter()
+            .filter(|r| r.grams >= GROUP_PRESENT_G)
+            .count() as u32,
         groups: g
             .groups
             .into_iter()
@@ -457,8 +472,12 @@ pub fn variety(intake: &[IntakeFacts], weekly: Vec<VarietyRow>) -> Variety {
 pub fn weekly_variety(intake: &[IntakeFacts]) -> Vec<VarietyRow> {
     let mut weeks: BTreeMap<String, BTreeSet<&str>> = BTreeMap::new();
     for f in intake {
-        let Ok(d) = dates::parse("date", &f.date) else { continue };
-        let set = weeks.entry(dates::format(dates::week_start(d))).or_default();
+        let Ok(d) = dates::parse("date", &f.date) else {
+            continue;
+        };
+        let set = weeks
+            .entry(dates::format(dates::week_start(d)))
+            .or_default();
         for i in f.items.iter().filter(|i| i.change != ItemChange::Removed) {
             set.insert(i.food_id.as_str());
         }
@@ -504,10 +523,9 @@ pub fn target_changes(versions: &[TargetVersion], from: &str, to: &str) -> Targe
         .cloned();
     let mut prev = at_start.clone();
     let mut changes = Vec::new();
-    for v in versions
-        .iter()
-        .filter(|v| v.created_at.as_str() >= start.as_str() && v.created_at.as_str() <= end.as_str())
-    {
+    for v in versions.iter().filter(|v| {
+        v.created_at.as_str() >= start.as_str() && v.created_at.as_str() <= end.as_str()
+    }) {
         let diff = PlanMetric::ALL
             .iter()
             .map(|m| match (&prev, m.of(&v.values)) {
@@ -540,7 +558,11 @@ fn deviations(d: &DayPoint) -> Vec<Deviation> {
             } else {
                 let (v, t) = (reg.value.unwrap_or(0.0), target.unwrap_or(0.0));
                 let diff = v - t;
-                (Some(diff), (t > 0.0).then(|| diff / t * 100.0), DeviationStatus::Ok)
+                (
+                    Some(diff),
+                    (t > 0.0).then(|| diff / t * 100.0),
+                    DeviationStatus::Ok,
+                )
             };
             Deviation {
                 metric: m,
@@ -610,11 +632,7 @@ pub fn monthly(
     }
 }
 
-pub fn weekly(
-    input: ReportInput,
-    shopping: ShoppingSummary,
-    prep: PrepSummary,
-) -> WeeklyReport {
+pub fn weekly(input: ReportInput, shopping: ShoppingSummary, prep: PrepSummary) -> WeeklyReport {
     let days = input
         .days
         .iter()

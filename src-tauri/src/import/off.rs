@@ -168,6 +168,47 @@ pub fn read_jsonl(reader: impl Read, sink: &mut Sink) -> AppResult<()> {
     Ok(())
 }
 
+/// Producto suelto tal como lo devuelve la API v2 (`/api/v2/product/{código}.json`) guardado por el
+/// usuario: `{"code": …, "status": 1, "product": {…, "nutriments": {…}}}`. También acepta el
+/// objeto `product` sin envolver. Mismo mapeo y licencia que el resto de OFF.
+pub fn read_product_json(reader: impl Read, sink: &mut Sink) -> AppResult<()> {
+    let v: Value = serde_json::from_reader(BufReader::new(reader))
+        .map_err(|e| super::file_error(format!("JSON no válido: {e}")))?;
+    if v.get("status").and_then(Value::as_i64) == Some(0) {
+        return Err(super::file_error(
+            "El fichero indica que el producto no se encontró en Open Food Facts.",
+        ));
+    }
+    let product = v.get("product").unwrap_or(&v);
+    let outer_code = v.get("code").cloned();
+    let scalar = |x: &Value| match x {
+        Value::String(s) => Some(s.clone()),
+        Value::Number(n) => Some(n.to_string()),
+        _ => None,
+    };
+    let get = |k: &str| {
+        if k.ends_with("_100g") {
+            product
+                .get("nutriments")
+                .and_then(|n| n.get(k))
+                .and_then(scalar)
+        } else if k == "code" {
+            product.get("code").or(outer_code.as_ref()).and_then(scalar)
+        } else {
+            product.get(k).and_then(scalar)
+        }
+    };
+    if product.get("nutriments").is_none() && product.get("product_name").is_none() {
+        return Err(super::file_error(
+            "No parece un producto de Open Food Facts (faltan «product» y «nutriments»).",
+        ));
+    }
+    sink(Row {
+        row_ref: "producto".into(),
+        draft: draft(&get),
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -196,5 +237,22 @@ mod tests {
         })
         .unwrap();
         assert_eq!(rows[0].draft.as_ref().unwrap().nutrients.len(), 2);
+    }
+
+    #[test]
+    fn producto_suelto_api_v2() {
+        // Fixture SINTÉTICO con la forma de la API v2 (valores inventados).
+        let j = r#"{"code":"3017624010701","status":1,"status_verbose":"product found","product":{"product_name":"Crema X","brands":"Marca","nutriments":{"energy-kcal_100g":539,"proteins_100g":6.3,"fat_100g":30.9}}}"#;
+        let mut rows = vec![];
+        read_product_json(j.as_bytes(), &mut |r| {
+            rows.push(r);
+            Ok(())
+        })
+        .unwrap();
+        let d = rows[0].draft.as_ref().unwrap();
+        assert_eq!(d.source_food_id.as_deref(), Some("3017624010701"));
+        assert_eq!(d.nutrients.len(), 3);
+        assert!(read_product_json(r#"{"status":0}"#.as_bytes(), &mut |_| Ok(())).is_err());
+        assert!(read_product_json(r#"{"a":1}"#.as_bytes(), &mut |_| Ok(())).is_err());
     }
 }

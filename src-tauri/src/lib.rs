@@ -14,6 +14,7 @@ pub fn run() {
     tauri::Builder::default()
         // Solo se usa su API de Rust (el backend abre el diálogo); sin permisos para la webview.
         .plugin(tauri_plugin_dialog::init())
+        .manage(commands::PreviewStore::default())
         .setup(|app| {
             // La BD vive en el directorio de datos de la app; solo local, nunca se envía.
             let dir = app.path().app_data_dir()?;
@@ -58,8 +59,6 @@ pub fn run() {
             commands::get_import_job,
             commands::list_import_jobs,
             commands::list_import_issues,
-            commands::import_food_file,
-            commands::import_bundled_dataset,
             commands::calculate_meal,
             commands::summarize_day,
             commands::distribute_meal_targets,
@@ -174,6 +173,21 @@ pub fn run() {
             commands::export_dataset,
             commands::export_backup,
             commands::get_export_info,
+            commands::preview_food_file,
+            commands::preview_bundled_dataset,
+            commands::confirm_food_import,
+            commands::preview_data_import,
+            commands::confirm_data_import,
+            commands::list_data_import_jobs,
+            commands::list_data_import_issues,
+            commands::list_connectors,
+            commands::grant_connector,
+            commands::revoke_connector,
+            commands::list_training_suggestions,
+            commands::apply_training_suggestion,
+            commands::dismiss_training_suggestion,
+            commands::get_privacy_info,
+            commands::delete_all_data,
         ])
         .run(tauri::generate_context!())
         .expect("error al iniciar FOOD OS");

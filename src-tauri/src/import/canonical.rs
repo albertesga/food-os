@@ -52,7 +52,7 @@ pub const PROVENANCE_COLUMNS: &[&str] = &[
 ];
 
 /// Cabecera de nutriente: `code`, `code[unit]` o `code (unit)`.
-fn nutrient_header(h: &str) -> Option<(String, Option<String>)> {
+pub(crate) fn nutrient_header(h: &str) -> Option<(String, Option<String>)> {
     let h = h.trim();
     let (code, unit) = match h.find(['[', '(']) {
         Some(i) => (
@@ -65,7 +65,7 @@ fn nutrient_header(h: &str) -> Option<(String, Option<String>)> {
     nutrients::find(&code).map(|_| (code, unit))
 }
 
-fn parse_number(s: &str) -> Option<f64> {
+pub(crate) fn parse_number(s: &str) -> Option<f64> {
     let t = s.trim();
     let t = if t.contains(',') && !t.contains('.') {
         t.replace(',', ".")
@@ -76,7 +76,7 @@ fn parse_number(s: &str) -> Option<f64> {
 }
 
 /// Valor de celda → (valor, estado). `None` = sin dato (no se guarda).
-fn parse_cell(s: &str) -> Result<Option<(Option<f64>, ValueStatus)>, String> {
+pub(crate) fn parse_cell(s: &str) -> Result<Option<(Option<f64>, ValueStatus)>, String> {
     let t = s.trim().to_lowercase();
     if t.is_empty() {
         return Ok(None);
@@ -177,7 +177,7 @@ fn build(
     })
 }
 
-fn detect_delimiter(first_line: &str) -> u8 {
+pub(crate) fn detect_delimiter(first_line: &str) -> u8 {
     let c = |ch| first_line.matches(ch).count();
     if c('\t') > c(',') && c('\t') >= c(';') {
         b'\t'

@@ -657,6 +657,25 @@ pub fn log_intake(conn: &mut Connection, input: LogInput) -> AppResult<i64> {
 }
 
 /// Completar desde el planificador (Fase 7): registro tal como se planificó.
+/// Fase 10 (importación): calcula el registro como lo haría `log_intake`, sin escribir nada.
+pub(crate) fn preview_totals(conn: &Connection, input: LogInput) -> AppResult<Vec<StoredTotal>> {
+    Ok(prepare(conn, input, None)?.totals)
+}
+
+/// Fase 10 (importación): registra dentro de una transacción ajena (para enlazar la procedencia en
+/// la misma transacción). Sin «guardar como comida».
+pub(crate) fn log_in_tx(tx: &Transaction, input: LogInput) -> AppResult<(i64, Vec<StoredTotal>)> {
+    if input.save_as_meal.is_some() {
+        return Err(AppError::validation(
+            "saveAsMeal",
+            "No disponible al importar.",
+        ));
+    }
+    let p = prepare(tx, input, None)?;
+    let (id, _) = insert(tx, &p, None)?;
+    Ok((id, p.totals))
+}
+
 pub fn log_plan_as_planned(conn: &mut Connection, plan_entry_id: i64) -> AppResult<(i64, i64)> {
     let p = prepare(
         conn,

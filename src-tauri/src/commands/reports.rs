@@ -15,25 +15,46 @@ use crate::domain::reports::{MonthlyReport, WeeklyReport};
 use crate::error::{AppError, AppResult};
 
 #[tauri::command]
-pub async fn get_monthly_report(state: State<'_, AppState>, month: String) -> AppResult<MonthlyReport> {
+pub async fn get_monthly_report(
+    state: State<'_, AppState>,
+    month: String,
+) -> AppResult<MonthlyReport> {
     reports_repo::monthly(&lock(&state)?.db, &month)
 }
 
 #[tauri::command]
-pub async fn get_weekly_report(state: State<'_, AppState>, date: String) -> AppResult<WeeklyReport> {
+pub async fn get_weekly_report(
+    state: State<'_, AppState>,
+    date: String,
+) -> AppResult<WeeklyReport> {
     reports_repo::weekly(&lock(&state)?.db, &date)
 }
 
 pub(crate) fn sanitize(stem: &str) -> String {
     let s: String = stem
         .chars()
-        .map(|c| if c.is_alphanumeric() || c == '-' { c } else { '_' })
+        .map(|c| {
+            if c.is_alphanumeric() || c == '-' {
+                c
+            } else {
+                '_'
+            }
+        })
         .take(60)
         .collect();
-    if s.is_empty() { "foodos".into() } else { s }
+    if s.is_empty() {
+        "foodos".into()
+    } else {
+        s
+    }
 }
 
-pub(crate) fn pick_save(app: &AppHandle, title: &str, file_name: &str, ext: &str) -> AppResult<Option<PathBuf>> {
+pub(crate) fn pick_save(
+    app: &AppHandle,
+    title: &str,
+    file_name: &str,
+    ext: &str,
+) -> AppResult<Option<PathBuf>> {
     let Some(picked) = app
         .dialog()
         .file()
@@ -56,7 +77,9 @@ fn write_file(path: &PathBuf, bytes: &[u8]) -> AppResult<()> {
 }
 
 fn file_name(p: &std::path::Path) -> String {
-    p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default()
+    p.file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default()
 }
 
 #[derive(Debug, Clone, Copy, Deserialize)]
@@ -103,7 +126,13 @@ pub async fn export_report(
         }
     };
     let ext = format.extension();
-    let Some(path) = pick_save(&app, "Exportar informe", &format!("{}.{ext}", sanitize(&stem)), ext)? else {
+    let Some(path) = pick_save(
+        &app,
+        "Exportar informe",
+        &format!("{}.{ext}", sanitize(&stem)),
+        ext,
+    )?
+    else {
         return Ok(None);
     };
     write_file(&path, &bytes)?;
@@ -139,22 +168,40 @@ pub async fn export_dataset(
     } else {
         format!("foodos-{}", request.dataset.key())
     };
-    let Some(path) = pick_save(&app, &format!("Exportar {}", request.dataset.label().to_lowercase()), &format!("{}.{ext}", sanitize(&stem)), ext)? else {
+    let Some(path) = pick_save(
+        &app,
+        &format!("Exportar {}", request.dataset.label().to_lowercase()),
+        &format!("{}.{ext}", sanitize(&stem)),
+        ext,
+    )?
+    else {
         return Ok(None);
     };
     let f = std::fs::File::create(&path)
         .map_err(|e| AppError::validation("file", format!("No se pudo crear el fichero: {e}")))?;
     let mut w = std::io::BufWriter::new(f);
     let res = match export_conn(&state)? {
-        Some(c) => export_repo::write_dataset(&c, request.dataset, request.format, &from, &to, &mut w),
-        None => export_repo::write_dataset(&lock(&state)?.db, request.dataset, request.format, &from, &to, &mut w),
+        Some(c) => {
+            export_repo::write_dataset(&c, request.dataset, request.format, &from, &to, &mut w)
+        }
+        None => export_repo::write_dataset(
+            &lock(&state)?.db,
+            request.dataset,
+            request.format,
+            &from,
+            &to,
+            &mut w,
+        ),
     };
     let res = res.and_then(|n| {
         std::io::Write::flush(&mut w).map_err(|e| AppError::validation("file", e.to_string()))?;
         Ok(n)
     });
     match res {
-        Ok(records) => Ok(Some(ExportResult { file_name: file_name(&path), records })),
+        Ok(records) => Ok(Some(ExportResult {
+            file_name: file_name(&path),
+            records,
+        })),
         Err(e) => {
             drop(w);
             let _ = std::fs::remove_file(&path);
@@ -164,8 +211,17 @@ pub async fn export_dataset(
 }
 
 #[tauri::command]
-pub async fn export_backup(app: AppHandle, state: State<'_, AppState>) -> AppResult<Option<BackupManifest>> {
-    let Some(path) = pick_save(&app, "Copia completa de mis datos", "foodos-copia-completa.zip", "zip")? else {
+pub async fn export_backup(
+    app: AppHandle,
+    state: State<'_, AppState>,
+) -> AppResult<Option<BackupManifest>> {
+    let Some(path) = pick_save(
+        &app,
+        "Copia completa de mis datos",
+        "foodos-copia-completa.zip",
+        "zip",
+    )?
+    else {
         return Ok(None);
     };
     let f = std::fs::File::create(&path)

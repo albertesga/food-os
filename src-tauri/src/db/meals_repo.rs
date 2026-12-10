@@ -284,6 +284,34 @@ fn insert_version(tx: &Transaction, meal_id: i64, draft: &MealDraft, at: &str) -
     Ok(vid)
 }
 
+/// Fase 10 (importación): crea una comida nueva con su primera versión dentro de `tx`, con las
+/// mismas validaciones que `save_meal` (incluidas las exclusiones estrictas). Nunca toca otra comida.
+pub(crate) fn create_meal_in_tx(
+    tx: &Transaction,
+    name: &str,
+    draft: &MealDraft,
+    notes: Option<String>,
+) -> AppResult<i64> {
+    let name = clean_name(name)?;
+    let notes = clean_text("notes", notes)?;
+    draft.validate()?;
+    require_ingredients(draft)?;
+    let ids: Vec<&str> = draft
+        .ingredients
+        .iter()
+        .map(|i| i.food_id.as_str())
+        .collect();
+    super::preferences_repo::ensure_allowed(tx, &ids)?;
+    let at = now(tx)?;
+    tx.execute(
+        "INSERT INTO meal (name, notes, created_at, updated_at) VALUES (?1, ?2, ?3, ?3)",
+        params![name, notes, at],
+    )?;
+    let id = tx.last_insert_rowid();
+    insert_version(tx, id, draft, &at)?;
+    Ok(id)
+}
+
 pub fn save_meal(conn: &mut Connection, input: SaveMealInput) -> AppResult<MealDetail> {
     let name = clean_name(&input.name)?;
     let notes = clean_text("notes", input.notes)?;

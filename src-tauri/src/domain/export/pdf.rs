@@ -125,7 +125,13 @@ pub fn text_width(s: &str, bold: bool, size: f32) -> f32 {
     let table = if bold { &HELVETICA_BOLD } else { &HELVETICA };
     let units: u32 = encode(s)
         .into_iter()
-        .map(|b| if b >= 32 { table[(b - 32) as usize] as u32 } else { 0 })
+        .map(|b| {
+            if b >= 32 {
+                table[(b - 32) as usize] as u32
+            } else {
+                0
+            }
+        })
         .sum();
     units as f32 * size / 1000.0
 }
@@ -322,13 +328,21 @@ fn assemble(pages: &[Vec<u8>], title: &str, created: &str) -> Vec<u8> {
     objs.push(format!("<< /Type /Pages /Kids [{}] /Count {n} >>", kids.join(" ")).into_bytes());
     for base in ["Helvetica", "Helvetica-Bold"] {
         objs.push(
-            format!("<< /Type /Font /Subtype /Type1 /BaseFont /{base} /Encoding /WinAnsiEncoding >>")
-                .into_bytes(),
+            format!(
+                "<< /Type /Font /Subtype /Type1 /BaseFont /{base} /Encoding /WinAnsiEncoding >>"
+            )
+            .into_bytes(),
         );
     }
     let mut info = b"<< /Title ".to_vec();
     info.extend(pdf_string(title));
-    info.extend(format!(" /Producer (FOOD OS) /CreationDate ({}) >>", pdf_date(created)).into_bytes());
+    info.extend(
+        format!(
+            " /Producer (FOOD OS) /CreationDate ({}) >>",
+            pdf_date(created)
+        )
+        .into_bytes(),
+    );
     objs.push(info);
     for (i, content) in pages.iter().enumerate() {
         objs.push(
@@ -378,7 +392,9 @@ mod tests {
                 Block::Paragraph("Energía media: ≥ 2.000 kcal — proteína “120 g” (año ñ)".into()),
                 Block::Table(Table {
                     headers: vec!["Métrica".into(), "Valor".into()],
-                    rows: (0..rows).map(|i| vec![format!("fila {i}"), format!("{i}")]).collect(),
+                    rows: (0..rows)
+                        .map(|i| vec![format!("fila {i}"), format!("{i}")])
+                        .collect(),
                     widths: vec![3.0, 1.0],
                     right: vec![false, true],
                 }),
@@ -422,12 +438,20 @@ mod tests {
         assert!(out[start..].starts_with(b"xref"));
         // Cada entrada de la tabla xref apunta al inicio de su objeto.
         let table = &text[start..];
-        for (i, l) in table.lines().skip(3).take_while(|l| l.ends_with(" n ")).enumerate() {
+        for (i, l) in table
+            .lines()
+            .skip(3)
+            .take_while(|l| l.ends_with(" n "))
+            .enumerate()
+        {
             let off: usize = l[..10].parse().unwrap();
             assert!(out[off..].starts_with(format!("{} 0 obj", i + 1).as_bytes()));
         }
         let pages = text.matches("/Type /Page ").count();
-        assert!(pages >= 3, "200 filas deben ocupar varias páginas, hay {pages}");
+        assert!(
+            pages >= 3,
+            "200 filas deben ocupar varias páginas, hay {pages}"
+        );
         assert!(text.contains(&format!("de {pages})")));
         assert!(text.contains("/CreationDate (D:20270401080000Z)"));
         // Determinista.

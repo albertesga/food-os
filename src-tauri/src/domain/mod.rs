@@ -6,6 +6,7 @@ pub mod engine;
 pub mod export;
 pub mod foods;
 pub mod generator;
+pub mod interop;
 pub mod meals;
 pub mod nutrition;
 pub mod planner;

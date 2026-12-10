@@ -6,7 +6,7 @@ use std::io::{Seek, Write};
 use rusqlite::{params, Connection};
 use serde_json::{json, Map, Value};
 
-use super::{reports_repo::APP_VERSION, repo};
+use super::{repo, reports_repo::APP_VERSION};
 use crate::domain::composition::nutrients::NUTRIENTS;
 use crate::domain::export::{json_head, Dataset, ExportFormat, JSON_TAIL};
 use crate::domain::planner::dates;
@@ -38,7 +38,10 @@ pub fn range(req: &ExportRequest) -> AppResult<(String, String)> {
             Ok((f.clone(), t.clone()))
         }
         (None, None) => Ok(("0000-01-01".into(), "9999-12-31".into())),
-        _ => Err(AppError::validation("from", "Indica las dos fechas del rango.")),
+        _ => Err(AppError::validation(
+            "from",
+            "Indica las dos fechas del rango.",
+        )),
     }
 }
 
@@ -156,7 +159,7 @@ fn meals(conn: &Connection, emit: &mut Emit) -> AppResult<()> {
     let mut ist = conn.prepare_cached(
         "SELECT i.position, i.food_id, f.name_es, f.source_id, f.source_food_id, f.preparation_state,
                 f.basis, i.role, q.amount, q.unit, q.portion_label, q.measured_as, q.weighed_state,
-                q.edible_amount, i.locked
+                q.edible_amount, i.locked, q.user_yield_pct, q.label_net_g, q.label_drained_g
          FROM meal_ingredient i
          JOIN meal_ingredient_quantity q ON q.version_id = i.version_id AND q.position = i.position
          JOIN food f ON f.id = i.food_id
@@ -166,16 +169,41 @@ fn meals(conn: &Connection, emit: &mut Emit) -> AppResult<()> {
         "SELECT nutrient_code, unit, value, status FROM meal_nutrient_snapshot
          WHERE version_id = ?1 AND scope = 'total' ORDER BY nutrient_code",
     )?;
-    let mut tags = conn.prepare_cached("SELECT tag FROM meal_tag WHERE meal_id = ?1 ORDER BY tag")?;
-    let ms: Vec<(i64, String, Option<String>, Option<String>, String, String, bool)> = st
+    let mut tags =
+        conn.prepare_cached("SELECT tag FROM meal_tag WHERE meal_id = ?1 ORDER BY tag")?;
+    type MealRow = (
+        i64,
+        String,
+        Option<String>,
+        Option<String>,
+        String,
+        String,
+        bool,
+    );
+    let ms: Vec<MealRow> = st
         .query_map([], |r| {
-            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?, r.get(6)?))
+            Ok((
+                r.get(0)?,
+                r.get(1)?,
+                r.get(2)?,
+                r.get(3)?,
+                r.get(4)?,
+                r.get(5)?,
+                r.get(6)?,
+            ))
         })?
         .collect::<Result<_, _>>()?;
     for (id, name, notes, instructions, created, updated, fav) in ms {
         let versions: Vec<(i64, i64, String, f64, f64, String)> = vst
             .query_map([id], |r| {
-                Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?))
+                Ok((
+                    r.get(0)?,
+                    r.get(1)?,
+                    r.get(2)?,
+                    r.get(3)?,
+                    r.get(4)?,
+                    r.get(5)?,
+                ))
             })?
             .collect::<Result<_, _>>()?;
         let mut vs = Vec::new();
@@ -198,6 +226,9 @@ fn meals(conn: &Connection, emit: &mut Emit) -> AppResult<()> {
                         "weighed_state": r.get::<_, Option<String>>(12)?,
                         "edible_amount": r.get::<_, f64>(13)?,
                         "locked": r.get::<_, bool>(14)?,
+                        "user_yield_pct": r.get::<_, Option<f64>>(15)?,
+                        "label_net_g": r.get::<_, Option<f64>>(16)?,
+                        "label_drained_g": r.get::<_, Option<f64>>(17)?,
                     }))
                 })?
                 .collect::<Result<_, _>>()?;
@@ -217,7 +248,9 @@ fn meals(conn: &Connection, emit: &mut Emit) -> AppResult<()> {
                 "ingredients": ingredients, "totals": totals,
             }));
         }
-        let t: Vec<String> = tags.query_map([id], |r| r.get(0))?.collect::<Result<_, _>>()?;
+        let t: Vec<String> = tags
+            .query_map([id], |r| r.get(0))?
+            .collect::<Result<_, _>>()?;
         emit(json!({
             "meal_id": id, "name": name, "notes": notes, "instructions": instructions,
             "created_at": created, "updated_at": updated, "favorite": fav, "tags": t,
@@ -461,49 +494,120 @@ struct CsvSpec {
 
 fn csv_spec(d: Dataset) -> CsvSpec {
     match d {
-        Dataset::Foods | Dataset::CustomFoods => CsvSpec { explode: None, cols: &[] },
+        Dataset::Foods | Dataset::CustomFoods => CsvSpec {
+            explode: None,
+            cols: &[],
+        },
         Dataset::Meals => CsvSpec {
             explode: Some("ingredients"),
             cols: &[
-                "meal_id", "name", "favorite", "version.version_id", "version.version_no",
-                "version.servings", "version.created_at", "item.position", "item.food_id",
-                "item.food_name", "item.source_id", "item.source_food_id", "item.preparation_state",
-                "item.basis", "item.role", "item.amount", "item.unit", "item.measured_as",
-                "item.weighed_state", "item.edible_amount",
+                "meal_id",
+                "name",
+                "favorite",
+                "version.version_id",
+                "version.version_no",
+                "version.servings",
+                "version.created_at",
+                "item.position",
+                "item.food_id",
+                "item.food_name",
+                "item.source_id",
+                "item.source_food_id",
+                "item.preparation_state",
+                "item.basis",
+                "item.role",
+                "item.amount",
+                "item.unit",
+                "item.measured_as",
+                "item.weighed_state",
+                "item.edible_amount",
             ],
         },
         Dataset::Plans => CsvSpec {
             explode: None,
             cols: &[
-                "plan_entry_id", "date", "slot_position", "slot_name", "time", "meal_id",
-                "meal_name", "meal_version_id", "servings", "status", "origin", "meal_log_id",
-                "created_at", "updated_at",
+                "plan_entry_id",
+                "date",
+                "slot_position",
+                "slot_name",
+                "time",
+                "meal_id",
+                "meal_name",
+                "meal_version_id",
+                "servings",
+                "status",
+                "origin",
+                "meal_log_id",
+                "created_at",
+                "updated_at",
             ],
         },
         Dataset::Intake => CsvSpec {
             explode: Some("items"),
             cols: &[
-                "entry_id", "date", "time", "slot_name", "value_kind", "source", "label", "meal_id",
-                "meal_version_id", "servings", "replaces_id", "logged_at", "voided_at",
-                "import.source", "item.position", "item.food_id", "item.food_name",
-                "item.source_id", "item.source_food_id", "item.preparation_state", "item.amount",
-                "item.unit", "item.measured_as", "item.edible_amount", "item.edible_unit",
-                "item.change", "total.energy_kcal", "total.protein", "total.carbohydrate",
-                "total.fat_total", "total.fiber",
+                "entry_id",
+                "date",
+                "time",
+                "slot_name",
+                "value_kind",
+                "source",
+                "label",
+                "meal_id",
+                "meal_version_id",
+                "servings",
+                "replaces_id",
+                "logged_at",
+                "voided_at",
+                "import.source",
+                "item.position",
+                "item.food_id",
+                "item.food_name",
+                "item.source_id",
+                "item.source_food_id",
+                "item.preparation_state",
+                "item.amount",
+                "item.unit",
+                "item.measured_as",
+                "item.edible_amount",
+                "item.edible_unit",
+                "item.change",
+                "total.energy_kcal",
+                "total.protein",
+                "total.carbohydrate",
+                "total.fat_total",
+                "total.fiber",
             ],
         },
         Dataset::Targets => CsvSpec {
             explode: None,
             cols: &[
-                "target_id", "created_at", "method", "energy_kcal", "protein_g", "carbs_g", "fat_g",
-                "fiber_g", "vegetables_g", "fruit_g", "micronutrients",
+                "target_id",
+                "created_at",
+                "method",
+                "energy_kcal",
+                "protein_g",
+                "carbs_g",
+                "fat_g",
+                "fiber_g",
+                "vegetables_g",
+                "fruit_g",
+                "micronutrients",
             ],
         },
         Dataset::BodyMeasurements => CsvSpec {
             explode: None,
             cols: &[
-                "measurement_id", "date", "kind", "label", "value", "unit", "note", "created_at",
-                "voided_at", "import.source", "import.external_key",
+                "measurement_id",
+                "date",
+                "kind",
+                "label",
+                "value",
+                "unit",
+                "note",
+                "created_at",
+                "voided_at",
+                "import.source",
+                "import.external_key",
             ],
         },
     }
@@ -536,23 +640,53 @@ fn header(path: &str) -> String {
 /// Columnas de la plantilla canónica (reimportable) + procedencia (el importador las ignora).
 fn food_headers() -> Vec<String> {
     let mut h: Vec<String> = [
-        "source_food_id", "name", "preparation_state", "basis", "brand", "barcode", "category",
-        "food_group", "scientific_name", "aliases", "edible_portion_pct", "portion_label",
-        "portion_grams", "notes",
+        "source_food_id",
+        "name",
+        "preparation_state",
+        "basis",
+        "brand",
+        "barcode",
+        "category",
+        "food_group",
+        "scientific_name",
+        "aliases",
+        "edible_portion_pct",
+        "portion_label",
+        "portion_grams",
+        "notes",
     ]
     .iter()
     .map(|s| s.to_string())
     .collect();
-    h.extend(crate::import::canonical::PROVENANCE_COLUMNS.iter().map(|s| s.to_string()));
-    h.extend(NUTRIENTS.iter().map(|n| format!("{}[{}]", n.code, n.unit.as_str())));
+    h.extend(
+        crate::import::canonical::PROVENANCE_COLUMNS
+            .iter()
+            .map(|s| s.to_string()),
+    );
+    h.extend(
+        NUTRIENTS
+            .iter()
+            .map(|n| format!("{}[{}]", n.code, n.unit.as_str())),
+    );
     h
 }
 
 fn food_row(rec: &Value) -> Vec<String> {
     let mut row: Vec<String> = [
-        "source_food_id", "name", "preparation_state", "basis", "brand", "barcode", "category",
-        "food_group", "scientific_name", "aliases", "edible_portion_pct", "portion_label",
-        "portion_grams", "notes",
+        "source_food_id",
+        "name",
+        "preparation_state",
+        "basis",
+        "brand",
+        "barcode",
+        "category",
+        "food_group",
+        "scientific_name",
+        "aliases",
+        "edible_portion_pct",
+        "portion_label",
+        "portion_grams",
+        "notes",
     ]
     .iter()
     .map(|k| cell(&rec[*k]))
@@ -582,7 +716,10 @@ fn csv_rows(d: Dataset, rec: &Value) -> Vec<Vec<String>> {
     }
     let spec = csv_spec(d);
     let one = |item: Option<&Value>, version: Option<&Value>| -> Vec<String> {
-        spec.cols.iter().map(|p| lookup(rec, item, version, p)).collect()
+        spec.cols
+            .iter()
+            .map(|p| lookup(rec, item, version, p))
+            .collect()
     };
     match spec.explode {
         None => vec![one(None, None)],
@@ -691,8 +828,16 @@ pub fn write_backup(conn: &Connection, w: impl Write + Seek) -> AppResult<Backup
         if d == Dataset::CustomFoods {
             continue; // incluidos en la base de alimentos
         }
-        zip.start_file(format!("{}.json", d.key()), opts).map_err(zerr)?;
-        let n = write_dataset(conn, d, ExportFormat::Json, "0000-01-01", "9999-12-31", &mut zip)?;
+        zip.start_file(format!("{}.json", d.key()), opts)
+            .map_err(zerr)?;
+        let n = write_dataset(
+            conn,
+            d,
+            ExportFormat::Json,
+            "0000-01-01",
+            "9999-12-31",
+            &mut zip,
+        )?;
         counts.push((d.key().to_string(), n));
     }
     let migration: i64 = conn.query_row("PRAGMA user_version", [], |r| r.get(0))?;
@@ -713,7 +858,9 @@ pub fn write_backup(conn: &Connection, w: impl Write + Seek) -> AppResult<Backup
 /// Nº de registros de salud por conjunto (aviso previo a exportar).
 pub fn health_counts(conn: &Connection) -> AppResult<(i64, i64)> {
     let intake: i64 = conn.query_row("SELECT COUNT(*) FROM intake_entry", [], |r| r.get(0))?;
-    let body: i64 = conn.query_row("SELECT COUNT(*) FROM body_measurement", params![], |r| r.get(0))?;
+    let body: i64 = conn.query_row("SELECT COUNT(*) FROM body_measurement", params![], |r| {
+        r.get(0)
+    })?;
     Ok((intake, body))
 }
 
