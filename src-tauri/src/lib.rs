@@ -21,6 +21,8 @@ pub fn run() {
             let path = dir.join("food-os.sqlite3");
             let db = db::open(&path)?;
             db::foods_repo::fail_stale_jobs(&db)?;
+            // Primer arranque: importa los alimentos USDA incluidos (CC0) en segundo plano.
+            commands::spawn_first_run_import(path.clone());
             app.manage::<AppState>(Mutex::new(AppStateInner {
                 db,
                 db_path: Some(path),
@@ -62,6 +64,18 @@ pub fn run() {
             commands::summarize_day,
             commands::distribute_meal_targets,
             commands::generate_targets,
+            commands::evaluate_meal,
+            commands::save_meal,
+            commands::list_meals,
+            commands::list_meal_tags,
+            commands::get_meal,
+            commands::duplicate_meal,
+            commands::rename_meal,
+            commands::update_meal_details,
+            commands::set_meal_favorite,
+            commands::set_meal_tags,
+            commands::set_meal_image,
+            commands::list_recent_foods,
         ])
         .run(tauri::generate_context!())
         .expect("error al iniciar FOOD OS");

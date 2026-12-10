@@ -1008,7 +1008,7 @@ fn summary_from_row(r: &rusqlite::Row) -> rusqlite::Result<FoodSummary> {
     })
 }
 
-fn summary(conn: &Connection, id: &str) -> AppResult<FoodSummary> {
+pub(crate) fn summary(conn: &Connection, id: &str) -> AppResult<FoodSummary> {
     conn.prepare_cached(&format!(
         "SELECT f.id, f.name_es, f.kind, f.preparation_state, f.basis, f.brand, f.category, g.name, f.source_id,
                 s.name, s.source_type, f.verification_status, ne.value, np.value, {CARB}, nfa.value,

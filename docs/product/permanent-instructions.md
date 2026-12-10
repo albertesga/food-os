@@ -60,6 +60,7 @@ Maintain two separate nutritional visualizations.
 | 1 | Onboarding nutricional | Implementada ([detalle](phase-1-onboarding.md)) |
 | 2 | Base de composición de alimentos | Implementada ([detalle](phase-2-food-database.md)) |
 | 3 | Motor de cálculo nutricional | Implementada ([detalle](phase-3-nutrition-engine.md)) |
-| 4–10 | Según los prompts maestros de Tito | No empezar sin petición explícita |
+| 4 | Constructor interactivo de platos | Implementada ([detalle](phase-4-meal-builder.md)) |
+| 5–10 | Según los prompts maestros de Tito | No empezar sin petición explícita |
 
 Regla: al terminar una fase, **no empezar la siguiente automáticamente**.

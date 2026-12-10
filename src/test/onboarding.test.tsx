@@ -60,6 +60,8 @@ describe('asistente', () => {
       return null;
     });
     const user = userEvent.setup();
+    // Con el onboarding completo la app abre en «Platos» (Fase 4).
+    await user.click(await screen.findByRole('button', { name: 'Perfil y preferencias' }));
     await user.click(await screen.findByRole('button', { name: 'Editar Comidas (2)' }));
     expect(await screen.findByRole('heading', { name: '¿Cuántas comidas haces al día?' })).toBeInTheDocument();
     const time = screen.getByLabelText('Hora de Cena');

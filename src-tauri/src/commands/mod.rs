@@ -4,9 +4,11 @@
 pub mod engine;
 pub mod food_db;
 pub mod handlers;
+pub mod meals;
 
 pub use engine::*;
 pub use food_db::*;
+pub use meals::*;
 
 use rusqlite::Connection;
 use std::sync::{Mutex, MutexGuard};
