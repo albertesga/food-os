@@ -7,5 +7,6 @@ pub mod foods;
 pub mod generator;
 pub mod meals;
 pub mod nutrition;
+pub mod planner;
 pub mod preferences;
 pub mod profile;

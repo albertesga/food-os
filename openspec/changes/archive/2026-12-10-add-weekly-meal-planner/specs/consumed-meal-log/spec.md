@@ -1,0 +1,18 @@
+## ADDED Requirements
+
+### Requirement: Registro consumido separado del plan
+Completar una entrada SHALL crear un registro en el histórico de consumido con fecha, franja, hora, comida, versión y raciones. El histórico MUST ser inmutable: no se actualiza ni se borra. Deshacer una completada SHALL añadir una anulación conservando el registro original, y la entrada vuelve a estar planificada.
+
+#### Scenario: Completar
+- **GIVEN** una entrada planificada
+- **WHEN** se marca como completada
+- **THEN** existe un registro de consumido con su versión y raciones, y la entrada se muestra «completada»
+
+#### Scenario: Deshacer
+- **GIVEN** una entrada completada
+- **WHEN** se deshace
+- **THEN** el registro sigue existiendo con una anulación, deja de contar como consumido y la entrada vuelve a ser editable
+
+#### Scenario: Borrado rechazado
+- **WHEN** se intenta borrar o actualizar un registro de consumido en la base de datos
+- **THEN** la operación se aborta

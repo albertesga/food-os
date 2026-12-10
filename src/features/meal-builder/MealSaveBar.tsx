@@ -7,6 +7,8 @@ import { mealApi, mk, type MealDetail, type MealDraft } from '@/lib/meals';
 import { cn } from '@/lib/utils';
 import { shrinkImage } from './image';
 import { useBuilder } from './store';
+import { usePlanner } from '@/features/planner/store';
+import { plannerApi, plk } from '@/lib/planner';
 
 function TagInput({ tags, onChange }: { tags: string[]; onChange: (t: string[]) => void }) {
   const [text, setText] = useState('');
@@ -54,7 +56,21 @@ export function MealSaveBar({ draft }: { draft: MealDraft }) {
   const save = useMutation({
     mutationFn: (asNew: boolean) =>
       mealApi.save({ mealId: asNew ? null : saved?.id ?? null, name: s.name, draft, notes: s.notes || null, instructions: s.instructions || null, tags: s.tags }),
-    onSuccess: (m) => done(m, m.version.versionNo > 1 ? `Guardada la versión ${m.version.versionNo}. Las anteriores se conservan.` : 'Comida guardada.'),
+    onSuccess: async (m) => {
+      done(m, m.version.versionNo > 1 ? `Guardada la versión ${m.version.versionNo}. Las anteriores se conservan.` : 'Comida guardada.');
+      // Comida nueva pedida desde una franja del planificador: se asigna a esa franja.
+      const pending = usePlanner.getState().pendingAssign;
+      if (pending && m.version.versionNo === 1) {
+        try {
+          await plannerApi.add({ date: pending.date, slotPosition: pending.slotPosition, mealId: m.id });
+          usePlanner.getState().set({ pendingAssign: null });
+          void qc.invalidateQueries({ queryKey: plk.all });
+          setMsg(`Comida guardada y asignada a ${pending.slotName} del ${pending.date}.`);
+        } catch (e) {
+          setMsg(`Comida guardada, pero no se pudo asignar al plan: ${errorMessage(e)}`);
+        }
+      }
+    },
   });
   const details = useMutation({
     mutationFn: async () => {
