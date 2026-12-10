@@ -73,7 +73,7 @@ pub fn save_goals(conn: &mut Connection, g: Goals) -> AppResult<Goals> {
     Ok(g)
 }
 
-fn require_profile(conn: &Connection) -> AppResult<Profile> {
+pub(crate) fn require_profile(conn: &Connection) -> AppResult<Profile> {
     repo::get_profile(conn)?
         .ok_or_else(|| AppError::validation("profile", "Completa primero tu perfil."))
 }

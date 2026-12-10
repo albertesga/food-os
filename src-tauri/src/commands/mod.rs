@@ -1,9 +1,11 @@
 //! Capa IPC fina: obtiene la conexión, delega en `handlers` y devuelve `Result<T, AppError>`.
 //! Comandos `async`: Tauri los ejecuta fuera del hilo principal, así SQLite no bloquea la UI.
 //! El `Mutex` es de std porque el guard nunca cruza un `.await`.
+pub mod engine;
 pub mod food_db;
 pub mod handlers;
 
+pub use engine::*;
 pub use food_db::*;
 
 use rusqlite::Connection;
