@@ -5,7 +5,11 @@ pub mod generator_repo;
 pub mod meals_repo;
 pub mod planner_repo;
 pub mod preferences_repo;
+pub mod prep_repo;
 pub mod repo;
+pub mod shopping_repo;
+#[cfg(test)]
+pub(crate) mod test_support;
 
 use rusqlite::Connection;
 use std::path::Path;
@@ -37,6 +41,10 @@ const MIGRATIONS: &[(&str, &str)] = &[
     (
         "0006_meal_planner",
         include_str!("../../migrations/0006_meal_planner.sql"),
+    ),
+    (
+        "0007_shopping_meal_prep",
+        include_str!("../../migrations/0007_shopping_meal_prep.sql"),
     ),
 ];
 

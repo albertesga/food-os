@@ -14,3 +14,7 @@ Ficheros oficiales **sin modificar**, descargados de <https://fdc.nal.usda.gov/d
 - **BEDCA (AESAN)**: sus condiciones no permiten reproducción ni usos no personales/educativos/no comerciales sin autorización expresa de AESAN/BEDCA, y no ofrece descarga masiva. El usuario puede importar datos BEDCA que obtenga para uso personal con la plantilla canónica.
 - **USDA Branded Foods**: 187 MB comprimido, supera el límite de 100 MB por fichero de GitHub. Importable como fichero del usuario.
 - **Open Food Facts**: volcados de varios GB (ODbL). Importable como fichero del usuario; si se redistribuye, debe ser bajo ODbL con atribución.
+
+## Seguridad alimentaria (`food-safety/guidance.json`)
+
+Fichas de conservación redactadas en español a partir de fuentes oficiales y verificadas a mano el 2026-12-10 (fuente, organismo, URL y fecha de consulta en cada ficha): FoodSafety.gov «Cold Food Storage Chart», USDA-FSIS «Steps to Keep Food Safe» y AESAN «Intoxicación y toxiinfección por Bacillus cereus» (14/01/2026). Solo se incluyen plazos que la fuente da para esa categoría; donde no hay plazo, la ficha no lo tiene. Revisar si las fuentes cambian.

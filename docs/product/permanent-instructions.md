@@ -64,6 +64,7 @@ Maintain two separate nutritional visualizations.
 | 5 | Preferencias alimentarias y filtros | Implementada ([detalle](phase-5-food-preferences.md)) |
 | 6 | Generador automático de comidas | Implementada ([detalle](phase-6-meal-generator.md)) |
 | 7 | Planificador diario y semanal | Implementada ([detalle](phase-7-meal-planner.md)) |
-| 8–10 | Según los prompts maestros de Tito | No empezar sin petición explícita |
+| 8 | Lista de la compra y meal prep | Implementada ([detalle](phase-8-shopping-meal-prep.md)) |
+| 9–10 | Según los prompts maestros de Tito | No empezar sin petición explícita |
 
 Regla: al terminar una fase, **no empezar la siguiente automáticamente**.

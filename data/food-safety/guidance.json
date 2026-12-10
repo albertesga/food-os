@@ -1,0 +1,89 @@
+{
+  "version": "2026-12-10",
+  "note": "Fichas de conservación verificadas a mano en las fuentes oficiales citadas. Solo se incluyen plazos que la fuente da para esa categoría de alimento. Tiempos de congelador: calidad, no seguridad (según la fuente).",
+  "sources": [
+    {
+      "id": "foodsafety-gov-cold-storage",
+      "name": "Cold Food Storage Chart",
+      "publisher": "FoodSafety.gov (U.S. Department of Health and Human Services; datos de USDA-FSIS y FDA)",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "retrievedOn": "2026-12-10"
+    },
+    {
+      "id": "usda-fsis-steps",
+      "name": "Steps to Keep Food Safe",
+      "publisher": "USDA Food Safety and Inspection Service",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/steps-keep-food-safe",
+      "retrievedOn": "2026-12-10"
+    },
+    {
+      "id": "aesan-bacillus-cereus-2026",
+      "name": "Intoxicación y toxiinfección por Bacillus cereus (14/01/2026)",
+      "publisher": "Agencia Española de Seguridad Alimentaria y Nutrición (AESAN)",
+      "url": "https://www.aesan.gob.es/dam/jcr:42f74eae-c50a-4b56-abca-22c0b76f7561/Intoxicaci%C3%B3n%20y%20toxiinfecci%C3%B3n%20por%20Bacillus%20cereus.pdf",
+      "retrievedOn": "2026-12-10"
+    }
+  ],
+  "conditions": {
+    "fridge": "Nevera a 4 °C (40 °F) o menos.",
+    "freezer": "Congelador a −18 °C (0 °F) o menos. Lo mantenido continuamente congelado a esa temperatura es seguro indefinidamente; los tiempos indicados son de calidad.",
+    "sourceIds": ["foodsafety-gov-cold-storage", "usda-fsis-steps"]
+  },
+  "general": [
+    { "text": "Refrigera los alimentos perecederos en 2 horas como máximo (1 hora si hace más de 32 °C / 90 °F).", "sourceId": "usda-fsis-steps" },
+    { "text": "Para enfriar rápido, reparte la comida en recipientes poco profundos y llévala de inmediato a la nevera o el congelador.", "sourceId": "usda-fsis-steps" },
+    { "text": "Recalienta las sobras hasta 74 °C (165 °F).", "sourceId": "usda-fsis-steps" },
+    { "text": "Refrigera de inmediato los alimentos cocinados y las sobras que no se vayan a consumir en el momento; si no es posible, no los dejes más de 2 horas a temperatura ambiente.", "sourceId": "aesan-bacillus-cereus-2026" },
+    { "text": "Al enfriar, no apiles los recipientes para que el aire circule y el enfriamiento sea uniforme.", "sourceId": "aesan-bacillus-cereus-2026" },
+    { "text": "Al recalentar, alcanza 74 °C o más durante al menos 15 segundos.", "sourceId": "aesan-bacillus-cereus-2026" }
+  ],
+  "entries": [
+    {
+      "id": "cooked-meat-poultry",
+      "titleEs": "Sobras de carne o ave cocinada",
+      "categories": ["meat_poultry"],
+      "fridge": "3–4 días",
+      "freezer": "2–6 meses (calidad)",
+      "handling": [],
+      "sourceId": "foodsafety-gov-cold-storage"
+    },
+    {
+      "id": "soups-stews",
+      "titleEs": "Sopas y guisos (con verduras o carne)",
+      "categories": [],
+      "fridge": "3–4 días",
+      "freezer": "2–3 meses (calidad)",
+      "handling": [],
+      "sourceId": "foodsafety-gov-cold-storage"
+    },
+    {
+      "id": "hard-cooked-eggs",
+      "titleEs": "Huevos duros",
+      "categories": ["eggs"],
+      "fridge": "1 semana",
+      "freezer": "No congelar",
+      "handling": [],
+      "sourceId": "foodsafety-gov-cold-storage"
+    },
+    {
+      "id": "cooked-rice-starch",
+      "titleEs": "Arroz, pasta y otros cereales cocidos",
+      "categories": ["cereals_grains"],
+      "fridge": null,
+      "freezer": null,
+      "handling": [
+        "El arroz cocido está muy asociado a la intoxicación por Bacillus cereus; su toxina emética es muy estable y no se destruye al recalentar, así que la prevención es enfriar y refrigerar correctamente."
+      ],
+      "sourceId": "aesan-bacillus-cereus-2026"
+    },
+    {
+      "id": "cooked-no-specific",
+      "titleEs": "Otros alimentos cocinados (legumbres, verduras, patata, pescado, salsas…)",
+      "categories": ["legumes", "vegetables", "potatoes_tubers", "fish_seafood", "sauces_condiments", "plant_proteins"],
+      "fridge": null,
+      "freezer": null,
+      "handling": [],
+      "sourceId": "foodsafety-gov-cold-storage"
+    }
+  ]
+}
