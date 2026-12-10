@@ -20,7 +20,9 @@ Para el mismo alimento y estado de preparación: (1) genéricos locales verifica
 
 - **Datasets incluidos** (USDA Foundation, SR Legacy, FNDDS): botón en Base de alimentos → Importar.
 - **USDA (fichero JSON descargado)**: formato «USDA FoodData Central JSON».
-- **Open Food Facts**: exportación CSV (tabuladores) o JSONL.
+- **Open Food Facts**: exportación CSV (tabuladores) o JSONL, o el JSON de un producto (API v2) guardado en un fichero.
+- **Etiquetas propias (CSV)**: `name, brand, barcode, preparation_state, serving_g | serving_ml, serving_label` y una columna por nutriente (`protein[g]`) con el valor **por ración**; se convierte a 100 g/100 ml y la ración se guarda como porción.
+- Todas las importaciones muestran antes una vista previa sin escribir (errores por fila y campo, duplicados, conflictos y muestra).
 - **Plantilla canónica** (CSV con `,` `;` o tabulador, o JSON/JSONL):
   - Columnas: `source_food_id, name, preparation_state, basis, brand, barcode, category, food_group, scientific_name, aliases, edible_portion_pct, portion_label, portion_grams, notes` y una por nutriente con su código (`protein`, `sodium[g]`…).
   - Estados: `raw, cooked, boiled, grilled, roasted, fried, drained, frozen, dried, as_sold, unspecified` (o en español: crudo, hervido, asado…).
@@ -28,6 +30,10 @@ Para el mismo alimento y estado de preparación: (1) genéricos locales verifica
   - Códigos de nutriente: ver `nutrient_definition` en la migración 0003.
 
 Reimportar el mismo fichero no duplica nada. Si un registro ya existe con valores distintos, se omite (conflicto) salvo que elijas «crear nueva versión»; el original se conserva siempre.
+
+## Registros de ingesta (CSV simple)
+
+`date, time, slot, food, amount, unit, state` (una fila = un registro). `food` = ID, `fuente:ID de origen` o nombre exacto único; `slot` = nombre de la franja (opcional); `state` = estado en que se pesó (opcional). También se admiten el JSON y el CSV que exporta FOOD OS.
 
 ## Pendiente de verificar
 

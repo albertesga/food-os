@@ -144,9 +144,9 @@ fn name_of(p: &Path) -> String {
 }
 
 /// Conexión propia para análisis largos (no bloquea la UI); en tests, la principal.
-fn side_conn(state: &State<'_, AppState>) -> AppResult<Option<rusqlite::Connection>> {
+fn side_conn(state: &State<'_, AppState>) -> AppResult<Option<super::AuxConn>> {
     let path = lock(state)?.db_path.clone();
-    path.map(|p| crate::db::open(&p)).transpose()
+    path.map(|p| super::open_aux(&p)).transpose()
 }
 
 // ── Alimentos ───────────────────────────────────────────────────────────────
@@ -506,9 +506,12 @@ pub async fn delete_all_data(
             format!("Escribe {DELETE_WORD} para confirmar."),
         ));
     }
+    let wiping = super::begin_wipe()?;
     let mut g = lock(&state)?;
     store.clear();
     let path = wipe(&mut g)?;
+    drop(g);
+    drop(wiping);
     super::spawn_first_run_import(path);
     Ok(())
 }
@@ -532,17 +535,45 @@ pub(crate) fn wipe(g: &mut super::AppStateInner) -> AppResult<PathBuf> {
     // Cierra la conexión antes de borrar el fichero.
     let old = std::mem::replace(&mut g.db, rusqlite::Connection::open_in_memory()?);
     old.close().map_err(|(_, e)| AppError::Db(e))?;
-    for suffix in ["", "-wal", "-shm", "-journal"] {
-        let mut p = path.clone().into_os_string();
+    let removed = remove_db_files(&path);
+    // Pase lo que pase, la app vuelve a trabajar sobre el fichero (nunca en memoria).
+    match crate::db::open(&path) {
+        Ok(db) => g.db = db,
+        Err(e) => {
+            g.db_path = None;
+            return Err(AppError::State(format!(
+                "No se pudo reabrir la base de datos; reinicia la app: {e}"
+            )));
+        }
+    }
+    removed?;
+    Ok(path)
+}
+
+/// Borra primero los ficheros auxiliares (WAL con posibles datos) y después el principal, y
+/// comprueba que no queda ninguno.
+fn remove_db_files(path: &Path) -> AppResult<()> {
+    let with = |suffix: &str| {
+        let mut p = path.as_os_str().to_owned();
         p.push(suffix);
-        let p = PathBuf::from(p);
+        PathBuf::from(p)
+    };
+    for suffix in ["-wal", "-shm", "-journal", ""] {
+        let p = with(suffix);
         if p.exists() {
             std::fs::remove_file(&p)
                 .map_err(|e| AppError::State(format!("No se pudo borrar la base de datos: {e}")))?;
         }
     }
-    g.db = crate::db::open(&path)?;
-    Ok(path)
+    if ["-wal", "-shm", "-journal", ""]
+        .iter()
+        .any(|s| with(s).exists())
+    {
+        return Err(AppError::State(
+            "No se pudo borrar la base de datos por completo.".into(),
+        ));
+    }
+    Ok(())
 }
 
 #[cfg(test)]

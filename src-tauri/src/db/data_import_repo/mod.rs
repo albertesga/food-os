@@ -101,6 +101,8 @@ pub struct Parsed {
     pub errors: Vec<RowIssue>,
     pub warnings: Vec<RowIssue>,
     pub ignored: Vec<(String, u64)>,
+    /// Errores no guardados por superar el tope (solo recuento).
+    pub omitted_errors: u64,
 }
 
 fn issue(row: &str, field: Option<&str>, msg: impl Into<String>) -> RowIssue {
@@ -115,15 +117,22 @@ fn file_err(msg: impl Into<String>) -> AppError {
     AppError::validation("file", msg)
 }
 
-/// FNV-1a de 64 bits: clave estable para contenido sin ID propio (no criptográfica).
-pub fn fnv(s: &str) -> String {
-    let mut h: u64 = 0xcbf29ce484222325;
-    for b in s.bytes() {
-        h ^= b as u64;
-        h = h.wrapping_mul(0x100000001b3);
+/// Abre y comprueba el tamaño sobre el mismo handle (sin carrera ni «0» si falla `metadata`).
+fn open_checked(path: &Path, max: u64, label: &str) -> AppResult<std::fs::File> {
+    let f = std::fs::File::open(path).map_err(|_| file_err("No se pudo abrir el fichero."))?;
+    let len = f
+        .metadata()
+        .map_err(|_| file_err("No se pudo leer el tamaño del fichero."))?
+        .len();
+    if len > max {
+        return Err(file_err(format!(
+            "El fichero supera el tamaño máximo ({label})."
+        )));
     }
-    format!("{h:016x}")
+    Ok(f)
 }
+
+pub use crate::domain::interop::fnv;
 
 // ── Resolución de alimentos y franjas ───────────────────────────────────────
 
@@ -203,7 +212,12 @@ fn ingredient(conn: &Connection, i: &Value) -> Result<BuilderIngredient, String>
         .ok_or_else(|| {
             format!(
                 "Alimento no encontrado en la base local: «{}».",
-                s("food_name").or(s("food_id")).unwrap_or("?")
+                s("food_name")
+                    .or(s("food_id"))
+                    .unwrap_or("?")
+                    .chars()
+                    .take(80)
+                    .collect::<String>()
             )
         })?;
     Ok(BuilderIngredient {
@@ -218,11 +232,7 @@ fn ingredient(conn: &Connection, i: &Value) -> Result<BuilderIngredient, String>
 // ── Lectura ─────────────────────────────────────────────────────────────────
 
 fn read_envelope(path: &Path, dataset: &str) -> AppResult<Vec<Value>> {
-    let len = std::fs::metadata(path).map(|m| m.len()).unwrap_or(0);
-    if len > MAX_JSON_BYTES {
-        return Err(file_err("El fichero supera el tamaño máximo (256 MiB)."));
-    }
-    let f = std::fs::File::open(path).map_err(|_| file_err("No se pudo abrir el fichero."))?;
+    let f = open_checked(path, MAX_JSON_BYTES, "256 MiB")?;
     let v: Value = serde_json::from_reader(std::io::BufReader::new(f))
         .map_err(|e| file_err(format!("JSON no válido: {e}")))?;
     if v["schema"] != SCHEMA {
@@ -307,6 +317,7 @@ fn parse_meals(conn: &Connection, path: &Path) -> AppResult<Parsed> {
         errors,
         warnings: vec![],
         ignored: vec![],
+        omitted_errors: 0,
     })
 }
 
@@ -431,17 +442,14 @@ fn parse_intake_json(conn: &Connection, path: &Path, slots: &[String]) -> AppRes
         errors,
         warnings,
         ignored: vec![],
+        omitted_errors: 0,
     })
 }
 
 /// CSV de registros: plantilla simple (`date, time, slot, food, amount, unit, state`; una fila =
 /// un registro) o el CSV de registros que exporta FOOD OS (`entry_id`… una fila por alimento).
 fn parse_intake_csv(conn: &Connection, path: &Path, slots: &[String]) -> AppResult<Parsed> {
-    let len = std::fs::metadata(path).map(|m| m.len()).unwrap_or(0);
-    if len > MAX_JSON_BYTES {
-        return Err(file_err("El fichero supera el tamaño máximo (256 MiB)."));
-    }
-    let f = std::fs::File::open(path).map_err(|_| file_err("No se pudo abrir el fichero."))?;
+    let f = open_checked(path, MAX_JSON_BYTES, "256 MiB")?;
     let mut rdr = csv::ReaderBuilder::new().flexible(true).from_reader(f);
     let headers: Vec<String> = rdr
         .headers()
@@ -636,15 +644,12 @@ fn parse_intake_csv(conn: &Connection, path: &Path, slots: &[String]) -> AppResu
         errors,
         warnings,
         ignored: vec![],
+        omitted_errors: 0,
     })
 }
 
 fn parse_health(path: &Path) -> AppResult<Parsed> {
-    let len = std::fs::metadata(path).map(|m| m.len()).unwrap_or(0);
-    if len > MAX_HEALTH_BYTES {
-        return Err(file_err("El fichero supera el tamaño máximo (8 GiB)."));
-    }
-    let f = std::fs::File::open(path).map_err(|_| file_err("No se pudo abrir el fichero."))?;
+    let f = open_checked(path, MAX_HEALTH_BYTES, "8 GiB")?;
     let is_zip = path
         .extension()
         .is_some_and(|e| e.eq_ignore_ascii_case("zip"));
@@ -667,15 +672,12 @@ fn parse_health(path: &Path) -> AppResult<Parsed> {
         errors: scan.errors,
         warnings: vec![],
         ignored: scan.ignored.into_iter().collect(),
+        omitted_errors: scan.errors_omitted,
     })
 }
 
 fn parse_bodyos(path: &Path) -> AppResult<Parsed> {
-    let len = std::fs::metadata(path).map(|m| m.len()).unwrap_or(0);
-    if len > MAX_JSON_BYTES {
-        return Err(file_err("El fichero supera el tamaño máximo (256 MiB)."));
-    }
-    let f = std::fs::File::open(path).map_err(|_| file_err("No se pudo abrir el fichero."))?;
+    let f = open_checked(path, MAX_JSON_BYTES, "256 MiB")?;
     let v: Value = serde_json::from_reader(std::io::BufReader::new(f))
         .map_err(|e| file_err(format!("JSON no válido: {e}")))?;
     let p = bodyos::parse(&v).map_err(file_err)?;
@@ -688,6 +690,7 @@ fn parse_bodyos(path: &Path) -> AppResult<Parsed> {
         errors: p.errors,
         warnings: p.warnings,
         ignored: vec![],
+        omitted_errors: 0,
     })
 }
 
@@ -893,6 +896,19 @@ pub fn preview(conn: &Connection, p: &Parsed, file_name: &str) -> AppResult<Data
         super::interop_repo::ensure_enabled(conn, c)?;
     }
     let mut issues = issues_of(p);
+    // Recuentos reales aparte de la lista (que tiene tope).
+    let mut n_err = p.errors.len() as u64 + p.omitted_errors;
+    let mut n_warn = p.warnings.len() as u64;
+    let mut note = |issues: &mut Vec<PreviewIssue>, i: PreviewIssue| {
+        if i.kind == "error" {
+            n_err += 1;
+        } else {
+            n_warn += 1;
+        }
+        if issues.len() < MAX_ISSUES {
+            issues.push(i);
+        }
+    };
     let (mut to_import, mut dups) = (0, 0);
     let mut conflicts = BTreeSet::new();
     let mut sample = Vec::new();
@@ -914,11 +930,8 @@ pub fn preview(conn: &Connection, p: &Parsed, file_name: &str) -> AppResult<Data
                         .find(|t| t.code == "energy_kcal")
                         .and_then(|t| t.value);
                     if let (Some(f), Some(n)) = (i.file_kcal, now) {
-                        if f > 0.0
-                            && ((n - f) / f).abs() > TOTALS_TOLERANCE
-                            && issues.len() < MAX_ISSUES
-                        {
-                            issues.push(PreviewIssue {
+                        if f > 0.0 && ((n - f) / f).abs() > TOTALS_TOLERANCE {
+                            note(&mut issues, PreviewIssue {
                                 kind: "warning".into(),
                                 row_ref: i.row_ref.clone(),
                                 field: Some("energy_kcal".into()),
@@ -928,12 +941,15 @@ pub fn preview(conn: &Connection, p: &Parsed, file_name: &str) -> AppResult<Data
                     }
                 }
                 Err(e) => {
-                    issues.push(PreviewIssue {
-                        kind: "error".into(),
-                        row_ref: i.row_ref.clone(),
-                        field: None,
-                        message: e.to_string(),
-                    });
+                    note(
+                        &mut issues,
+                        PreviewIssue {
+                            kind: "error".into(),
+                            row_ref: i.row_ref.clone(),
+                            field: None,
+                            message: e.to_string(),
+                        },
+                    );
                     continue;
                 }
             }
@@ -941,16 +957,19 @@ pub fn preview(conn: &Connection, p: &Parsed, file_name: &str) -> AppResult<Data
         if let Unit::Measure(HealthItem::Measurement { kind, value, .. }) = &u {
             let (lo, hi) = kind.range();
             if !(lo..=hi).contains(value) {
-                issues.push(PreviewIssue {
-                    kind: "error".into(),
-                    row_ref: u.key().split('|').nth(1).unwrap_or("").to_string(),
-                    field: Some("value".into()),
-                    message: format!(
-                        "Fuera del rango admitido para {} ({lo}–{hi} {}).",
-                        kind.as_str(),
-                        kind.unit()
-                    ),
-                });
+                note(
+                    &mut issues,
+                    PreviewIssue {
+                        kind: "error".into(),
+                        row_ref: u.key().split('|').nth(1).unwrap_or("").to_string(),
+                        field: Some("value".into()),
+                        message: format!(
+                            "Fuera del rango admitido para {} ({lo}–{hi} {}).",
+                            kind.as_str(),
+                            kind.unit()
+                        ),
+                    },
+                );
                 continue;
             }
         }
@@ -966,8 +985,8 @@ pub fn preview(conn: &Connection, p: &Parsed, file_name: &str) -> AppResult<Data
         records_read: p.records_read,
         to_import,
         duplicates: dups,
-        errors: issues.iter().filter(|i| i.kind == "error").count() as u32,
-        warnings: issues.iter().filter(|i| i.kind == "warning").count() as u32,
+        errors: n_err as u32,
+        warnings: n_warn as u32,
         issues,
         conflict_days: conflicts.into_iter().collect(),
         sample,
@@ -1076,7 +1095,7 @@ pub fn commit(
     )?;
     let job = tx.last_insert_rowid();
     let (mut imported, mut skipped, mut dups) = (0_i64, 0_i64, 0_i64);
-    let mut errors = p.errors.len() as i64;
+    let mut errors = p.errors.len() as i64 + p.omitted_errors as i64;
     let mut warnings = p.warnings.len() as i64;
     for i in p.errors.iter() {
         add_issue(

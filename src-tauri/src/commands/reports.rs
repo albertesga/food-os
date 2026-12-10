@@ -147,10 +147,10 @@ pub struct ExportResult {
 }
 
 /// Conexión para exportar: propia si la BD está en fichero (no bloquea la UI).
-fn export_conn(state: &State<'_, AppState>) -> AppResult<Option<rusqlite::Connection>> {
+fn export_conn(state: &State<'_, AppState>) -> AppResult<Option<super::AuxConn>> {
     let path = lock(state)?.db_path.clone();
     match path {
-        Some(p) => Ok(Some(crate::db::open(&p)?)),
+        Some(p) => Ok(Some(super::open_aux(&p)?)),
         None => Ok(None),
     }
 }

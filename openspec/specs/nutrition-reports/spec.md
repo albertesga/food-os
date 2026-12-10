@@ -1,4 +1,10 @@
-## ADDED Requirements
+# nutrition-reports Specification
+
+## Purpose
+
+TBD - created by archiving change add-reports-export-integrations. Update Purpose after archive.
+
+## Requirements
 
 ### Requirement: Informe mensual de ingesta
 El usuario SHALL poder generar un informe de cualquier mes natural con: resumen (días del mes, días con registro, días completos, nº de registros), energía media diaria (kcal), proteína, HC y grasa medias (g), fibra media (g) con cobertura y fruta y verdura medias (g de peso comestible), calculadas solo sobre días con registro.
@@ -27,7 +33,7 @@ El informe mensual SHALL incluir además: regularidad por franja, comidas más r
 - **THEN** la sección de objetivos muestra la versión vigente el día 1, la del día 12 y la diferencia por métrica
 
 ### Requirement: Informe semanal
-El usuario SHALL poder generar un informe de una semana (lunes–domingo) con: resumen por día, medias de la semana sobre días con registro, desviación por día frente al objetivo (registrado − objetivo, en unidad y %), registros que faltan (franjas sin registro ni omitidas y días sin registros), comidas más comunes y resumen de compra (listas creadas, artículos, artículos marcados) y de preparación (lotes registrados, raciones).
+El usuario SHALL poder generar un informe de una semana (lunes–domingo) con: resumen por día, medias de la semana sobre días con registro, desviación por día frente al objetivo (registrado − objetivo, en unidad y %), registros que faltan (franjas sin registro ni omitidas y días sin registros), comidas más comunes y resumen de compra (listas creadas, artículos, artículos marcados) y de preparación (lotes registrados, cantidad preparada en g y comidas enlazadas).
 
 #### Scenario: Registros que faltan
 - **GIVEN** un miércoles con desayuno y comida registrados, cena sin registrar ni omitir

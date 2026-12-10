@@ -273,3 +273,27 @@ fn bodyos_dias_como_sugerencias() {
     // No toca el plan: las sugerencias se aplican aparte.
     assert_eq!(count(&c, "SELECT COUNT(*) FROM plan_day_activity"), 0);
 }
+
+#[test]
+fn aviso_si_los_totales_del_fichero_difieren_mas_de_un_1_por_ciento() {
+    let mut a = setup();
+    log_intake(&mut a, log(MON, POLLO, 100.0)).unwrap(); // 120 kcal recalculadas
+    log_intake(&mut a, log(TUE, POLLO, 100.0)).unwrap();
+    let mut v: serde_json::Value =
+        serde_json::from_str(&export(&a, Dataset::Intake, ExportFormat::Json)).unwrap();
+    let set = |r: &mut serde_json::Value, kcal: f64| {
+        for t in r["totals"].as_array_mut().unwrap() {
+            if t["code"] == "energy_kcal" {
+                t["value"] = json!(kcal);
+            }
+        }
+    };
+    set(&mut v["records"][0], 120.6); // +0,5 %: sin aviso
+    set(&mut v["records"][1], 122.4); // +2 %: aviso
+    let path = tmp("json", &v.to_string());
+    let b = setup();
+    let p = parse_path(&b, DataKind::Intake, &path).unwrap();
+    let pv = preview(&b, &p, "f").unwrap();
+    assert_eq!(pv.warnings, 1, "{:?}", pv.issues);
+    assert_eq!(pv.issues[0].field.as_deref(), Some("energy_kcal"));
+}

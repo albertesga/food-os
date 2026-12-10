@@ -1,7 +1,9 @@
 //! Exportación de Apple Health (Fase 10, design D6): conversión de unidades y mapeo de tipos.
 //! Solo peso, cintura y entrenamientos; todo lo demás se ignora. Fechas: día local de `startDate`
 //! (`AAAA-MM-DD HH:MM:SS ±HHMM`, la fecha tal como la registró el dispositivo).
-//! Conversiones exactas por definición: 1 lb = 0,45359237 kg; 1 st = 14 lb; 1 in = 2,54 cm.
+//! Conversiones exactas por definición: 1 lb = 0,45359237 kg; 1 st = 14 lb; 1 in = 2,54 cm; 1 ft =
+//! 12 in (acuerdo internacional de la yarda y la libra de 1959). Fuente pendiente de añadir a
+//! `references/` (no hay ID en sources.md para definiciones de unidades).
 use serde::{Deserialize, Serialize};
 
 use super::{clip_label, DayActivity, SuggestedActivity};
@@ -107,7 +109,12 @@ impl HealthItem {
                 source_name,
                 ..
             } => {
-                format!("{}|{start}|{value:.4}|{source_name}", kind.as_str())
+                // El valor y la fuente van resumidos: la clave de procedencia no guarda datos de salud.
+                format!(
+                    "{}|{start}|{}",
+                    kind.as_str(),
+                    super::fnv(&format!("{value:.4}|{source_name}"))
+                )
             }
             HealthItem::Workout {
                 activity_type,
@@ -115,7 +122,10 @@ impl HealthItem {
                 source_name,
                 ..
             } => {
-                format!("workout|{activity_type}|{start}|{source_name}")
+                format!(
+                    "workout|{start}|{}",
+                    super::fnv(&format!("{activity_type}|{source_name}"))
+                )
             }
         }
     }
@@ -136,6 +146,11 @@ mod tests {
         assert!((w - 80.0).abs() < 0.01, "{w}");
         assert_eq!(to_internal(MeasurementKind::Waist, 32.0, "in"), Some(81.28));
         assert_eq!(to_internal(MeasurementKind::Waist, 0.8, "m"), Some(80.0));
+        let st = to_internal(MeasurementKind::Weight, 12.0, "st").unwrap();
+        assert!((st - 76.2035).abs() < 1e-3, "{st}");
+        assert!((to_internal(MeasurementKind::Weight, 80_000.0, "g").unwrap() - 80.0).abs() < 1e-9);
+        assert!((to_internal(MeasurementKind::Waist, 2.5, "ft").unwrap() - 76.2).abs() < 1e-9);
+        assert!((to_internal(MeasurementKind::Waist, 800.0, "mm").unwrap() - 80.0).abs() < 1e-9);
         assert_eq!(to_internal(MeasurementKind::Weight, 1.0, "oz"), None);
         assert_eq!(to_internal(MeasurementKind::Weight, f64::NAN, "kg"), None);
     }

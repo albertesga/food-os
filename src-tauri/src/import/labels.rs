@@ -23,7 +23,10 @@ const META: [&str; 7] = [
 pub fn read_csv(reader: impl Read, sink: &mut Sink) -> AppResult<()> {
     let mut br = BufReader::new(reader);
     let mut first = String::new();
-    br.read_line(&mut first)
+    // La cabecera no puede ocupar más de 64 KiB (fichero sin saltos de línea).
+    br.by_ref()
+        .take(64 * 1024)
+        .read_line(&mut first)
         .map_err(|e| super::file_error(format!("No se pudo leer el fichero: {e}")))?;
     let first = first.trim_start_matches('\u{feff}').to_string();
     let mut rdr = csv::ReaderBuilder::new()
@@ -98,6 +101,7 @@ fn build(
         (None, Some(ml)) => (ml, Basis::Per100ml),
         (None, None) => return Err("Falta la ración (serving_g o serving_ml).".into()),
     };
+    // Ración admitida 0–5000 g/ml: criterio FOOD OS, no científico (descarta errores de unidad).
     let serving = parse_number(&serving)
         .filter(|s| s.is_finite() && *s > 0.0 && *s <= 5000.0)
         .ok_or_else(|| format!("Ración no válida: «{serving}» (entre 0 y 5000)."))?;

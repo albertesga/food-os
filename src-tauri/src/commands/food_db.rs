@@ -171,7 +171,7 @@ pub(crate) fn start(
     };
     let policy = spec.conflict_policy;
     std::thread::spawn(move || {
-        let Ok(conn) = crate::db::open(&path) else {
+        let Ok(conn) = super::open_aux(&path) else {
             fail_job(&path, job, "No se pudo abrir la base de datos.");
             return;
         };
@@ -259,7 +259,7 @@ pub fn first_run_import(conn: &rusqlite::Connection, datasets: &[&str]) -> AppRe
 /// Lanza `first_run_import` en segundo plano con su propia conexión.
 pub fn spawn_first_run_import(path: PathBuf) {
     std::thread::spawn(move || {
-        if let Ok(conn) = crate::db::open(&path) {
+        if let Ok(conn) = super::open_aux(&path) {
             let _ = first_run_import(&conn, &FIRST_RUN);
         }
     });

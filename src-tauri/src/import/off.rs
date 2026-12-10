@@ -171,9 +171,16 @@ pub fn read_jsonl(reader: impl Read, sink: &mut Sink) -> AppResult<()> {
 /// Producto suelto tal como lo devuelve la API v2 (`/api/v2/product/{código}.json`) guardado por el
 /// usuario: `{"code": …, "status": 1, "product": {…, "nutriments": {…}}}`. También acepta el
 /// objeto `product` sin envolver. Mismo mapeo y licencia que el resto de OFF.
+/// Tamaño máximo del JSON de un producto (criterio FOOD OS: un producto ocupa pocos KB).
+pub const MAX_PRODUCT_JSON_BYTES: u64 = 16 * 1024 * 1024;
+
 pub fn read_product_json(reader: impl Read, sink: &mut Sink) -> AppResult<()> {
-    let v: Value = serde_json::from_reader(BufReader::new(reader))
-        .map_err(|e| super::file_error(format!("JSON no válido: {e}")))?;
+    let v: Value = serde_json::from_reader(BufReader::new(reader.take(MAX_PRODUCT_JSON_BYTES)))
+        .map_err(|e| {
+            super::file_error(format!(
+                "JSON no válido o demasiado grande (máx. 16 MiB): {e}"
+            ))
+        })?;
     if v.get("status").and_then(Value::as_i64) == Some(0) {
         return Err(super::file_error(
             "El fichero indica que el producto no se encontró en Open Food Facts.",

@@ -24,6 +24,25 @@ pub struct HealthScan {
     pub records_read: u32,
     /// Otros tipos encontrados (solo recuento, no se leen sus valores).
     pub ignored: BTreeMap<String, u64>,
+    /// Errores no guardados por superar `MAX_ERRORS` (solo recuento).
+    pub errors_omitted: u64,
+}
+
+/// Topes de memoria (criterio FOOD OS): errores guardados, tipos ignorados distintos, tamaño de
+/// un elemento XML y relación de compresión del ZIP.
+pub const MAX_ERRORS: usize = 200;
+const MAX_IGNORED_KINDS: usize = 200;
+const MAX_ELEMENT_BYTES: usize = 1 << 20;
+const MAX_ZIP_RATIO: u64 = 100;
+/// Tamaño máximo descomprimido de `export.xml`.
+pub const MAX_XML_BYTES: u64 = 8 * 1024 * 1024 * 1024;
+
+fn push_err(scan: &mut HealthScan, i: RowIssue) {
+    if scan.errors.len() < MAX_ERRORS {
+        scan.errors.push(i);
+    } else {
+        scan.errors_omitted += 1;
+    }
 }
 
 fn attrs(e: &BytesStart) -> BTreeMap<String, String> {
@@ -49,25 +68,28 @@ fn issue(row: u64, field: &str, message: &str) -> RowIssue {
 fn record(n: u64, a: &BTreeMap<String, String>, scan: &mut HealthScan) {
     let t = a.get("type").map(String::as_str).unwrap_or("");
     let Some(kind) = measurement_kind(t) else {
-        *scan
-            .ignored
-            .entry(t.chars().take(80).collect())
-            .or_default() += 1;
+        let key: String = t.chars().take(80).collect();
+        let key = if scan.ignored.contains_key(&key) || scan.ignored.len() < MAX_IGNORED_KINDS {
+            key
+        } else {
+            "(otros tipos)".to_string()
+        };
+        *scan.ignored.entry(key).or_default() += 1;
         return;
     };
     scan.records_read += 1;
     let start = a.get("startDate").cloned().unwrap_or_default();
     let Some(date) = local_date(&start) else {
-        scan.errors.push(issue(n, "startDate", "Fecha no válida."));
+        push_err(scan, issue(n, "startDate", "Fecha no válida."));
         return;
     };
     let Some(raw) = a.get("value").and_then(|v| v.trim().parse::<f64>().ok()) else {
-        scan.errors.push(issue(n, "value", "Valor no numérico."));
+        push_err(scan, issue(n, "value", "Valor no numérico."));
         return;
     };
     let unit = a.get("unit").map(String::as_str).unwrap_or("");
     let Some(value) = to_internal(kind, raw, unit) else {
-        scan.errors.push(issue(n, "unit", "Unidad no admitida."));
+        push_err(scan, issue(n, "unit", "Unidad no admitida."));
         return;
     };
     scan.items.push(HealthItem::Measurement {
@@ -83,7 +105,7 @@ fn workout(n: u64, a: &BTreeMap<String, String>, scan: &mut HealthScan) {
     scan.records_read += 1;
     let start = a.get("startDate").cloned().unwrap_or_default();
     let Some(date) = local_date(&start) else {
-        scan.errors.push(issue(n, "startDate", "Fecha no válida."));
+        push_err(scan, issue(n, "startDate", "Fecha no válida."));
         return;
     };
     let t = a.get("workoutActivityType").cloned().unwrap_or_default();
@@ -115,6 +137,17 @@ pub fn scan_xml(reader: impl BufRead) -> AppResult<HealthScan> {
                 xml.buffer_position()
             ))
         })?;
+        let size = match &ev {
+            Event::Start(e) | Event::Empty(e) => e.len(),
+            Event::Text(t) => t.len(),
+            Event::CData(t) => t.len(),
+            _ => 0,
+        };
+        if size > MAX_ELEMENT_BYTES {
+            return Err(super::file_error(
+                "El fichero contiene un elemento XML demasiado grande: no parece una exportación de Salud.",
+            ));
+        }
         match ev {
             Event::Start(ref e) | Event::Empty(ref e) => {
                 let name = e.name();
@@ -160,7 +193,14 @@ pub fn scan_zip(reader: impl Read + Seek) -> AppResult<HealthScan> {
     let f = z
         .by_name(&name)
         .map_err(|_| super::file_error("No se pudo leer export.xml dentro del ZIP."))?;
-    scan_xml(BufReader::with_capacity(1 << 16, f))
+    // Defensa frente a ZIP manipulados: tamaño declarado, relación de compresión y tope real.
+    if f.size() > MAX_XML_BYTES || f.size() > f.compressed_size().max(1) * MAX_ZIP_RATIO {
+        return Err(super::file_error(
+            "export.xml es demasiado grande o tiene una compresión anómala.",
+        ));
+    }
+    let limit = f.size().min(MAX_XML_BYTES);
+    scan_xml(BufReader::with_capacity(1 << 16, f.take(limit)))
 }
 
 #[cfg(test)]

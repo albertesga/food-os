@@ -46,6 +46,64 @@ pub struct AppStateInner {
 }
 pub type AppState = Mutex<AppStateInner>;
 
+/// Conexiones auxiliares abiertas (vistas previas, exportaciones, importaciones en segundo plano).
+/// El borrado total se niega mientras haya alguna y ninguna se abre durante el borrado.
+static AUX_OPEN: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+static WIPING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub(crate) struct AuxConn(Connection);
+
+impl std::ops::Deref for AuxConn {
+    type Target = Connection;
+    fn deref(&self) -> &Connection {
+        &self.0
+    }
+}
+
+impl Drop for AuxConn {
+    fn drop(&mut self) {
+        AUX_OPEN.fetch_sub(1, std::sync::atomic::Ordering::SeqCst);
+    }
+}
+
+pub(crate) fn open_aux(path: &std::path::Path) -> AppResult<AuxConn> {
+    use std::sync::atomic::Ordering;
+    AUX_OPEN.fetch_add(1, Ordering::SeqCst);
+    if WIPING.load(Ordering::SeqCst) {
+        AUX_OPEN.fetch_sub(1, Ordering::SeqCst);
+        return Err(AppError::State("Se están borrando los datos.".into()));
+    }
+    match crate::db::open(path) {
+        Ok(c) => Ok(AuxConn(c)),
+        Err(e) => {
+            AUX_OPEN.fetch_sub(1, Ordering::SeqCst);
+            Err(e)
+        }
+    }
+}
+
+/// Marca el inicio del borrado si no hay conexiones auxiliares; el guard lo desmarca.
+pub(crate) struct WipeGuard;
+impl Drop for WipeGuard {
+    fn drop(&mut self) {
+        WIPING.store(false, std::sync::atomic::Ordering::SeqCst);
+    }
+}
+pub(crate) fn begin_wipe() -> AppResult<WipeGuard> {
+    use std::sync::atomic::Ordering;
+    if WIPING.swap(true, Ordering::SeqCst) {
+        return Err(AppError::State("Ya se están borrando los datos.".into()));
+    }
+    let g = WipeGuard;
+    if AUX_OPEN.load(Ordering::SeqCst) > 0 {
+        return Err(AppError::validation(
+            "busy",
+            "Hay una importación, vista previa o exportación en curso. Espera a que termine.",
+        ));
+    }
+    Ok(g)
+}
+
 pub(crate) fn lock<'a>(s: &'a State<'_, AppState>) -> AppResult<MutexGuard<'a, AppStateInner>> {
     s.lock()
         .map_err(|_| AppError::State("estado bloqueado".into()))

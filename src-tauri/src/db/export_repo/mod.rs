@@ -821,6 +821,9 @@ pub struct BackupManifest {
 pub fn write_backup(conn: &Connection, w: impl Write + Seek) -> AppResult<BackupManifest> {
     use zip::write::SimpleFileOptions;
     let zerr = |e: zip::result::ZipError| AppError::validation("file", e.to_string());
+    // Instantánea coherente: todo se lee dentro de una misma transacción de lectura.
+    let snapshot = conn.unchecked_transaction()?;
+    let conn: &Connection = &snapshot;
     let mut zip = zip::ZipWriter::new(w);
     let opts = SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
     let mut counts = Vec::new();

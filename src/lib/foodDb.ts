@@ -10,7 +10,7 @@ export type ValueStatus = 'reported' | 'calculated' | 'label' | 'trace' | 'below
 export type SourceType =
   | 'catalog' | 'official_generic_local' | 'official_analytical' | 'official_compiled' | 'manufacturer_label' | 'crowdsourced' | 'user_entered';
 export type VerificationStatus = 'not_applicable' | 'official' | 'unverified' | 'user_entered' | 'user_verified';
-export type ImportFormat = 'canonical_csv' | 'canonical_json' | 'usda_fdc_json' | 'off_csv' | 'off_jsonl';
+export type ImportFormat = 'canonical_csv' | 'canonical_json' | 'usda_fdc_json' | 'off_csv' | 'off_jsonl' | 'off_product_json' | 'label_csv';
 export type ConflictPolicy = 'skip' | 'new_version';
 
 export interface NutritionFilter {
@@ -178,10 +178,6 @@ export const foodApi = {
   setFavorite: (id: string, favorite: boolean) => invoke<boolean>('set_food_favorite', { id, favorite }),
   linkConcept: (id: string, conceptId: string | null) => invoke<FoodDetail>('link_food_to_concept', { id, conceptId }),
   bundled: () => invoke<BundledDataset[]>('list_bundled_datasets'),
-  importBundled: (datasetId: string, conflictPolicy: ConflictPolicy, licenseAccepted: boolean) =>
-    invoke<number>('import_bundled_dataset', { datasetId, conflictPolicy, licenseAccepted }),
-  importFile: (sourceId: string, format: ImportFormat, conflictPolicy: ConflictPolicy, licenseAccepted: boolean) =>
-    invoke<number | null>('import_food_file', { sourceId, format, conflictPolicy, licenseAccepted }),
   job: (id: number) => invoke<ImportJob>('get_import_job', { id }),
   jobs: () => invoke<ImportJob[]>('list_import_jobs'),
   issues: (jobId: number, kind: IssueKind | null, offset = 0) =>
@@ -236,12 +232,15 @@ export const FORMATS: Record<ImportFormat, { label: string; hint: string }> = {
   usda_fdc_json: { label: 'USDA FoodData Central (JSON)', hint: 'Fichero JSON descargado de fdc.nal.usda.gov (descomprimido).' },
   off_csv: { label: 'Open Food Facts (CSV)', hint: 'Exportación CSV separada por tabuladores.' },
   off_jsonl: { label: 'Open Food Facts (JSONL)', hint: 'Exportación JSONL, un producto por línea.' },
+  off_product_json: { label: 'Open Food Facts (producto JSON)', hint: 'JSON de un producto (API v2 de Open Food Facts) guardado en un fichero.' },
+  label_csv: { label: 'Etiquetas propias (CSV)', hint: 'Una fila por etiqueta: serving_g o serving_ml, serving_label y nutrientes por ración; se convierten a por 100.' },
 };
 
 /** Fuentes que admite cada formato (el backend lo valida igualmente). */
 export function sourcesFor(format: ImportFormat, sources: FoodSource[]): FoodSource[] {
   if (format === 'usda_fdc_json') return sources.filter((s) => s.id.startsWith('usda-fdc-'));
-  if (format === 'off_csv' || format === 'off_jsonl') return sources.filter((s) => s.id === 'off');
+  if (format === 'off_csv' || format === 'off_jsonl' || format === 'off_product_json') return sources.filter((s) => s.id === 'off');
+  if (format === 'label_csv') return sources.filter((s) => s.id === 'user');
   return sources.filter((s) => s.id !== 'foodos-catalog');
 }
 

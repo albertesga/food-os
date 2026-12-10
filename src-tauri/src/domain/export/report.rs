@@ -204,8 +204,8 @@ pub fn monthly_doc(r: &MonthlyReport) -> Doc {
     let v = &r.variety;
     b.push(Block::Heading("9. Variedad".into()));
     b.push(Block::Paragraph(format!(
-        "{} alimentos distintos en el mes; {} de 6 grupos con registros ({}).",
-        v.distinct_foods, v.groups_present, v.measure
+        "{} alimentos distintos en el mes; {} de {} grupos con registros ({}).",
+        v.distinct_foods, v.groups_present, v.groups_total, v.measure
     )));
     b.push(Block::Table(Table {
         headers: vec!["Grupo".into(), "Total del mes".into()],

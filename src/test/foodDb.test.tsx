@@ -76,14 +76,28 @@ describe('base de alimentos', () => {
     expect(screen.getByText(/fiber 3/)).toBeInTheDocument();
   });
 
-  it('no permite importar sin aceptar la licencia', async () => {
+  it('importa solo tras la vista previa y aceptar la licencia', async () => {
+    const preview = {
+      token: 'tk', fileName: 'f.zip', sourceId: usda.id, format: 'usda_fdc_json',
+      preview: { counts: job, issues: [{ rowRef: 'r2', kind: 'error', field: 'protein', message: 'Valor no válido', sourceFoodId: null, foodId: null }],
+        sample: [{ name: 'Arroz, crudo', preparationState: 'raw', basis: 'per_100g', brand: null, sourceFoodId: '1', nutrients: [['energy_kcal', 360, 'kcal', 'reported'], ['fiber', null, 'g', 'not_available']] }],
+        partial: true, recordsLimit: 5000 },
+    };
     const { calls } = setup(<ImportView />, (cmd) =>
       cmd === 'list_bundled_datasets' ? [{ id: 'f', name: 'Foundation', sourceId: usda.id, fileName: 'f.zip', release: '2026-10', records: 424 }]
-      : cmd === 'list_food_sources' ? [usda] : null);
-    const btn = await screen.findByRole('button', { name: 'Importar Foundation' });
-    expect(btn).toBeDisabled();
-    await userEvent.setup().click(screen.getByLabelText(/acepto las condiciones/));
-    expect(btn).toBeEnabled();
-    expect(calls.some((c) => c.cmd === 'import_bundled_dataset')).toBe(false);
+      : cmd === 'list_food_sources' ? [usda] : cmd === 'preview_bundled_dataset' ? preview : cmd === 'confirm_food_import' ? 7 : cmd === 'get_import_job' ? job : cmd === 'list_import_issues' ? [] : null);
+    const u = userEvent.setup();
+    await u.click(await screen.findByRole('button', { name: 'Vista previa de Foundation' }));
+    expect(await screen.findByText(/Todavía no se ha importado nada/)).toBeInTheDocument();
+    expect(screen.getByText(/Análisis parcial/)).toBeInTheDocument();
+    expect(screen.getByText(/fiber sin dato/)).toBeInTheDocument();
+    expect(screen.getByText(/Valor no válido/)).toBeInTheDocument();
+    const importBtn = screen.getByRole('button', { name: 'Importar' });
+    expect(importBtn).toBeDisabled();
+    expect(calls.some((c) => c.cmd === 'confirm_food_import')).toBe(false);
+    await u.click(screen.getByLabelText(/acepto las condiciones/));
+    await u.click(importBtn);
+    await waitFor(() => expect(calls.find((c) => c.cmd === 'confirm_food_import')?.args).toEqual({ token: 'tk', licenseAccepted: true }));
+    expect(await screen.findByText(/Informe de importación/)).toBeInTheDocument();
   });
 });

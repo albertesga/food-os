@@ -26,7 +26,8 @@ pub const NOTICE_AVERAGES: &str =
 
 pub const TOP_MEALS: usize = 10;
 pub const TOP_INGREDIENTS: usize = 15;
-/// Grupos con algo registrado: se considera presente con ≥ 1 g comestible.
+/// Grupos con algo registrado: se considera presente con ≥ 1 g comestible (criterio FOOD OS, no
+/// científico: solo evita contar restos de redondeo).
 const GROUP_PRESENT_G: f64 = 1.0;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -151,6 +152,7 @@ pub struct Variety {
     pub weekly: Vec<VarietyRow>,
     pub groups: Vec<GroupTotal>,
     pub groups_present: u32,
+    pub groups_total: u32,
     pub measure: String,
 }
 
@@ -451,6 +453,7 @@ pub fn variety(intake: &[IntakeFacts], weekly: Vec<VarietyRow>) -> Variety {
     Variety {
         distinct_foods: distinct.len() as u32,
         weekly,
+        groups_total: crate::domain::tracking::day::FoodGroup::ALL.len() as u32,
         groups_present: g
             .groups
             .iter()
@@ -492,6 +495,7 @@ pub fn weekly_variety(intake: &[IntakeFacts]) -> Vec<VarietyRow> {
 }
 
 /// Peso en el rango: primer y último valor diario y cambio de la SMA 7. `None` sin medidas.
+// Fuente: performance-analytics/references/metrics.md («Media móvil simple 7 d», estándar).
 pub fn weight(series: Option<&MeasurementSeries>, from: &str, to: &str) -> Option<WeightSection> {
     let s = series?;
     let pts: Vec<&SeriesPoint> = s

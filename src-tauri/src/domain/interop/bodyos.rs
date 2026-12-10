@@ -177,7 +177,8 @@ fn session(v: &Value, row: &str, warnings: &mut Vec<RowIssue>) -> Result<Session
             int.get("srpeAu").unwrap_or(&null),
             row,
             "intensity.srpeAu",
-            Some(100_000.0),
+            // Máximo coherente con sRPE = RPE CR-10 × min (FOS2001): 10 × 1440 min.
+            Some(14_400.0),
         )?,
     })
 }

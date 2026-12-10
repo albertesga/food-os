@@ -30,3 +30,14 @@ pub struct RowIssue {
     pub field: Option<String>,
     pub message: String,
 }
+
+/// FNV-1a de 64 bits: clave estable para contenido sin ID propio (no criptográfica). También evita
+/// guardar valores de salud en claro dentro de claves de procedencia.
+pub fn fnv(s: &str) -> String {
+    let mut h: u64 = 0xcbf29ce484222325;
+    for b in s.bytes() {
+        h ^= b as u64;
+        h = h.wrapping_mul(0x100000001b3);
+    }
+    format!("{h:016x}")
+}
