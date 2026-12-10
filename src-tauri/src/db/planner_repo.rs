@@ -301,6 +301,38 @@ fn entry_row(conn: &Connection, id: i64) -> AppResult<EntryRow> {
         .ok_or_else(|| AppError::validation("id", "Entrada no encontrada."))
 }
 
+/// Datos de una entrada para registrarla (Fase 9).
+#[derive(Debug, Clone)]
+pub struct PlanEntryRef {
+    pub id: i64,
+    pub date: String,
+    pub slot_position: usize,
+    pub slot_name: String,
+    pub time_hhmm: String,
+    pub meal_id: i64,
+    pub version_id: i64,
+    pub servings: f64,
+    pub skipped: bool,
+    /// Registro de consumido vigente (no anulado), si lo hay.
+    pub log_id: Option<i64>,
+}
+
+pub fn entry_ref(conn: &Connection, id: i64) -> AppResult<PlanEntryRef> {
+    let r = entry_row(conn, id)?;
+    Ok(PlanEntryRef {
+        id: r.id,
+        date: r.date,
+        slot_position: r.slot_position as usize,
+        slot_name: r.slot_name,
+        time_hhmm: r.time_hhmm,
+        meal_id: r.meal_id,
+        version_id: r.version_id,
+        servings: r.servings,
+        skipped: r.status == "skipped",
+        log_id: r.log_id,
+    })
+}
+
 fn status_of(r: &EntryRow) -> EntryStatus {
     if r.log_id.is_some() {
         EntryStatus::Completed
@@ -847,27 +879,10 @@ pub fn use_latest_version(
 
 // ── Completar (registro de consumido) ──────────────────────────────────────
 
-/// Crea el registro inmutable de consumido con la versión y raciones de la entrada.
+/// Crea el registro inmutable de consumido con la versión y raciones de la entrada y su registro
+/// de ingesta (Fase 9) tal como estaba planificado. Devuelve el id de `meal_log`.
 pub fn complete_entry(conn: &mut Connection, id: i64) -> AppResult<i64> {
-    let r = entry_row(conn, id)?;
-    if r.log_id.is_some() {
-        return Err(AppError::validation("id", "Ya está completada."));
-    }
-    let at = repo::now(conn)?;
-    let tx = conn.transaction()?;
-    if r.status == "skipped" {
-        tx.execute(
-            "UPDATE plan_entry SET status = 'planned', updated_at = ?2 WHERE id = ?1",
-            params![id, at],
-        )?;
-    }
-    tx.execute(
-        "INSERT INTO meal_log (date, slot_position, slot_name, time_hhmm, meal_id, meal_version_id, servings, plan_entry_id, logged_at)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
-        params![r.date, r.slot_position, r.slot_name, r.time_hhmm, r.meal_id, r.version_id, r.servings, id, at],
-    )?;
-    let log = tx.last_insert_rowid();
-    tx.commit()?;
+    let (_, log) = super::tracking_repo::log_plan_as_planned(conn, id)?;
     Ok(log)
 }
 
@@ -883,10 +898,9 @@ pub fn undo_completion(conn: &Connection, id: i64, reason: Option<String>) -> Ap
     if reason.as_ref().is_some_and(|s| s.chars().count() > 200) {
         return Err(AppError::validation("reason", "Máximo 200 caracteres."));
     }
-    conn.execute(
-        "INSERT INTO meal_log_void (log_id, voided_at, reason) VALUES (?1, ?2, ?3)",
-        params![log, repo::now(conn)?, reason],
-    )?;
+    let tx = conn.unchecked_transaction()?;
+    super::tracking_repo::void_by_meal_log(&tx, log, reason.as_deref())?;
+    tx.commit()?;
     Ok(())
 }
 

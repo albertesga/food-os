@@ -12,3 +12,4 @@ pub mod preferences;
 pub mod prep;
 pub mod profile;
 pub mod shopping;
+pub mod tracking;
