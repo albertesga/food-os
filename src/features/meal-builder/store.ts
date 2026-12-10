@@ -43,11 +43,27 @@ interface BuilderState {
   setMeta: (m: Partial<Pick<BuilderState, 'name' | 'notes' | 'instructions' | 'tags'>>) => void;
   loadMeal: (m: MealDetail, foods: Record<string, DraftItem['food']>) => void;
   markSaved: (m: MealDetail) => void;
+  /** Nuevo borrador desde el generador (comida nueva, sin guardar). */
+  loadDraft: (d: MealDraft, foods: Record<string, DraftItem['food']>) => void;
+  /** Aplica una propuesta de «Optimizar esta comida» confirmada por el usuario (conserva nombre y versión). */
+  applyProposal: (d: MealDraft, foods: Record<string, DraftItem['food']>) => void;
   reset: () => void;
 }
 
 let seq = 0;
 const newKey = () => `i${++seq}`;
+
+const placeholder = (id: string): DraftItem['food'] => ({ id, name: id, preparationState: 'unspecified' as PreparationState, basis: 'per_100g', category: null, foodGroup: null, sourceName: '' });
+
+const itemsFrom = (d: MealDraft, foods: Record<string, DraftItem['food']>, keys: string[] = []): DraftItem[] =>
+  d.ingredients.map((i, k) => ({
+    key: keys[k] ?? newKey(),
+    food: foods[i.foodId] ?? placeholder(i.foodId),
+    quantity: i.quantity,
+    role: i.role ?? null,
+    roleSuggested: false,
+    locked: i.locked,
+  }));
 
 const initial = {
   items: [] as DraftItem[],
@@ -112,6 +128,15 @@ export const useBuilder = create<BuilderState>()((set) => ({
       saved: { id: m.id, versionNo: m.version.versionNo, name: m.name },
     }),
   markSaved: (m) => set({ saved: { id: m.id, versionNo: m.version.versionNo, name: m.name }, name: m.name, tags: m.tags }),
+  loadDraft: (d, foods) =>
+    set({ ...initial, items: itemsFrom(d, foods), format: d.format, servings: d.servings, targets: d.targets, marginPct: d.marginPct }),
+  applyProposal: (d, foods) =>
+    set((s) => {
+      // Conserva la clave de cada ingrediente que sigue siendo el mismo alimento en la misma posición.
+      const keys = d.ingredients.map((i, k) => (s.items[k]?.food.id === i.foodId ? s.items[k].key : newKey()));
+      const known = Object.fromEntries(s.items.map((i) => [i.food.id, i.food]));
+      return { items: itemsFrom(d, { ...known, ...foods }, keys), targets: d.targets };
+    }),
   reset: () => set(initial),
 }));
 

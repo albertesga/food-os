@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { DndContext, DragOverlay, PointerSensor, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
-import { BookOpen, ChefHat, Plus, Minus, RotateCcw } from 'lucide-react';
+import { BookOpen, ChefHat, Plus, Minus, RotateCcw, Wand2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { foodApi, type FoodSummary } from '@/lib/foodDb';
 import { isAppError } from '@/lib/ipc';
@@ -14,6 +14,7 @@ import { IngredientCard } from './IngredientCard';
 import { MealSaveBar } from './MealSaveBar';
 import { MyMeals } from './MyMeals';
 import { NutritionPanel } from './NutritionPanel';
+import { OptimizePanel } from './OptimizePanel';
 import { PlateIllustration, type PlateItem } from './plate/PlateIllustration';
 import { grams, toDraft, useBuilder } from './store';
 
@@ -55,6 +56,7 @@ function Builder() {
   const verdicts = useQuery({ queryKey: pk.verdicts(ids), queryFn: () => prefApi.verdicts(ids), enabled: ids.length > 0, placeholderData: (p) => p, staleTime: 0 });
   const verdictOf = new Map((verdicts.data ?? []).map((v) => [v.id, v.verdict]));
   const [dragging, setDragging] = useState<FoodSummary | null>(null);
+  const [optimizing, setOptimizing] = useState(false);
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }));
 
   // Error de un ingrediente (campo `ingredients.N…`): se marca ese ingrediente y se conserva el último resultado.
@@ -134,7 +136,10 @@ function Builder() {
               <span className="w-5 text-center text-sm font-semibold tabular-nums text-ink" aria-label="Raciones">{s.servings}</span>
               <button type="button" aria-label="Más raciones" className="flex size-7 items-center justify-center rounded-full border border-line" onClick={() => s.setServings(Math.min(100, s.servings + 1))}><Plus className="size-3.5" /></button>
               {s.items.length > 0 && (
-                <Button size="sm" variant="ghost" onClick={() => s.reset()}><RotateCcw /> Empezar de nuevo</Button>
+                <>
+                  <Button size="sm" variant="outline" onClick={() => setOptimizing(true)}><Wand2 /> Optimizar esta comida</Button>
+                  <Button size="sm" variant="ghost" onClick={() => s.reset()}><RotateCcw /> Empezar de nuevo</Button>
+                </>
               )}
             </div>
           </div>
@@ -154,6 +159,7 @@ function Builder() {
         </main>
         <NutritionPanel ev={ev.data && (debounced.ingredients.length > 0 || debounced.targets.length > 0) ? ev.data : undefined} />
       </div>
+      {optimizing && <OptimizePanel draft={draft} onClose={() => setOptimizing(false)} />}
       <DragOverlay dropAnimation={null}>
         {dragging && <div className="rounded-xl border border-brand bg-card px-3 py-2 text-sm font-medium shadow-lg">{dragging.name}</div>}
       </DragOverlay>
