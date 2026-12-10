@@ -119,6 +119,17 @@ pub async fn list_import_issues(
     )
 }
 
+const MAX_IMPORT_BYTES: u64 = 4 * 1024 * 1024 * 1024;
+
+fn fail_job(path: &std::path::Path, job: i64, msg: &str) {
+    if let Ok(c) = rusqlite::Connection::open(path) {
+        let _ = c.execute(
+            "UPDATE food_import_job SET status = 'failed', failure = ?1 WHERE id = ?2 AND status = 'running'",
+            rusqlite::params![msg, job],
+        );
+    }
+}
+
 enum Input {
     File(PathBuf),
     Bundled(&'static bundled::BundledDataset),
@@ -137,11 +148,32 @@ fn start(
             .db_path
             .clone()
             .ok_or_else(|| AppError::State("BD sin fichero".into()))?;
+        let running: i64 = g.db.query_row(
+            "SELECT COUNT(*) FROM food_import_job WHERE status = 'running'",
+            [],
+            |r| r.get(0),
+        )?;
+        if running > 0 {
+            return Err(AppError::validation(
+                "import",
+                "Ya hay una importación en curso. Espera a que termine.",
+            ));
+        }
+        if let Input::File(p) = &input {
+            let len = std::fs::metadata(p).map(|m| m.len()).unwrap_or(0);
+            if len > MAX_IMPORT_BYTES {
+                return Err(AppError::validation(
+                    "file",
+                    "El fichero supera el tamaño máximo (4 GiB).",
+                ));
+            }
+        }
         (foods_repo::create_job(&g.db, &spec)?, path)
     };
     let policy = spec.conflict_policy;
     std::thread::spawn(move || {
         let Ok(conn) = crate::db::open(&path) else {
+            fail_job(&path, job, "No se pudo abrir la base de datos.");
             return;
         };
         let read = |sink: &mut import::Sink| match &input {
@@ -152,7 +184,12 @@ fn start(
             }
             Input::Bundled(d) => bundled::with_reader(d, |r| import::read(format, r, sink)),
         };
-        let _ = foods_repo::run_import(&conn, job, policy, read);
+        if let Err(e) = foods_repo::run_import(&conn, job, policy, read) {
+            let _ = conn.execute(
+                "UPDATE food_import_job SET status = 'failed', failure = ?1, finished_at = strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE id = ?2 AND status = 'running'",
+                rusqlite::params![e.to_string(), job],
+            );
+        }
     });
     Ok(job)
 }
@@ -161,7 +198,10 @@ fn source_allowed(format: ImportFormat, source_id: &str) -> bool {
     match format {
         ImportFormat::UsdaFdcJson => source_id.starts_with("usda-fdc-"),
         ImportFormat::OffCsv | ImportFormat::OffJsonl => source_id == "off",
-        ImportFormat::CanonicalCsv | ImportFormat::CanonicalJson => source_id != "foodos-catalog",
+        // Un fichero propio no puede etiquetarse con la procedencia de una fuente oficial.
+        ImportFormat::CanonicalCsv | ImportFormat::CanonicalJson => {
+            !matches!(source_id, "foodos-catalog" | "off") && !source_id.starts_with("usda-fdc-")
+        }
     }
 }
 
