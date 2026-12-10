@@ -62,6 +62,18 @@ pub fn run() {
             commands::summarize_day,
             commands::distribute_meal_targets,
             commands::generate_targets,
+            commands::evaluate_meal,
+            commands::save_meal,
+            commands::list_meals,
+            commands::list_meal_tags,
+            commands::get_meal,
+            commands::duplicate_meal,
+            commands::rename_meal,
+            commands::update_meal_details,
+            commands::set_meal_favorite,
+            commands::set_meal_tags,
+            commands::set_meal_image,
+            commands::list_recent_foods,
         ])
         .run(tauri::generate_context!())
         .expect("error al iniciar FOOD OS");

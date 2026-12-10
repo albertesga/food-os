@@ -23,7 +23,7 @@ La Fase 4 (prompt 4 de Tito, 2026-12-10) pide la experiencia central de FOOD OS:
 
 ## Fuera de alcance
 
-- **Ajuste automático de cantidades** hacia los objetivos (optimizador): solo se deja el candado y la regla de qué es ajustable. Pendiente de confirmar con Tito si entra aquí o en otra fase.
+- **Ajuste automático de cantidades** hacia los objetivos (optimizador): solo se deja el candado y la regla de qué es ajustable. Decidido por Tito (2026-12-10): va en otra fase.
 - Plan diario/semanal, registro de lo comido y adherencia (fases posteriores).
 - Fotografía de alimentos con licencia (no hay en el repo): se usa ilustración generada.
 - Densidades ml↔g, tablas de rendimiento/retención y otras limitaciones del motor de la Fase 3.
