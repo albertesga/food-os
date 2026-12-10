@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-advanced-food-preferences. Update Purpose after archive.
+Propone alternativas permitidas para un ingrediente, ordenadas por perfil nutricional y preferencias, con las consecuencias calculadas por el motor.
 
 ## Requirements
 

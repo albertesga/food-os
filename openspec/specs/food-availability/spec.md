@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-advanced-food-preferences. Update Purpose after archive.
+Registra qué alimentos tiene el usuario en casa y cuáles no están disponibles, para priorizar lo que hay en la despensa sin tratarlo como exclusión.
 
 ## Requirements
 

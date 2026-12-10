@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-advanced-food-preferences. Update Purpose after archive.
+Registra preferencias por estilo de preparación, complejidad máxima y texturas.
 
 ## Requirements
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-advanced-food-preferences. Update Purpose after archive.
+Aprende de las acciones del usuario para sugerir cambios de preferencia que solo se aplican si el usuario los acepta.
 
 ## Requirements
 

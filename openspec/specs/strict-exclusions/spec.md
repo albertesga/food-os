@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-advanced-food-preferences. Update Purpose after archive.
+Define las exclusiones estrictas (alergias, intolerancias estrictas, médicas, religiosas/éticas, personales y temporales) y garantiza que nunca se violan.
 
 ## Requirements
 
