@@ -58,6 +58,10 @@ pub fn run() {
             commands::list_import_issues,
             commands::import_food_file,
             commands::import_bundled_dataset,
+            commands::calculate_meal,
+            commands::summarize_day,
+            commands::distribute_meal_targets,
+            commands::generate_targets,
         ])
         .run(tauri::generate_context!())
         .expect("error al iniciar FOOD OS");

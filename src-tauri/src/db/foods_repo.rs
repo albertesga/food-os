@@ -23,7 +23,7 @@ use super::repo::now;
 const UNCATEGORIZED: &str = "uncategorized";
 const BATCH: usize = 1000;
 
-fn conv<T: serde::de::DeserializeOwned>(s: String) -> rusqlite::Result<T> {
+pub(crate) fn conv<T: serde::de::DeserializeOwned>(s: String) -> rusqlite::Result<T> {
     enum_parse(&s).ok_or_else(|| {
         rusqlite::Error::FromSqlConversionFailure(
             0,
@@ -208,7 +208,7 @@ fn insert_food(conn: &Connection, f: &CanonicalFood, m: &InsertMeta) -> AppResul
     Ok(())
 }
 
-fn load_values(conn: &Connection, id: &str) -> AppResult<Vec<NutrientValue>> {
+pub(crate) fn load_values(conn: &Connection, id: &str) -> AppResult<Vec<NutrientValue>> {
     let v = conn
         .prepare_cached(
             "SELECT nutrient_code, value, status, derivation FROM food_nutrient WHERE food_id = ?1",

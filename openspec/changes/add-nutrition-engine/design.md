@@ -55,7 +55,7 @@ Entrada: franjas de comida con estado `logged`, `estimated`, `planned`, `not_log
 
 ### Reparto por comida
 
-Modos: `equal` (objetivo / n), `percentage` (por comida, de la energía y de cada macro), `fixed` (gramos fijos de una comida) y `manual` por comida, que gana sobre el modo. Salida: objetivos por comida, suma y diferencia con el día por nutriente, y lista de discrepancias (`over`/`under` con tolerancia 0,5 % para errores de coma flotante). No reescala. Se reutiliza `MealType` de la Fase 1.
+Modos: `equal` (objetivo / n), `percentage` (por comida, de la energía y de cada macro), `fixed` (gramos fijos de una comida) y `manual` por comida, que gana sobre el modo. Salida: objetivos por comida, suma y diferencia con el día por nutriente, y lista de discrepancias (`over`/`under`; solo se ignora el ruido de coma flotante, tolerancia relativa 1e-9). No reescala. Se reutiliza `MealType` de la Fase 1.
 
 ### Generación de objetivos
 
