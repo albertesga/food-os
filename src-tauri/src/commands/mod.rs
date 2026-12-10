@@ -3,12 +3,14 @@
 //! El `Mutex` es de std porque el guard nunca cruza un `.await`.
 pub mod engine;
 pub mod food_db;
+pub mod generator;
 pub mod handlers;
 pub mod meals;
 pub mod preferences;
 
 pub use engine::*;
 pub use food_db::*;
+pub use generator::*;
 pub use meals::*;
 pub use preferences::*;
 

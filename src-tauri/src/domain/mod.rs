@@ -4,6 +4,7 @@ pub mod composition;
 pub mod cooking;
 pub mod engine;
 pub mod foods;
+pub mod generator;
 pub mod meals;
 pub mod nutrition;
 pub mod preferences;

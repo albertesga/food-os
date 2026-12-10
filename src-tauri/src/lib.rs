@@ -100,6 +100,8 @@ pub fn run() {
             commands::decide_preference_suggestion,
             commands::mark_meal_disliked,
             commands::suggest_substitutions,
+            commands::generate_meals,
+            commands::optimize_meal,
         ])
         .run(tauri::generate_context!())
         .expect("error al iniciar FOOD OS");
