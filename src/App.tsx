@@ -5,20 +5,24 @@ import { Notice } from '@/components/ui/notice';
 import { api, errorMessage, qk } from '@/lib/ipc';
 import { Wizard } from '@/features/onboarding/Wizard';
 import { FoodDbPage } from '@/features/food-db/FoodDbPage';
+import { MealBuilderPage } from '@/features/meal-builder/MealBuilderPage';
 
 export function App() {
   const state = useQuery({ queryKey: qk.state, queryFn: api.getState });
-  const [view, setView] = useState<'onboarding' | 'foods'>('onboarding');
+  const [view, setView] = useState<'onboarding' | 'foods' | 'meals' | null>(null);
   if (state.error) return <div className="p-10"><Notice tone="danger">No se pudo abrir la base de datos local: {errorMessage(state.error)}</Notice></div>;
   if (!state.data) return <div className="flex h-full items-center justify-center text-muted"><Loader2 className="animate-spin" /></div>;
+  // Con el onboarding completo, la app abre en el constructor de platos.
+  const current = view ?? (state.data.completedAt ? 'meals' : 'onboarding');
   return (
     <div className="flex h-full flex-col">
       <nav aria-label="Navegación principal" className="flex gap-2 border-b border-line px-4 py-2 text-sm">
-        <button className={view === 'onboarding' ? 'font-semibold text-brand' : 'text-muted'} onClick={() => setView('onboarding')}>Perfil y preferencias</button>
-        <button className={view === 'foods' ? 'font-semibold text-brand' : 'text-muted'} onClick={() => setView('foods')}>Base de alimentos</button>
+        <button className={current === 'meals' ? 'font-semibold text-brand' : 'text-muted'} onClick={() => setView('meals')}>Platos</button>
+        <button className={current === 'onboarding' ? 'font-semibold text-brand' : 'text-muted'} onClick={() => setView('onboarding')}>Perfil y preferencias</button>
+        <button className={current === 'foods' ? 'font-semibold text-brand' : 'text-muted'} onClick={() => setView('foods')}>Base de alimentos</button>
       </nav>
       <div className="min-h-0 flex-1 overflow-auto">
-        {view === 'onboarding' ? <Wizard state={state.data} /> : <FoodDbPage />}
+        {current === 'onboarding' ? <Wizard state={state.data} /> : current === 'foods' ? <FoodDbPage /> : <MealBuilderPage />}
       </div>
     </div>
   );

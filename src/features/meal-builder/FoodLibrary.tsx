@@ -1,0 +1,168 @@
+import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useDraggable } from '@dnd-kit/core';
+import { Clock, GripVertical, Plus, Search, SlidersHorizontal, Star } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { fmt, foodApi, PREP_STATES, type FoodSummary, type PreparationState, type SearchQuery } from '@/lib/foodDb';
+import { errorMessage } from '@/lib/ipc';
+import { mealApi, mk } from '@/lib/meals';
+import { cn } from '@/lib/utils';
+import { fk, sourcesQuery } from '@/features/food-db/queries';
+
+type Tab = 'search' | 'favorites' | 'recent';
+
+function FoodRow({ food, onAdd }: { food: FoodSummary; onAdd: (f: FoodSummary) => void }) {
+  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: `food:${food.id}`, data: { food } });
+  return (
+    <li
+      ref={setNodeRef}
+      className={cn('group flex items-center gap-2 rounded-xl border border-transparent px-2 py-2 hover:border-line hover:bg-card', isDragging && 'opacity-40')}
+    >
+      <button
+        type="button"
+        className="cursor-grab touch-none text-muted/60 hover:text-muted active:cursor-grabbing"
+        aria-label={`Arrastrar ${food.name} al plato`}
+        {...listeners}
+        {...attributes}
+      >
+        <GripVertical className="size-4" />
+      </button>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-medium" title={food.name}>{food.name}</p>
+        <p className="truncate text-xs text-muted">
+          {PREP_STATES[food.preparationState]} · {fmt(food.energyKcal, 0)} kcal · P {fmt(food.protein)} g
+          <span className="text-muted/70"> /100 {food.basis === 'per_100ml' ? 'ml' : 'g'}</span>
+        </p>
+      </div>
+      <button
+        type="button"
+        onClick={() => onAdd(food)}
+        className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand opacity-70 transition group-hover:opacity-100 hover:bg-brand hover:text-white"
+        aria-label={`Añadir ${food.name}`}
+      >
+        <Plus className="size-4" />
+      </button>
+    </li>
+  );
+}
+
+/** Zona izquierda: buscar, favoritos, recientes y filtros. Añadir con «+» o arrastrando al plato. */
+export function FoodLibrary({ onAdd }: { onAdd: (f: FoodSummary) => void }) {
+  const [tab, setTab] = useState<Tab>('search');
+  const [text, setText] = useState('');
+  const [group, setGroup] = useState('');
+  const [state, setState] = useState<PreparationState | ''>('');
+  const [source, setSource] = useState('');
+  const [highProtein, setHighProtein] = useState(false);
+  const [highFiber, setHighFiber] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
+  const groups = useQuery({ queryKey: fk.groups, queryFn: foodApi.groups });
+  const sources = useQuery(sourcesQuery);
+
+  const query: SearchQuery = {
+    text: text.trim() || undefined,
+    foodGroupId: group || null,
+    preparationState: state || null,
+    sourceId: source || null,
+    favoritesOnly: tab === 'favorites',
+    nutrition: { highProtein, highFiber },
+    limit: 60,
+  };
+  const results = useQuery({
+    queryKey: fk.search(query),
+    queryFn: () => foodApi.search(query),
+    enabled: tab !== 'recent',
+    placeholderData: (p) => p,
+    staleTime: 0,
+  });
+  const recent = useQuery({ queryKey: mk.recent, queryFn: () => mealApi.recentFoods(40), enabled: tab === 'recent' });
+  const list = tab === 'recent' ? recent : results;
+  const items = (tab === 'recent' ? recent.data : results.data?.items) ?? [];
+  const filters = [group, state, source].filter(Boolean).length + Number(highProtein) + Number(highFiber);
+
+  const tabs: { id: Tab; label: string; icon: typeof Search }[] = [
+    { id: 'search', label: 'Todos', icon: Search },
+    { id: 'favorites', label: 'Favoritos', icon: Star },
+    { id: 'recent', label: 'Recientes', icon: Clock },
+  ];
+
+  return (
+    <aside aria-label="Biblioteca de alimentos" className="flex min-h-0 flex-col gap-3 border-r border-line bg-paper/60 p-4">
+      <div role="tablist" aria-label="Origen" className="grid grid-cols-3 gap-1 rounded-full bg-line/50 p-1 text-xs">
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            role="tab"
+            aria-selected={tab === t.id}
+            onClick={() => setTab(t.id)}
+            className={cn('flex items-center justify-center gap-1 rounded-full px-2 py-1.5 font-medium', tab === t.id ? 'bg-card text-brand shadow-sm' : 'text-muted')}
+          >
+            <t.icon className="size-3.5" />
+            {t.label}
+          </button>
+        ))}
+      </div>
+      {tab !== 'recent' && (
+        <>
+          <div className="flex gap-2">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
+              <Input aria-label="Buscar alimento" placeholder="Buscar: arroz, chicken…" className="h-10 pl-9" value={text} onChange={(e) => setText(e.target.value)} />
+            </div>
+            <button
+              type="button"
+              aria-expanded={showFilters}
+              aria-label="Filtros"
+              onClick={() => setShowFilters((v) => !v)}
+              className={cn('relative flex size-10 items-center justify-center rounded-xl border border-line bg-card', showFilters && 'border-brand text-brand')}
+            >
+              <SlidersHorizontal className="size-4" />
+              {filters > 0 && <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-accent text-[10px] text-white">{filters}</span>}
+            </button>
+          </div>
+          <label className="flex flex-col gap-1 text-xs text-muted">
+            Categoría
+            <select className="h-9 rounded-lg border border-line bg-card px-2 text-sm text-ink" value={group} onChange={(e) => setGroup(e.target.value)}>
+              <option value="">Todas</option>
+              {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+            </select>
+          </label>
+          {showFilters && (
+            <div className="flex flex-col gap-2 rounded-xl border border-line bg-card p-3 text-xs">
+              <label className="flex flex-col gap-1 text-muted">
+                Estado
+                <select className="h-8 rounded-lg border border-line bg-card px-2 text-sm text-ink" value={state} onChange={(e) => setState(e.target.value as PreparationState | '')}>
+                  <option value="">Cualquiera</option>
+                  {Object.entries(PREP_STATES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
+              </label>
+              <label className="flex flex-col gap-1 text-muted">
+                Fuente
+                <select className="h-8 rounded-lg border border-line bg-card px-2 text-sm text-ink" value={source} onChange={(e) => setSource(e.target.value)}>
+                  <option value="">Todas</option>
+                  {sources.data?.filter((s) => s.id !== 'foodos-catalog').map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+                </select>
+              </label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={highProtein} onChange={(e) => setHighProtein(e.target.checked)} /> Alto en proteínas (≥ 20 % de la energía)</label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={highFiber} onChange={(e) => setHighFiber(e.target.checked)} /> Alto en fibra (≥ 6 g/100 g o ≥ 3 g/100 kcal)</label>
+            </div>
+          )}
+        </>
+      )}
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        {list.error ? (
+          <p role="alert" className="text-sm text-danger">{errorMessage(list.error)}</p>
+        ) : items.length === 0 && !list.isFetching ? (
+          <p className="px-2 py-6 text-center text-sm text-muted">
+            {tab === 'recent' ? 'Aún no hay comidas guardadas.' : tab === 'favorites' ? 'Marca alimentos como favoritos en la base de alimentos.' : 'Sin resultados. Si la base está vacía, importa un dataset en «Base de alimentos».'}
+          </p>
+        ) : (
+          <ul className="flex flex-col">
+            {items.map((f) => <FoodRow key={f.id} food={f} onAdd={onAdd} />)}
+          </ul>
+        )}
+      </div>
+      <p className="text-[11px] leading-snug text-muted">Arrastra un alimento al plato o pulsa «+». Valores por 100 g de la fuente.</p>
+    </aside>
+  );
+}
