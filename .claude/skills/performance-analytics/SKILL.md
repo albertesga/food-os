@@ -13,7 +13,7 @@ Métricas, agregaciones e interpretación honesta del progreso. Definiciones exa
 1. **Pregunta**: ¿qué decisión quiere tomar el usuario con el dato? Elige la métrica mínima que la responde.
 2. **Datos**: comprueba cobertura (días con datos / días del periodo). Si < 60 %, avisa de baja fiabilidad (*criterio FOOD OS*).
 3. **Calcular** con las definiciones de `metrics.md` y unidades SI. Guarda valores crudos; las agregaciones se recalculan.
-4. **Ruido vs señal**: antes de decir "has mejorado", compara el cambio con el cambio mínimo detectable o el error típico de la métrica.
+4. **Ruido vs señal**: antes de decir "has mejorado", compara el cambio con el cambio mínimo detectable o el error típico de la métrica. Si no hay error típico conocido (p. ej. peso corporal de ese usuario), estímalo con sus propios datos (DE de las diferencias día a día / √2) cuando haya ≥2 semanas; si no, di "sin datos suficientes para separar señal de ruido" en vez de concluir.
 5. **Visualizar**: series temporales con línea de tendencia (media móvil o exponencial) sobre los puntos crudos atenuados. Para el diseño visual concreto usa también la skill/plugin de frontend del proyecto.
 
 ## Reglas

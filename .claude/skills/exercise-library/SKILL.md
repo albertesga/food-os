@@ -19,7 +19,7 @@ Define y mantiene el catálogo de ejercicios. Esquema completo en `references/sc
 
 ## Sustitución de ejercicios
 
-Equivalente si comparte `movement_pattern` y al menos un `primary_muscle`, y el usuario tiene el `equipment` necesario. Ordena candidatos por: mismo patrón > mismos músculos primarios > misma mecánica > nivel igual o inferior. Explica qué cambia (p. ej. menor carga axial).
+Equivalente si comparte **familia de patrón** (`taxonomy.md`: p. ej. squat y lunge son `knee_dominant`) y al menos un `primary_muscle`, y el usuario tiene el `equipment` necesario. Ordena candidatos por: mismo patrón > misma familia > mismos músculos primarios > misma mecánica > nivel igual o inferior. Solo propón ejercicios que existan en el catálogo; si el catálogo no tiene ninguno, dilo y propone crear el registro (no lo des por existente). Explica qué cambia (p. ej. menor carga axial).
 
 ## Reglas
 

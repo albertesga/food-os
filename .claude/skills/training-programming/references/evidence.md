@@ -4,7 +4,7 @@
 
 | Objetivo | Series/músculo/semana | Reps | Intensidad | RIR | Descanso | Fuente |
 |---|---|---|---|---|---|---|
-| Hipertrofia | 10–20 (principiante desde ~6–10) | 6–15 (5–30 válido cerca del fallo) | 30–85 % 1RM | 0–3 | 1,5–3 min | SCH2017V, SCH2017L, SCH2016R |
+| Hipertrofia | principiante ~6–10 → 10–20; intermedio/avanzado 10–20 | 6–15 (5–30 válido cerca del fallo) | 30–85 % 1RM | 0–3 | 1,5–3 min | SCH2017V, SCH2017L, SCH2016R |
 | Fuerza máxima | 6–15 en el levantamiento principal | 1–6 | ≥80 % 1RM | 1–3 | 3–5 min | ACSM2009, SCH2017L |
 | Salud general | ≥1 serie por grupo grande, 2+ días | 8–12 | moderada | 2–4 | 1–2 min | WHO2020, ACSM2009 |
 

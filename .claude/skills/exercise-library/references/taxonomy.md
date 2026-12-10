@@ -32,7 +32,28 @@ Vocabulario de FOOD OS (criterio del proyecto, inspirado en la clasificación po
 | `hip_flexors` | Flexores de cadera |
 
 ## Grupos para contar volumen
-`chest` = pectoralis_major · `shoulders` = deltoides · `back` = latissimus_dorsi, trapezius, rhomboids · `arms` = biceps, brachialis, triceps · `core` = rectus_abdominis, obliques, erector_spinae · `glutes` · `quads` · `hamstrings` · `calves` = gastrocnemius, soleus
+| Grupo | Claves |
+|---|---|
+| `chest` | pectoralis_major |
+| `shoulders` | anterior_deltoid, lateral_deltoid, posterior_deltoid |
+| `back` | latissimus_dorsi, trapezius, rhomboids |
+| `arms` | biceps_brachii, brachialis, triceps_brachii, forearm_flexors |
+| `core` | rectus_abdominis, obliques, erector_spinae |
+| `glutes` | gluteus_maximus, gluteus_medius |
+| `quads` | quadriceps |
+| `hamstrings` | hamstrings |
+| `adductors_hip` | adductors, hip_flexors |
+| `calves` | gastrocnemius, soleus |
+
+Cada clave de músculo pertenece exactamente a un grupo.
+
+## Familias de patrón (para sustituciones)
+| Familia | Patrones |
+|---|---|
+| `knee_dominant` | squat, lunge |
+| `hip_dominant` | hinge |
+| `push` | horizontal_push, vertical_push |
+| `pull` | horizontal_pull, vertical_pull |
 
 ## equipment
-`bodyweight`, `barbell`, `dumbbell`, `kettlebell`, `cable`, `machine`, `smith_machine`, `squat_rack`, `bench`, `pull_up_bar`, `resistance_band`, `trx`, `medicine_ball`, `cardio_machine`, `none`
+`bodyweight`, `barbell`, `dumbbell`, `kettlebell`, `cable`, `machine`, `smith_machine`, `squat_rack`, `bench`, `pull_up_bar`, `resistance_band`, `trx`, `medicine_ball`, `cardio_machine` (sin material = `bodyweight`)

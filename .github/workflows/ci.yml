@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install -g @fission-ai/openspec@latest
-      - run: OPENSPEC_TELEMETRY=0 openspec validate --all --strict --no-interactive || [ -z "$(ls openspec/changes | grep -v archive)$(ls openspec/specs | grep -v .gitkeep)" ]
+      - run: OPENSPEC_TELEMETRY=0 openspec validate --all --strict --no-interactive
       - name: Hooks parse
         run: for f in .claude/hooks/*.mjs; do node --check "$f"; done
 

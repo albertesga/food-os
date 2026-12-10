@@ -22,6 +22,8 @@ Rangos de PAL (estilo de vida) [FAO2004]:
 | Activo o moderadamente activo | 1,70–1,99 |
 | Vigoroso o muy activo | 2,00–2,40 |
 
+Elección de PAL: usa el punto medio de la categoría (1,55 · 1,85 · 2,20) salvo que haya datos de actividad. Ojo: muchas calculadoras usan los multiplicadores de Harris-Benedict/"actividad moderada = 1,55"; no son la misma escala que FAO. Indica siempre qué escala usas.
+
 Gasto de una actividad: `kcal ≈ MET × peso(kg) × horas` (1 MET ≈ 1 kcal·kg⁻¹·h⁻¹; aproximación estándar del Compendium [AIN2011]). Valores MET: Compendium 2011 [AIN2011] o actualización 2024 [HER2024].
 
 ## Objetivos
@@ -55,6 +57,6 @@ Gasto de una actividad: `kcal ≈ MET × peso(kg) × horas` (1 MET ≈ 1 kcal·k
 | Peso | 30–300 kg | |
 | Altura | 120–230 cm | |
 | % grasa | 3–60 % | |
-| PAL | 1,2–2,5 | |
+| PAL | 1,40–2,40 | Rango FAO/WHO/UNU [FAO2004] |
 
 *Criterio FOOD OS* para validación de entrada, no un límite científico.

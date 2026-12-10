@@ -21,7 +21,7 @@ Reglas para generar y ajustar programas. Parámetros y evidencia en `references/
 ## Reglas de dominio
 
 - Para hipertrofia, ≥10 series semanales por músculo dan más crecimiento que <5 (relación dosis-respuesta) [SCH2017V]; más allá de ~20 la evidencia es incierta: no superes 20 sin justificación.
-- Con volumen igualado, la frecuencia tiene efecto pequeño o nulo en hipertrofia; ≥2/semana facilita repartir volumen [GRG2019].
+- Frecuencia: entrenar cada músculo 2/semana dio más hipertrofia que 1/semana en el meta-análisis de 2016 [SCH2016F]; con volumen igualado, revisiones posteriores encuentran efecto pequeño o nulo [GRG2019]. Práctica: ≥2/semana para repartir volumen.
 - Hipertrofia similar con cargas bajas (≤60 % 1RM) y altas si las series se acercan al fallo; la fuerza máxima mejora más con cargas altas [SCH2017L].
 - Progresión de carga para fuerza en adultos sanos: incrementos del 2–10 % cuando se supera el objetivo de repeticiones [ACSM2009].
 - Descansos: 2–3 min en ejercicios multiarticulares pesados; descansos más largos favorecen fuerza e hipertrofia frente a 1 min en entrenados [SCH2016R].

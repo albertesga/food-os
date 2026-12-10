@@ -26,6 +26,7 @@ Al pausar: crea el fichero vacío `openspec/changes/<id>/.awaiting-approval`, re
    - Pregunta/explicación/investigación → responde normal, sin OpenSpec.
    - Cambio de la app → sigue.
    - Si es ambigua en algo que cambia el alcance o el comportamiento visible → pregunta antes (una sola vez, concreto).
+   - Si depende de una decisión marcada como "Propuesta" en la tabla Stack de CLAUDE.md (frontend, persistencia, tests) que aún no esté decidida → pregunta antes de proponer y registra la respuesta en un ADR.
 2. **¿Hay un cambio activo relacionado?** `openspec list --json`. Si existe uno que cubre esto, continúa ese cambio (no crees otro).
 3. **Proponer**: sigue `openspec-propose` (crea `proposal.md`, specs delta, `design.md`, `tasks.md`). Aplica las skills de dominio que correspondan para que los artefactos usen reglas y referencias reales. Valida: `openspec validate <id> --strict`.
 4. **Pausa** solo según la política.
