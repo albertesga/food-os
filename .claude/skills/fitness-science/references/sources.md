@@ -15,6 +15,11 @@ Comprobadas el 2026-12-10: título y existencia confirmados mediante búsqueda (
 | HAL2011 | Hall KD, et al. Quantification of the effect of energy imbalance on bodyweight. *Lancet.* 2011;378(9793):826–837. | sin verificar en esta sesión |
 | TAN2001 | Tanaka H, Monahan KD, Seals DR. Age-predicted maximal heart rate revisited. *J Am Coll Cardiol.* 2001;37(1):153–156. | PMID [11153730](https://pubmed.ncbi.nlm.nih.gov/11153730/) |
 | KAR1957 | Karvonen MJ, Kentala E, Mustala O. The effects of training on heart rate; a longitudinal study. *Ann Med Exp Biol Fenn.* 1957;35(3):307–315. | sin verificar en esta sesión |
+| EFSA2010 | EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA). Scientific Opinion on Dietary Reference Values for carbohydrates and dietary fibre; and for fats. *EFSA Journal* 2010. Nota de prensa 26-03-2010. | [efsa.europa.eu/en/press/news/nda100326](https://www.efsa.europa.eu/en/press/news/nda100326) (comprobado 2026-12-10) |
+| EFSA2012 | EFSA NDA Panel. Scientific Opinion on Dietary Reference Values for protein. *EFSA Journal* 2012;10(2):2557. Nota de prensa 09-02-2012. | [efsa.europa.eu/en/press/news/120209](https://www.efsa.europa.eu/en/press/news/120209) (comprobado 2026-12-10) |
+| WHO2026 | OMS. *Healthy diet* (fact sheet), 26-01-2026. | [who.int/news-room/fact-sheets/detail/healthy-diet](https://www.who.int/news-room/fact-sheets/detail/healthy-diet) (comprobado 2026-12-10) |
+| EU1169-XIV | Reglamento (UE) 1169/2011, anexo XIV: factores de conversión para el valor energético. | [legislation.gov.uk/eur/2011/1169/annex/XIV](https://legislation.gov.uk/eur/2011/1169/annex/XIV/data.pdf) (comprobado 2026-12-10) |
+| EU1169-II | Reglamento (UE) 1169/2011, anexo II: 14 sustancias que causan alergias o intolerancias. | [legislation.gov.uk/eur/2011/1169/annex/II](https://www.legislation.gov.uk/eur/2011/1169/annex/II) (comprobado 2026-12-10) |
 | WHO-BMI | OMS. Clasificación del IMC en adultos (Body mass index). | ver who.int |
 
 "Sin verificar en esta sesión" = la referencia bibliográfica es conocida pero su identificador no se comprobó online. Antes de mostrarla en la app con enlace, verifica.
