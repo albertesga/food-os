@@ -9,4 +9,6 @@ pub mod meals;
 pub mod nutrition;
 pub mod planner;
 pub mod preferences;
+pub mod prep;
 pub mod profile;
+pub mod shopping;
