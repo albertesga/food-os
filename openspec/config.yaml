@@ -1,0 +1,37 @@
+schema: spec-driven
+
+context: |
+  Language: es
+  All artifacts must be written in es.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Proyecto: FOOD OS, app de escritorio Tauri 2 (Rust + webview) de fitness y nutrición, offline-first, datos locales.
+  Arquitectura y convenciones: ver CLAUDE.md (capas commands/ → domain/ → db/, unidades SI, datos de salud solo en local).
+  Skills de dominio en .claude/skills/: tauri-desktop-engineering, fitness-science, exercise-library,
+  training-programming, fitness-assessments, performance-analytics. Úsalas como fuente de reglas y referencias.
+  Toda cifra o fórmula científica debe salir de references/ de la skill correspondiente.
+
+rules:
+  proposal:
+    - Indica explícitamente qué queda fuera de alcance.
+    - Marca el cambio como "sensible" si toca migraciones de BD, capabilities/permisos Tauri, CSP, datos de salud, exportación de datos o dependencias nuevas.
+  design:
+    - Indica en qué capa vive cada pieza (frontend, commands, domain, db, capabilities).
+    - Si añade permisos Tauri, lista cada identificador y por qué es el mínimo necesario.
+    - Si usa fórmulas científicas, cita el ID de referencia de la skill.
+  specs:
+    - Cada requisito con al menos un escenario verificable (GIVEN/WHEN/THEN).
+    - Valores numéricos con unidades SI.
+  tasks:
+    - Tareas de máximo ~2 horas.
+    - Incluye tareas de tests (cargo test para domain; Vitest + mockIPC para frontend).
+    - "Última tarea siempre: Verificar con scripts/check.sh en verde."
+
+operations:
+  apply:
+    guidance:
+      - Marca cada tarea en tasks.md en cuanto esté hecha y verificada.
+      - Ejecuta scripts/check.sh antes de dar el cambio por implementado.
+  archive:
+    guidance:
+      - Resume en 3-5 líneas qué cambió y qué specs se actualizaron.
