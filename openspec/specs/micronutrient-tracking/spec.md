@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-nutrition-dashboard. Update Purpose after archive.
+Seguimiento de micronutrientes con cobertura (n de m alimentos con dato), totales parciales como mínimos, datos ausentes explícitos y sin inferir carencias.
 
 ## Requirements
 

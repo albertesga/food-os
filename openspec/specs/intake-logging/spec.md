@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-nutrition-dashboard. Update Purpose after archive.
+Registro de lo realmente comido desde el plan (ajustable), comidas guardadas, comidas construidas o alimentos sueltos, con tipo de valor (consumido, estimado, importado), correcciones, omisiones y notas.
 
 ## Requirements
 

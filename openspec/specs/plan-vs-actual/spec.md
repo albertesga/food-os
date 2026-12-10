@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-nutrition-dashboard. Update Purpose after archive.
+Comparación entre lo planificado y lo registrado: energía, macros, comidas y cambios de ingredientes.
 
 ## Requirements
 

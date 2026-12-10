@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-nutrition-dashboard. Update Purpose after archive.
+Integridad histórica de los registros de ingesta: instantánea completa de alimentos, cantidades, fuente, estado de preparación y nutrientes que nunca se recalcula ni se modifica.
 
 ## Requirements
 

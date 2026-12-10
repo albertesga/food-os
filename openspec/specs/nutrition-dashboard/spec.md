@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-nutrition-dashboard. Update Purpose after archive.
+Panel del día: objetivos, registrado, estimado y planificado por separado, comidas, distribución de macros y grupos de alimentos independientes, con días y totales incompletos marcados.
 
 ## Requirements
 

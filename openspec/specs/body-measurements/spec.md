@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-nutrition-dashboard. Update Purpose after archive.
+Medidas corporales opcionales (peso, perímetros) guardadas solo en local, separadas de la nutrición, inmutables con anulación, con tendencia por media móvil de 7 valores y sin atribuir fluctuaciones a la ingesta de un día.
 
 ## Requirements
 

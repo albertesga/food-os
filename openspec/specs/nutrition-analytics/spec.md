@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-nutrition-dashboard. Update Purpose after archive.
+Analítica histórica de lo registrado por periodos: medias semanales y mensuales, tendencias, frecuencia, comidas más registradas, variedad y adherencia por objetivo.
 
 ## Requirements
 
