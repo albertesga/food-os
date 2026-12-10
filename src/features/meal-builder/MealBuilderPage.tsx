@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { foodApi, type FoodSummary } from '@/lib/foodDb';
 import { isAppError } from '@/lib/ipc';
 import { mealApi, mk, PLATE_FORMATS, ROLES, ROLE_ORDER, type PlateFormat } from '@/lib/meals';
+import { pk, prefApi } from '@/lib/preferences';
 import { cn } from '@/lib/utils';
 import { fk } from '@/features/food-db/queries';
 import { FoodLibrary } from './FoodLibrary';
@@ -49,6 +50,10 @@ function Builder() {
     placeholderData: (p) => p,
     staleTime: Infinity,
   });
+  // Fase 5: estado de preferencias y exclusiones de cada ingrediente (regla única en Rust).
+  const ids = useMemo(() => [...new Set(dItems.map((i) => i.food.id))].sort(), [dItems]);
+  const verdicts = useQuery({ queryKey: pk.verdicts(ids), queryFn: () => prefApi.verdicts(ids), enabled: ids.length > 0, placeholderData: (p) => p, staleTime: 0 });
+  const verdictOf = new Map((verdicts.data ?? []).map((v) => [v.id, v.verdict]));
   const [dragging, setDragging] = useState<FoodSummary | null>(null);
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }));
 
@@ -61,7 +66,8 @@ function Builder() {
   const globalError = ev.error && errorAt.size === 0 ? (isAppError(ev.error) ? ev.error.message : String(ev.error)) : null;
   const result = ev.data && debounced.ingredients.length > 0 ? ev.data : undefined;
 
-  async function add(food: FoodSummary) {
+  async function add(food: FoodSummary & { verdict?: { allowed: boolean } }) {
+    if (food.verdict && !food.verdict.allowed) return;
     let q = grams(100);
     try {
       const d = await qc.fetchQuery({ queryKey: fk.food(food.id), queryFn: () => foodApi.get(food.id) });
@@ -139,7 +145,7 @@ function Builder() {
                 <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted">{g.role ? ROLES[g.role] : ROLES.unclassified}</h3>
                 <ul className="grid gap-2 2xl:grid-cols-2">
                   {g.entries.map(({ it, k }) => (
-                    <IngredientCard key={it.key} item={it} result={result?.result.ingredients[k]} error={errorAt.get(k)} />
+                    <IngredientCard key={it.key} item={it} result={result?.result.ingredients[k]} error={errorAt.get(k)} verdict={verdictOf.get(it.food.id)} draft={draft} position={k} />
                   ))}
                 </ul>
               </section>

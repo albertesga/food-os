@@ -4,11 +4,10 @@ use rusqlite::Connection;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
+use crate::db::preferences_repo;
 use crate::db::repo::{self, DailyTargetsVersion};
 use crate::domain::cooking::CookingPreferences;
-use crate::domain::foods::{
-    check_preference_allowed, evaluate_food, Food, FoodStatus, PreferenceLevel, Restrictions,
-};
+use crate::domain::foods::{Food, FoodStatus, PreferenceLevel, Restrictions};
 use crate::domain::meals::{allocate, MealInput, MealPlan};
 use crate::domain::nutrition::{
     self, DailyTargets, EnergyDistribution, EnergyEstimate, MacroProposal,
@@ -165,23 +164,24 @@ pub struct FoodView {
 }
 
 pub fn list_foods(conn: &Connection) -> AppResult<Vec<FoodView>> {
-    let r = repo::get_restrictions(conn)?;
+    // Fase 5: misma regla única que el constructor (`domain::preferences::evaluate`).
+    let ctx = preferences_repo::load_context(conn)?;
     let prefs = repo::get_preferences(conn)?;
-    Ok(repo::list_foods(conn)?
+    repo::list_foods(conn)?
         .into_iter()
         .map(|food| {
             let preference = prefs
                 .get(&food.id)
                 .copied()
                 .unwrap_or(PreferenceLevel::Neutral);
-            let status = evaluate_food(&food, &r, preference == PreferenceLevel::Exclude);
-            FoodView {
+            let status = preferences_repo::verdict(conn, &ctx, &food.id)?.status();
+            Ok(FoodView {
                 food,
                 preference,
                 status,
-            }
+            })
         })
-        .collect())
+        .collect()
 }
 
 pub fn set_food_preferences(
@@ -189,28 +189,7 @@ pub fn set_food_preferences(
     food_ids: Vec<String>,
     level: PreferenceLevel,
 ) -> AppResult<Vec<FoodView>> {
-    if food_ids.is_empty() || food_ids.len() > 500 {
-        return Err(AppError::validation(
-            "foodIds",
-            "Selecciona entre 1 y 500 alimentos.",
-        ));
-    }
-    let r = repo::get_restrictions(conn)?;
-    let foods: HashMap<String, Food> = repo::list_foods(conn)?
-        .into_iter()
-        .map(|f| (f.id.clone(), f))
-        .collect();
-    for id in &food_ids {
-        let f = foods
-            .get(id)
-            .ok_or_else(|| AppError::validation("foodIds", "Alimento desconocido."))?;
-        check_preference_allowed(f, &evaluate_food(f, &r, false), level)?;
-    }
-    let tx = conn.transaction()?;
-    for id in &food_ids {
-        repo::set_preference(&tx, id, level)?;
-    }
-    tx.commit()?;
+    preferences_repo::set_food_levels(conn, &food_ids, level)?;
     list_foods(conn)
 }
 
@@ -434,6 +413,7 @@ mod tests {
             food_id: None,
             label: None,
             severity: Severity::Moderate,
+            strict: false,
         });
         save_restrictions(&mut c, r).unwrap();
         let foods = list_foods(&c).unwrap();

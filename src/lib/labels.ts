@@ -60,11 +60,11 @@ export const CATEGORIES: Record<string, { label: string; emoji: string }> = {
 };
 
 export const PREFERENCES: Record<PreferenceLevel, { label: string; emoji: string; className: string }> = {
-  love: { label: 'Me encanta', emoji: '😍', className: 'bg-accent text-white' },
-  like: { label: 'Me gusta', emoji: '🙂', className: 'bg-brand text-white' },
+  love: { label: 'Favorito', emoji: '😍', className: 'bg-accent text-white' },
+  like: { label: 'Preferido', emoji: '🙂', className: 'bg-brand text-white' },
   neutral: { label: 'Neutral', emoji: '😐', className: 'bg-line text-ink' },
   dislike: { label: 'No me gusta', emoji: '🙁', className: 'bg-warn-soft text-warn' },
-  exclude: { label: 'Excluir', emoji: '🚫', className: 'bg-ink text-white' },
+  exclude: { label: 'Excluido', emoji: '🚫', className: 'bg-ink text-white' },
 };
 
 export const ALLERGENS: Record<Allergen, { label: string; emoji: string }> = {

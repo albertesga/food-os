@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Copy, History, Search, Star, UtensilsCrossed } from 'lucide-react';
+import { Copy, History, Search, Star, ThumbsDown, UtensilsCrossed } from 'lucide-react';
+import { prefApi, pk } from '@/lib/preferences';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { fmt } from '@/lib/foodDb';
@@ -25,6 +26,8 @@ function MealCard({ m, onOpen }: { m: MealSummary; onOpen: (id: number, version:
   const detail = useQuery({ queryKey: mk.meal(m.id, null), queryFn: () => mealApi.get(m.id), enabled: open || m.hasImage });
   const fav = useMutation({ mutationFn: () => mealApi.setFavorite(m.id, !m.favorite), onSuccess: () => qc.invalidateQueries({ queryKey: mk.all }) });
   const dup = useMutation({ mutationFn: () => mealApi.duplicate(m.id), onSuccess: () => qc.invalidateQueries({ queryKey: mk.all }) });
+  // Solo alimenta el aprendizaje (si está activado): la comida no cambia.
+  const dislike = useMutation({ mutationFn: () => prefApi.dislikeMeal(m.id), onSuccess: () => qc.invalidateQueries({ queryKey: pk.all }) });
   return (
     <li className="flex flex-col overflow-hidden rounded-2xl border border-line bg-card">
       <div className="flex h-28 items-center justify-center bg-brand-soft/50">
@@ -56,6 +59,9 @@ function MealCard({ m, onOpen }: { m: MealSummary; onOpen: (id: number, version:
           <Button size="sm" onClick={() => onOpen(m.id, null)}>Abrir</Button>
           <Button size="sm" variant="outline" onClick={() => dup.mutate()} disabled={dup.isPending}><Copy /> Duplicar</Button>
           {m.versionNo > 1 && <Button size="sm" variant="ghost" aria-expanded={open} onClick={() => setOpen((o) => !o)}><History /> Versiones</Button>}
+          <Button size="sm" variant="ghost" disabled={dislike.isPending || dislike.isSuccess} onClick={() => dislike.mutate()} title="Se usa para sugerirte cambios de preferencia; nunca cambia nada sin tu confirmación">
+            <ThumbsDown /> {dislike.isSuccess ? 'Anotado' : 'No me gustó'}
+          </Button>
         </div>
         {open && detail.data && (
           <ul className="mt-2 space-y-1 border-t border-line pt-2 text-xs">
@@ -68,7 +74,7 @@ function MealCard({ m, onOpen }: { m: MealSummary; onOpen: (id: number, version:
             ))}
           </ul>
         )}
-        {(dup.error || fav.error) && <p role="alert" className="text-xs text-danger">{errorMessage(dup.error ?? fav.error)}</p>}
+        {(dup.error || fav.error || dislike.error) && <p role="alert" className="text-xs text-danger">{errorMessage(dup.error ?? fav.error ?? dislike.error)}</p>}
       </div>
     </li>
   );

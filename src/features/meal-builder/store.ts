@@ -30,6 +30,8 @@ interface BuilderState {
   saved: Saved | null;
   addFood: (food: DraftItem['food'], quantity?: QuantityInput) => void;
   remove: (key: string) => void;
+  /** Sustituye el alimento de un ingrediente con la cantidad que elija el usuario. */
+  replace: (key: string, food: DraftItem['food'], quantity: QuantityInput) => void;
   setQuantity: (key: string, q: Partial<QuantityInput>) => void;
   setRole: (key: string, role: CulinaryRole | null) => void;
   toggleLock: (key: string) => void;
@@ -70,6 +72,8 @@ export const useBuilder = create<BuilderState>()((set) => ({
       return { items: [...s.items, { key: newKey(), food, quantity, role, roleSuggested: role != null, locked: false }] };
     }),
   remove: (key) => set((s) => ({ items: s.items.filter((i) => i.key !== key || i.locked) })),
+  replace: (key, food, quantity) =>
+    set((s) => ({ items: s.items.map((i) => (i.key === key && !i.locked ? { ...i, food, quantity } : i)) })),
   setQuantity: (key, q) =>
     set((s) => ({ items: s.items.map((i) => (i.key === key && !i.locked ? { ...i, quantity: { ...i.quantity, ...q } } : i)) })),
   setRole: (key, role) => set((s) => ({ items: s.items.map((i) => (i.key === key ? { ...i, role, roleSuggested: false } : i)) })),

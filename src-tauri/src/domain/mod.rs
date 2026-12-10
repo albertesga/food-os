@@ -6,4 +6,5 @@ pub mod engine;
 pub mod foods;
 pub mod meals;
 pub mod nutrition;
+pub mod preferences;
 pub mod profile;
