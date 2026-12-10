@@ -6,12 +6,14 @@ pub mod food_db;
 pub mod generator;
 pub mod handlers;
 pub mod meals;
+pub mod planner;
 pub mod preferences;
 
 pub use engine::*;
 pub use food_db::*;
 pub use generator::*;
 pub use meals::*;
+pub use planner::*;
 pub use preferences::*;
 
 use rusqlite::Connection;
