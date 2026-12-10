@@ -1738,7 +1738,8 @@ mod tests {
         )
         .unwrap();
         let mv = list_movements(&c, 10).unwrap();
-        assert_eq!(mv.len(), 2);
+        assert_eq!(mv.len(), 3, "ajuste manual + compra + uso");
+        assert_eq!(mv[2].kind, "adjust");
         assert_eq!((mv[0].kind.as_str(), mv[0].delta_g), ("use", -450.0));
         assert!(c.execute("DELETE FROM pantry_movement", []).is_err());
         assert!(c.execute("UPDATE pantry_movement SET delta_g = 1", []).is_err());

@@ -667,11 +667,27 @@ pub fn upsert_pantry(conn: &mut Connection, items: Vec<PantryItem>) -> AppResult
             .note
             .map(|n| n.trim().chars().take(200).collect::<String>())
             .filter(|n| !n.is_empty());
+        let old: Option<f64> = tx
+            .query_row(
+                "SELECT quantity_g FROM pantry_item WHERE food_id = ?1",
+                [&i.food_id],
+                |r| r.get(0),
+            )
+            .optional()?
+            .flatten();
         tx.execute(
             "INSERT INTO pantry_item (food_id, quantity_g, note, added_at) VALUES (?1, ?2, ?3, ?4)
              ON CONFLICT (food_id) DO UPDATE SET quantity_g = excluded.quantity_g, note = excluded.note",
             params![i.food_id, i.quantity_g, note, at],
         )?;
+        // Historial de despensa (Fase 8): un ajuste manual de cantidad queda anotado.
+        let delta = i.quantity_g.unwrap_or(0.0) - old.unwrap_or(0.0);
+        if delta.abs() > 1e-9 && (i.quantity_g.is_some() || old.is_some()) {
+            tx.execute(
+                "INSERT INTO pantry_movement (food_id, delta_g, kind, created_at) VALUES (?1, ?2, 'adjust', ?3)",
+                params![i.food_id, delta, at],
+            )?;
+        }
     }
     tx.commit()?;
     Ok(())

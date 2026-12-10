@@ -9,10 +9,12 @@ import { MealBuilderPage } from '@/features/meal-builder/MealBuilderPage';
 import { PreferencesPage } from '@/features/preferences/PreferencesPage';
 import { GeneratorPage } from '@/features/generator/GeneratorPage';
 import { PlannerPage } from '@/features/planner/PlannerPage';
+import { ShoppingPage } from '@/features/shopping/ShoppingPage';
+import { PrepPage } from '@/features/prep/PrepPage';
 
 export function App() {
   const state = useQuery({ queryKey: qk.state, queryFn: api.getState });
-  const [view, setView] = useState<'onboarding' | 'foods' | 'meals' | 'generator' | 'planner' | 'prefs' | null>(null);
+  const [view, setView] = useState<'onboarding' | 'foods' | 'meals' | 'generator' | 'planner' | 'shopping' | 'prep' | 'prefs' | null>(null);
   if (state.error) return <div className="p-10"><Notice tone="danger">No se pudo abrir la base de datos local: {errorMessage(state.error)}</Notice></div>;
   if (!state.data) return <div className="flex h-full items-center justify-center text-muted"><Loader2 className="animate-spin" /></div>;
   // Con el onboarding completo, la app abre en el constructor de platos.
@@ -23,12 +25,14 @@ export function App() {
         <button className={current === 'meals' ? 'font-semibold text-brand' : 'text-muted'} onClick={() => setView('meals')}>Platos</button>
         <button className={current === 'generator' ? 'font-semibold text-brand' : 'text-muted'} onClick={() => setView('generator')}>Generador</button>
         <button className={current === 'planner' ? 'font-semibold text-brand' : 'text-muted'} onClick={() => setView('planner')}>Planificador</button>
+        <button className={current === 'shopping' ? 'font-semibold text-brand' : 'text-muted'} onClick={() => setView('shopping')}>Compra</button>
+        <button className={current === 'prep' ? 'font-semibold text-brand' : 'text-muted'} onClick={() => setView('prep')}>Preparación</button>
         <button className={current === 'prefs' ? 'font-semibold text-brand' : 'text-muted'} onClick={() => setView('prefs')}>Preferencias alimentarias</button>
         <button className={current === 'onboarding' ? 'font-semibold text-brand' : 'text-muted'} onClick={() => setView('onboarding')}>Perfil y preferencias</button>
         <button className={current === 'foods' ? 'font-semibold text-brand' : 'text-muted'} onClick={() => setView('foods')}>Base de alimentos</button>
       </nav>
       <div className="min-h-0 flex-1 overflow-auto">
-        {current === 'onboarding' ? <Wizard state={state.data} /> : current === 'foods' ? <FoodDbPage /> : current === 'prefs' ? <PreferencesPage /> : current === 'generator' ? <GeneratorPage onOpenBuilder={() => setView('meals')} /> : current === 'planner' ? <PlannerPage onOpenGenerator={() => setView('generator')} /> : <MealBuilderPage />}
+        {current === 'onboarding' ? <Wizard state={state.data} /> : current === 'foods' ? <FoodDbPage /> : current === 'prefs' ? <PreferencesPage /> : current === 'generator' ? <GeneratorPage onOpenBuilder={() => setView('meals')} /> : current === 'planner' ? <PlannerPage onOpenGenerator={() => setView('generator')} /> : current === 'shopping' ? <ShoppingPage /> : current === 'prep' ? <PrepPage /> : <MealBuilderPage />}
       </div>
     </div>
   );
