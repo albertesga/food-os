@@ -83,5 +83,7 @@ Son valores de referencia poblacionales, no prescripciones individuales. El repa
 | Altura | 120–230 cm | |
 | % grasa | 3–60 % | |
 | PAL | 1,40–2,40 | Rango FAO/WHO/UNU [FAO2004] |
+| Cintura | 40–200 cm | |
+| Energía diaria objetivo | 500–10000 kcal | Solo validación de entrada; no es una recomendación |
 
 *Criterio FOOD OS* para validación de entrada, no un límite científico.

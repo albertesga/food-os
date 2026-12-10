@@ -57,7 +57,7 @@ Maintain two separate nutritional visualizations.
 
 | Fase | Nombre | Estado |
 |---|---|---|
-| 1 | Onboarding nutricional | En curso (cambio OpenSpec `add-nutrition-onboarding`) |
+| 1 | Onboarding nutricional | Implementada ([detalle](phase-1-onboarding.md)) |
 | 2–10 | Según los prompts maestros de Tito | No empezar sin petición explícita |
 
 Regla: al terminar una fase, **no empezar la siguiente automáticamente**.

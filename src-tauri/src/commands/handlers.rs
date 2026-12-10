@@ -109,6 +109,14 @@ pub fn energy_distribution(
             ));
         }
     }
+    if let Some(t) = target_kcal {
+        if !t.is_finite() || t <= 0.0 {
+            return Err(AppError::validation(
+                "targetKcal",
+                "El objetivo de energía debe ser mayor que 0.",
+            ));
+        }
+    }
     Ok(nutrition::energy_distribution(
         protein_g,
         carbs_g,

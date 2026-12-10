@@ -50,7 +50,7 @@ export function MacroDistribution({ proteinG, carbsG, fatG, targetKcal }: { prot
           ))}
         </tbody>
       </table>
-      <p className="text-xs text-muted">% calculado con 4 / 4 / 9 kcal por gramo (Reglamento UE 1169/2011). Sobre la energía de los tres macros, no sobre el objetivo.</p>
+      <p className="text-xs text-muted">% calculado con 4 / 4 / 9 kcal por gramo (Reglamento UE 1169/2011, anexo XIV). Sobre la energía de los tres macros, no sobre el objetivo.</p>
       {diff != null && Math.abs(diff) >= 1 && (
         <Notice tone="warn">
           Los gramos suman {fmt(d.macrosKcal)} kcal: {diff > 0 ? '+' : '−'}{fmt(Math.abs(diff))} kcal respecto al objetivo de {fmt(d.targetKcal)} kcal. No lo ajustamos automáticamente.

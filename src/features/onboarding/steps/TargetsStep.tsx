@@ -75,7 +75,7 @@ export function TargetsStep({ initial, next, back, editing }: StepProps & { init
           <CardTitle>Energía y macronutrientes</CardTitle>
           <span className="rounded-full bg-brand-soft px-2.5 py-1 text-xs text-brand">{method === 'estimated' ? 'Desde estimación' : 'Valores propios'}</span>
         </div>
-        <NumberSlider id="energy" label="Energía diaria" unit="kcal" min={1000} max={5000} step={10} value={v.energyKcal} onChange={set('energyKcal')} />
+        <NumberSlider id="energy" label="Energía diaria" unit="kcal" min={500} max={6000} step={10} value={v.energyKcal} onChange={set('energyKcal')} />
         <div className="grid grid-cols-3 gap-6">
           <NumberSlider id="protein" label="Proteína" unit="g" min={0} max={300} value={v.proteinG} onChange={set('proteinG')} optional />
           <NumberSlider id="carbs" label="Hidratos de carbono" unit="g" min={0} max={600} value={v.carbsG} onChange={set('carbsG')} optional />
@@ -182,7 +182,7 @@ function EstimatePanel({ onApply, onClose }: { onApply: (p: MacroProposal, estim
         Usar como punto de partida
       </Button>
       <p className="text-xs text-muted">
-        Propondremos proteína según tu entrenamiento (1,6 g/kg si entrenas fuerza ≥2 días; si no, 0,83 g/kg), grasa al 30 % de la energía, el resto en hidratos y 25 g de fibra. Podrás cambiarlo todo.
+        Propondremos proteína según tu entrenamiento y objetivo (1,6 g/kg si entrenas fuerza ≥2 días o tu objetivo principal es ganar músculo o rendimiento; si no, 0,83 g/kg), grasa al 30 % de la energía, el resto en hidratos y 25 g de fibra. Podrás cambiarlo todo.
       </p>
     </Card>
   );

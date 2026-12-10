@@ -64,6 +64,10 @@ pub struct Adjustment {
     pub max_pct: f64,
 }
 
+/// Rango aceptado de energía diaria (validación de entrada): *criterio FOOD OS*, ver formulas.md.
+pub const ENERGY_MIN_KCAL: f64 = 500.0;
+pub const ENERGY_MAX_KCAL: f64 = 10000.0;
+
 /// Límites del ajuste por objetivo: *criterio FOOD OS* (conservador). Déficit ≤25 % del TDEE y
 /// nunca por debajo del BMR (regla de fitness-science); superávit moderado.
 pub const DEFICIT_DEFAULT_PCT: f64 = 10.0;
@@ -174,25 +178,28 @@ pub struct MacroProposal {
     pub sources: Vec<String>,
 }
 
-/// Proteína 1,6 g/kg [MOR2018] si entrena fuerza ≥2 días o su objetivo principal es músculo/rendimiento;
-/// si no, PRI adultos 0,83 g/kg [EFSA2012]. Grasa 30 % energía (dentro de 20–35 % [EFSA2010] y ≤30 % [WHO2026]).
+/// Proteína: 1,6 g/kg [MOR2018] si entrena fuerza ≥2 días/semana (umbral: *criterio FOOD OS*);
+/// 1,6 g/kg dentro del rango 1,4–2,0 [JAG2017] si su objetivo principal es músculo/rendimiento sin fuerza
+/// (punto elegido: *criterio FOOD OS*); si no, PRI adultos 0,83 g/kg [EFSA2012]. Grasa 30 % energía (dentro de 20–35 % [EFSA2010] y ≤30 % [WHO2026]).
 /// HC = energía restante / 4 [EU1169-XIV]. Fibra 25 g [EFSA2010]. Fruta+verdura ≥400 g [WHO2026].
 pub fn propose_macros(
     p: &Profile,
     goals: Option<&Goals>,
     energy_kcal: f64,
 ) -> AppResult<MacroProposal> {
-    if !energy_kcal.is_finite() || !(800.0..=6000.0).contains(&energy_kcal) {
+    if !energy_kcal.is_finite() || !(ENERGY_MIN_KCAL..=ENERGY_MAX_KCAL).contains(&energy_kcal) {
         return Err(AppError::validation(
             "energyKcal",
-            "La energía debe estar entre 800 y 6000 kcal.",
+            format!("La energía debe estar entre {ENERGY_MIN_KCAL} y {ENERGY_MAX_KCAL} kcal."),
         ));
     }
     let primary = goals.map(|g| g.primary);
-    let strength = (p.strength_training && p.training_days_per_week >= 2)
-        || matches!(primary, Some(Goal::MuscleGain | Goal::AthleticPerformance));
+    let strength = p.strength_training && p.training_days_per_week >= 2;
+    let performance_goal = matches!(primary, Some(Goal::MuscleGain | Goal::AthleticPerformance));
     let (g_per_kg, src) = if strength {
         (1.6, "MOR2018")
+    } else if performance_goal {
+        (1.6, "JAG2017")
     } else {
         (0.83, "EFSA2012")
     };
@@ -406,10 +413,9 @@ mod tests {
             primary: Goal::MuscleGain,
             secondary: vec![],
         };
-        assert!(close(
-            propose_macros(&p, Some(&g), 2200.0).unwrap().protein_g,
-            128.0
-        ));
+        let m = propose_macros(&p, Some(&g), 2200.0).unwrap();
+        assert!(close(m.protein_g, 128.0));
+        assert_eq!(m.protein_source, "JAG2017");
     }
 
     #[test]
@@ -464,15 +470,21 @@ pub struct DailyTargets {
 impl DailyTargets {
     pub fn validated(mut self) -> AppResult<Self> {
         match self.values.energy_kcal {
-            Some(e) if e.is_finite() && (500.0..=10000.0).contains(&e) => {}
+            Some(e) if e.is_finite() && (ENERGY_MIN_KCAL..=ENERGY_MAX_KCAL).contains(&e) => {}
             _ => {
                 return Err(AppError::validation(
                     "energyKcal",
-                    "Indica un objetivo de energía entre 500 y 10000 kcal.",
+                    format!("Indica un objetivo de energía entre {ENERGY_MIN_KCAL} y {ENERGY_MAX_KCAL} kcal."),
                 ))
             }
         }
         self.values.validate_non_negative("")?;
+        if self.micronutrients.len() > 50 {
+            return Err(AppError::validation(
+                "micronutrients",
+                "Máximo 50 micronutrientes.",
+            ));
+        }
         for (i, m) in self.micronutrients.iter_mut().enumerate() {
             m.nutrient = m.nutrient.trim().chars().take(40).collect();
             m.unit = m.unit.trim().chars().take(10).collect();

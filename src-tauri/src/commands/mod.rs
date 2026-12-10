@@ -1,4 +1,6 @@
 //! Capa IPC fina: obtiene la conexión, delega en `handlers` y devuelve `Result<T, AppError>`.
+//! Comandos `async`: Tauri los ejecuta fuera del hilo principal, así SQLite no bloquea la UI.
+//! El `Mutex` es de std porque el guard nunca cruza un `.await`.
 pub mod handlers;
 
 use rusqlite::Connection;
@@ -25,22 +27,22 @@ fn lock<'a>(s: &'a State<'_, AppState>) -> AppResult<MutexGuard<'a, AppStateInne
 }
 
 #[tauri::command]
-pub fn get_onboarding_state(state: State<'_, AppState>) -> AppResult<OnboardingState> {
+pub async fn get_onboarding_state(state: State<'_, AppState>) -> AppResult<OnboardingState> {
     handlers::get_state(&lock(&state)?.db)
 }
 
 #[tauri::command]
-pub fn save_profile(state: State<'_, AppState>, profile: Profile) -> AppResult<Profile> {
+pub async fn save_profile(state: State<'_, AppState>, profile: Profile) -> AppResult<Profile> {
     handlers::save_profile(&lock(&state)?.db, profile)
 }
 
 #[tauri::command]
-pub fn save_goals(state: State<'_, AppState>, goals: Goals) -> AppResult<Goals> {
+pub async fn save_goals(state: State<'_, AppState>, goals: Goals) -> AppResult<Goals> {
     handlers::save_goals(&mut lock(&state)?.db, goals)
 }
 
 #[tauri::command]
-pub fn estimate_energy(
+pub async fn estimate_energy(
     state: State<'_, AppState>,
     adjustment_pct: Option<f64>,
 ) -> AppResult<EnergyEstimate> {
@@ -48,12 +50,15 @@ pub fn estimate_energy(
 }
 
 #[tauri::command]
-pub fn propose_macros(state: State<'_, AppState>, energy_kcal: f64) -> AppResult<MacroProposal> {
+pub async fn propose_macros(
+    state: State<'_, AppState>,
+    energy_kcal: f64,
+) -> AppResult<MacroProposal> {
     handlers::propose_macros(&lock(&state)?.db, energy_kcal)
 }
 
 #[tauri::command]
-pub fn energy_distribution(
+pub async fn energy_distribution(
     protein_g: f64,
     carbs_g: f64,
     fat_g: f64,
@@ -63,7 +68,7 @@ pub fn energy_distribution(
 }
 
 #[tauri::command]
-pub fn save_daily_targets(
+pub async fn save_daily_targets(
     state: State<'_, AppState>,
     targets: DailyTargets,
 ) -> AppResult<DailyTargetsVersion> {
@@ -71,12 +76,15 @@ pub fn save_daily_targets(
 }
 
 #[tauri::command]
-pub fn preview_meal_plan(state: State<'_, AppState>, meals: Vec<MealInput>) -> AppResult<MealPlan> {
+pub async fn preview_meal_plan(
+    state: State<'_, AppState>,
+    meals: Vec<MealInput>,
+) -> AppResult<MealPlan> {
     handlers::preview_meal_plan(&lock(&state)?.db, meals)
 }
 
 #[tauri::command]
-pub fn save_meal_schedule(
+pub async fn save_meal_schedule(
     state: State<'_, AppState>,
     meals: Vec<MealInput>,
 ) -> AppResult<MealPlan> {
@@ -84,12 +92,12 @@ pub fn save_meal_schedule(
 }
 
 #[tauri::command]
-pub fn list_foods(state: State<'_, AppState>) -> AppResult<Vec<FoodView>> {
+pub async fn list_foods(state: State<'_, AppState>) -> AppResult<Vec<FoodView>> {
     handlers::list_foods(&lock(&state)?.db)
 }
 
 #[tauri::command]
-pub fn set_food_preferences(
+pub async fn set_food_preferences(
     state: State<'_, AppState>,
     food_ids: Vec<String>,
     level: PreferenceLevel,
@@ -98,7 +106,7 @@ pub fn set_food_preferences(
 }
 
 #[tauri::command]
-pub fn save_restrictions(
+pub async fn save_restrictions(
     state: State<'_, AppState>,
     restrictions: Restrictions,
 ) -> AppResult<Restrictions> {
@@ -106,7 +114,7 @@ pub fn save_restrictions(
 }
 
 #[tauri::command]
-pub fn save_cooking_preferences(
+pub async fn save_cooking_preferences(
     state: State<'_, AppState>,
     cooking: CookingPreferences,
 ) -> AppResult<CookingPreferences> {
@@ -114,11 +122,11 @@ pub fn save_cooking_preferences(
 }
 
 #[tauri::command]
-pub fn set_onboarding_step(state: State<'_, AppState>, step: u32) -> AppResult<u32> {
+pub async fn set_onboarding_step(state: State<'_, AppState>, step: u32) -> AppResult<u32> {
     handlers::set_step(&lock(&state)?.db, step)
 }
 
 #[tauri::command]
-pub fn complete_onboarding(state: State<'_, AppState>) -> AppResult<OnboardingState> {
+pub async fn complete_onboarding(state: State<'_, AppState>) -> AppResult<OnboardingState> {
     handlers::complete_onboarding(&lock(&state)?.db)
 }

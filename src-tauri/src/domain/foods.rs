@@ -179,6 +179,12 @@ impl Default for Restrictions {
 
 impl Restrictions {
     pub fn validated(mut self) -> AppResult<Self> {
+        if self.intolerances.len() > 50 || self.allergies.food_ids.len() > 200 {
+            return Err(AppError::validation(
+                "restrictions",
+                "Demasiadas restricciones.",
+            ));
+        }
         for (i, it) in self.intolerances.iter_mut().enumerate() {
             it.label = it
                 .label

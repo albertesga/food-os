@@ -33,10 +33,14 @@ impl Serialize for AppError {
                 st.serialize_field("field", field)?;
                 st.serialize_field("message", message)?;
             }
-            other => {
+            // El detalle interno (SQL, tablas) no se envía a la webview ni se registra.
+            _ => {
                 st.serialize_field("kind", "internal")?;
                 st.serialize_field("field", &Option::<String>::None)?;
-                st.serialize_field("message", &other.to_string())?;
+                st.serialize_field(
+                    "message",
+                    "Error interno al leer o guardar los datos locales.",
+                )?;
             }
         }
         st.end()

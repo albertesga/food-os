@@ -25,17 +25,17 @@ El sistema SHALL ofrecer una estimación de gasto energético: BMR por Mifflin-S
 - **THEN** el sistema muestra un rango entre la ecuación femenina y la masculina y no elige uno en silencio
 
 ### Requirement: Ajuste por objetivo no agresivo
-Para pérdida de grasa el déficit propuesto SHALL ser 10 % del TDEE por defecto, editable entre 0 % y 25 %, y la energía propuesta MUST NOT quedar por debajo del BMR estimado. Para ganancia muscular el superávit propuesto SHALL ser 5 % por defecto, editable entre 0 % y 10 %. Estos valores por defecto se etiquetan como criterio FOOD OS.
+Si el objetivo de peso es perder, el déficit propuesto SHALL ser 10 % del TDEE por defecto, editable entre 0 % y 25 %, y la energía propuesta MUST NOT quedar por debajo del BMR estimado. Si el objetivo de peso es ganar, el superávit propuesto SHALL ser 5 % por defecto, editable entre 0 % y 10 %. Estos valores por defecto se etiquetan como criterio FOOD OS.
 
 #### Scenario: Déficit limitado por BMR
 - **WHEN** el TDEE es 1900 kcal, el BMR 1700 kcal y el usuario elige 25 % de déficit
 - **THEN** la energía propuesta es 1700 kcal y se avisa de que se limitó al BMR
 
 ### Requirement: Valores de referencia de macros
-Al aplicar la estimación, el sistema SHALL proponer proteína 1,6 g/kg si el usuario entrena fuerza ≥2 días/semana o su objetivo principal es ganancia muscular o rendimiento, y 0,83 g/kg en otro caso; grasa 30 % de la energía; HC = energía restante / 4; fibra 25 g. Cada valor muestra su fuente y es editable.
+Al aplicar la estimación, el sistema SHALL proponer proteína 1,6 g/kg si el usuario entrena fuerza ≥2 días/semana (umbral: criterio FOOD OS) o su objetivo principal es ganancia muscular o rendimiento, y 0,83 g/kg en otro caso; grasa 30 % de la energía; HC = energía restante / 4; fibra 25 g. Cada valor muestra su fuente y es editable.
 
 #### Scenario: Propuesta para quien entrena
-- **WHEN** el perfil pesa 80 kg, entrena 3 días y la energía es 2500 kcal
+- **WHEN** el perfil pesa 80 kg, entrena fuerza 3 días/semana y la energía es 2500 kcal
 - **THEN** se propone 128 g proteína, 83,3 g grasa (750 kcal) y 309,5 g HC ((2500 − 512 − 750) / 4)
 
 ### Requirement: Distribución de energía sin forzar

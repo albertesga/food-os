@@ -25,7 +25,7 @@ Repositorio sin código de app (solo entorno de Claude Code). CLAUDE.md fija cap
 | Llamadas IPC y caché | frontend (`src/lib/ipc.ts` tipado + TanStack Query) |
 | Comandos `get_onboarding_state`, `save_profile`, `save_goals`, `estimate_targets`, `save_daily_targets`, `save_meal_schedule`, `list_foods`, `set_food_preferences`, `save_restrictions`, `save_cooking_preferences`, `set_onboarding_step`, `complete_onboarding` | `src-tauri/src/commands/` (validan y delegan) |
 | Validación de perfil, BMR/TDEE, propuesta de macros, % energía, reparto por comidas, regla de alimentos permitidos | `src-tauri/src/domain/` (sin `tauri`) |
-| Repositorios y migraciones | `src-tauri/src/db/`, `src-tauri/migrations/0001_onboarding.sql`, `0002_food_catalog_seed.sql` |
+| Repositorios y migraciones | `src-tauri/src/db/`, `src-tauri/migrations/0001_onboarding.sql`, `0002_food_catalog.sql` |
 | Permisos | `src-tauri/capabilities/default.json` solo con `core:default` (no se usa ningún plugin) |
 
 ### Modelo de datos (SQLite)

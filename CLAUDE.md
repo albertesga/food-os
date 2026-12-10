@@ -2,7 +2,7 @@
 
 App de escritorio (Tauri 2) de fitness y nutrición: registro de comidas y entrenamientos, programación de entrenamiento, evaluaciones físicas y analítica de progreso. Datos locales, offline-first.
 
-> Estado: Fase 1 (onboarding nutricional) en curso. Implementa solo la fase que se pida; **no empieces la siguiente automáticamente**.
+> Estado: Fase 1 (onboarding nutricional) implementada (docs/product/phase-1-onboarding.md). Implementa solo la fase que se pida; **no empieces la siguiente automáticamente**.
 
 ## Visión de producto
 

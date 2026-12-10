@@ -114,11 +114,13 @@ export const EQUIPMENT: Record<Equipment, string> = {
 };
 
 export const SOURCES: Record<string, string> = {
-  MSJ1990: 'Mifflin-St Jeor et al., Am J Clin Nutr 1990',
+  MSJ1990: 'Mifflin et al., Am J Clin Nutr 1990',
+  JAG2017: 'Jäger et al., posicionamiento ISSN sobre proteína, 2017',
   FAO2004: 'FAO/OMS/UNU, Human energy requirements, 2004',
   MOR2018: 'Morton et al., Br J Sports Med 2018',
   EFSA2012: 'EFSA, valores de referencia de proteína, 2012',
   EFSA2010: 'EFSA, valores de referencia de HC, fibra y grasa, 2010',
   WHO2026: 'OMS, Healthy diet (nota descriptiva), 2026',
   'EU1169-XIV': 'Reglamento (UE) 1169/2011, anexo XIV',
+  'EU1169-II': 'Reglamento (UE) 1169/2011, anexo II',
 };
