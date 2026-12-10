@@ -28,20 +28,14 @@ jobs:
   app:
     needs: detect
     if: needs.detect.outputs.has_app == 'true'
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, windows-latest, ubuntu-22.04]
-    runs-on: ${{ matrix.os }}
+    # Plataforma objetivo: solo macOS (decisión de Tito, 2026-12-10).
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: dtolnay/rust-toolchain@stable
         with: { components: "rustfmt, clippy" }
-      - name: Linux deps (Tauri 2) — ver https://v2.tauri.app/start/prerequisites/
-        if: startsWith(matrix.os, 'ubuntu')
-        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
       - run: npm ci
         if: ${{ hashFiles('package-lock.json') != '' }}
       - run: bash scripts/check.sh

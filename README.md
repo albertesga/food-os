@@ -7,7 +7,7 @@ Estado: **Fase 1 — onboarding nutricional** implementada. Detalle: [docs/produ
 ## Requisitos
 
 - Node ≥ 22 y Rust estable.
-- Dependencias de sistema de Tauri 2: <https://v2.tauri.app/start/prerequisites/> (en Linux, `libwebkit2gtk-4.1-dev` y compañía; ver `.github/workflows/ci.yml`).
+- Dependencias de sistema de Tauri 2: <https://v2.tauri.app/start/prerequisites/> . La plataforma objetivo y la única del CI es macOS; en Linux (p. ej., contenedores de desarrollo) hacen falta `libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev`.
 
 ## Ejecutar
 
