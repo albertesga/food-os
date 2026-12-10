@@ -1049,14 +1049,20 @@ pub fn decide_suggestion(conn: &mut Connection, id: i64, accept: bool) -> AppRes
         )
         .optional()?
         .ok_or_else(|| AppError::validation("id", "Sugerencia no encontrada."))?;
+    let level: PreferenceLevel = enum_parse(&level).unwrap_or(PreferenceLevel::Neutral);
     if accept {
-        let level: PreferenceLevel = enum_parse(&level).unwrap_or(PreferenceLevel::Neutral);
-        set_food_levels(conn, &[food_id], level)?;
+        check_levels_allowed(conn, std::slice::from_ref(&food_id), level)?;
     }
-    conn.execute(
+    let at = now(conn)?;
+    let tx = conn.transaction()?;
+    if accept {
+        repo::set_preference(&tx, &food_id, level)?;
+    }
+    tx.execute(
         "UPDATE preference_suggestion SET status = ?2, decided_at = ?3 WHERE id = ?1",
-        params![id, if accept { "accepted" } else { "rejected" }, now(conn)?],
+        params![id, if accept { "accepted" } else { "rejected" }, at],
     )?;
+    tx.commit()?;
     Ok(())
 }
 

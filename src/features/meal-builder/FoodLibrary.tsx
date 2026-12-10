@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useDraggable } from '@dnd-kit/core';
 import { Clock, GripVertical, Loader2, Plus, Search, SlidersHorizontal, Star } from 'lucide-react';
+import { pk, prefApi, type PreferenceFoodView, type PreferenceSearch } from '@/lib/preferences';
+import { VerdictBadges } from '@/features/preferences/shared';
 import { Input } from '@/components/ui/input';
-import { fmt, foodApi, PREP_STATES, type FoodSummary, type PreparationState, type SearchQuery } from '@/lib/foodDb';
+import { fmt, foodApi, PREP_STATES, type FoodSummary, type PreparationState } from '@/lib/foodDb';
 import { errorMessage } from '@/lib/ipc';
 import { mealApi, mk } from '@/lib/meals';
 import { cn } from '@/lib/utils';
@@ -11,12 +13,15 @@ import { fk, sourcesQuery } from '@/features/food-db/queries';
 
 type Tab = 'search' | 'favorites' | 'recent';
 
-function FoodRow({ food, onAdd }: { food: FoodSummary; onAdd: (f: FoodSummary) => void }) {
-  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: `food:${food.id}`, data: { food } });
+type LibraryFood = FoodSummary & { verdict?: PreferenceFoodView['verdict'] };
+
+function FoodRow({ food, onAdd }: { food: LibraryFood; onAdd: (f: LibraryFood) => void }) {
+  const blocked = food.verdict != null && !food.verdict.allowed;
+  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: `food:${food.id}`, data: { food }, disabled: blocked });
   return (
     <li
       ref={setNodeRef}
-      className={cn('group flex items-center gap-2 rounded-xl border border-transparent px-2 py-2 hover:border-line hover:bg-card', isDragging && 'opacity-40')}
+      className={cn('group flex items-center gap-2 rounded-xl border border-transparent px-2 py-2 hover:border-line hover:bg-card', isDragging && 'opacity-40', blocked && 'opacity-60')}
     >
       <button
         type="button"
@@ -33,12 +38,14 @@ function FoodRow({ food, onAdd }: { food: FoodSummary; onAdd: (f: FoodSummary) =
           {PREP_STATES[food.preparationState]} · {fmt(food.energyKcal, 0)} kcal · P {fmt(food.protein)} g
           <span className="text-muted/70"> /100 {food.basis === 'per_100ml' ? 'ml' : 'g'}</span>
         </p>
+        {food.verdict && (blocked || food.verdict.level !== 'neutral' || food.verdict.inPantry || food.verdict.availability) && <VerdictBadges v={food.verdict} compact />}
       </div>
       <button
         type="button"
+        disabled={blocked}
         onClick={() => onAdd(food)}
-        className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand opacity-70 transition group-hover:opacity-100 hover:bg-brand hover:text-white"
-        aria-label={`Añadir ${food.name}`}
+        className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand opacity-70 transition group-hover:opacity-100 hover:bg-brand hover:text-white disabled:pointer-events-none disabled:opacity-30"
+        aria-label={blocked ? `${food.name} no permitido` : `Añadir ${food.name}`}
       >
         <Plus className="size-4" />
       </button>
@@ -47,7 +54,7 @@ function FoodRow({ food, onAdd }: { food: FoodSummary; onAdd: (f: FoodSummary) =
 }
 
 /** Zona izquierda: buscar, favoritos, recientes y filtros. Añadir con «+» o arrastrando al plato. */
-export function FoodLibrary({ onAdd }: { onAdd: (f: FoodSummary) => void }) {
+export function FoodLibrary({ onAdd }: { onAdd: (f: LibraryFood) => void }) {
   const [tab, setTab] = useState<Tab>('search');
   const [text, setText] = useState('');
   const [group, setGroup] = useState('');
@@ -56,6 +63,7 @@ export function FoodLibrary({ onAdd }: { onAdd: (f: FoodSummary) => void }) {
   const [highProtein, setHighProtein] = useState(false);
   const [highFiber, setHighFiber] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
+  const [showBlocked, setShowBlocked] = useState(false);
   const qc = useQueryClient();
   // Importación en curso (p. ej., la del primer arranque): aviso y refresco al terminar.
   const jobs = useQuery({
@@ -67,13 +75,14 @@ export function FoodLibrary({ onAdd }: { onAdd: (f: FoodSummary) => void }) {
   const importing = jobs.data?.filter((j) => j.status === 'running') ?? [];
   const wasImporting = useRef(false);
   useEffect(() => {
-    if (wasImporting.current && importing.length === 0) void qc.invalidateQueries({ queryKey: fk.all });
+    if (wasImporting.current && importing.length === 0) { void qc.invalidateQueries({ queryKey: fk.all }); void qc.invalidateQueries({ queryKey: pk.all }); }
     wasImporting.current = importing.length > 0;
   }, [importing.length, qc]);
   const groups = useQuery({ queryKey: fk.groups, queryFn: foodApi.groups });
   const sources = useQuery(sourcesQuery);
 
-  const query: SearchQuery = {
+  // Fase 5: ordena por preferencia y disponibilidad y oculta lo excluido (salvo que se pida verlo).
+  const query: PreferenceSearch = {
     text: text.trim() || undefined,
     foodGroupId: group || null,
     preparationState: state || null,
@@ -81,17 +90,22 @@ export function FoodLibrary({ onAdd }: { onAdd: (f: FoodSummary) => void }) {
     favoritesOnly: tab === 'favorites',
     nutrition: { highProtein, highFiber },
     limit: 60,
+    rank: true,
+    blocked: showBlocked ? 'show' : 'hide',
   };
   const results = useQuery({
-    queryKey: fk.search(query),
-    queryFn: () => foodApi.search(query),
+    queryKey: pk.search(query),
+    queryFn: () => prefApi.search(query),
     enabled: tab !== 'recent',
     placeholderData: (p) => p,
     staleTime: 0,
   });
   const recent = useQuery({ queryKey: mk.recent, queryFn: () => mealApi.recentFoods(40), enabled: tab === 'recent' });
+  const recentIds = (recent.data ?? []).map((f) => f.id);
+  const recentVerdicts = useQuery({ queryKey: pk.verdicts(recentIds), queryFn: () => prefApi.verdicts(recentIds), enabled: tab === 'recent' && recentIds.length > 0 });
   const list = tab === 'recent' ? recent : results;
-  const items = (tab === 'recent' ? recent.data : results.data?.items) ?? [];
+  const recentItems: LibraryFood[] = ((recentVerdicts.data ?? recent.data ?? []) as LibraryFood[]).filter((f) => showBlocked || !f.verdict || f.verdict.allowed);
+  const items: LibraryFood[] = (tab === 'recent' ? recentItems : results.data?.items) ?? [];
   const filters = [group, state, source].filter(Boolean).length + Number(highProtein) + Number(highFiber);
 
   const tabs: { id: Tab; label: string; icon: typeof Search }[] = [
@@ -159,6 +173,7 @@ export function FoodLibrary({ onAdd }: { onAdd: (f: FoodSummary) => void }) {
               </label>
               <label className="flex items-center gap-2"><input type="checkbox" checked={highProtein} onChange={(e) => setHighProtein(e.target.checked)} /> Alto en proteínas (umbral Reglamento CE 1924/2006: ≥ 20 % de la energía)</label>
               <label className="flex items-center gap-2"><input type="checkbox" checked={highFiber} onChange={(e) => setHighFiber(e.target.checked)} /> Alto en fibra (umbral Reglamento CE 1924/2006: ≥ 6 g/100 g o ≥ 3 g/100 kcal)</label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={showBlocked} onChange={(e) => setShowBlocked(e.target.checked)} /> Mostrar alimentos bloqueados por tus exclusiones (no se pueden añadir)</label>
             </div>
           )}
         </>
@@ -173,7 +188,7 @@ export function FoodLibrary({ onAdd }: { onAdd: (f: FoodSummary) => void }) {
           <p role="alert" className="text-sm text-danger">{errorMessage(list.error)}</p>
         ) : items.length === 0 && !list.isFetching ? (
           <p className="px-2 py-6 text-center text-sm text-muted">
-            {tab === 'recent' ? 'Aún no hay comidas guardadas.' : tab === 'favorites' ? 'Marca alimentos como favoritos en la base de alimentos.' : 'Sin resultados. Si la base está vacía, importa un dataset en «Base de alimentos».'}
+            {tab === 'recent' ? 'Aún no hay comidas guardadas.' : tab === 'favorites' ? 'Marca alimentos como Favorito en Preferencias o en la base de alimentos.' : 'Sin resultados. Si la base está vacía, importa un dataset en «Base de alimentos».'}
           </p>
         ) : (
           <ul className="flex flex-col">

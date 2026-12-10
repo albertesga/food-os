@@ -120,7 +120,7 @@ describe('alimentos', () => {
     const user = userEvent.setup();
     expect(await screen.findByText('Contiene frutos de cáscara (alergia)')).toBeInTheDocument();
     await user.click(screen.getByRole('checkbox', { name: 'Nueces' }));
-    await user.click(screen.getByRole('button', { name: /Me encanta/ }));
+    await user.click(screen.getByRole('button', { name: /Favorito/ }));
     expect(await screen.findByText(/No se puede marcar como preferido/)).toBeInTheDocument();
   });
 

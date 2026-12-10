@@ -113,7 +113,7 @@ function FoodCard({ food, selected, onToggle }: { food: FoodView; selected: bool
         <span className="text-sm font-medium">{food.name}</span>
         {food.preference !== 'neutral' && <span className={cn('rounded-full px-2 py-0.5 text-[11px]', pref.className)}>{pref.emoji} {pref.label}</span>}
         {allergy && <span className="flex items-center gap-1 text-[11px] font-medium text-danger"><ShieldAlert className="size-3" />{allergy.message}</span>}
-        {!allergy && other && other.kind === 'pattern' && <span className="text-[11px] text-muted">{other.message}</span>}
+        {!allergy && other && <span className="text-[11px] text-muted">{other.message}</span>}
         {food.status.warnings.map((w) => <span key={w.message} className="text-[11px] text-warn">⚠ {w.message}</span>)}
       </button>
     </li>

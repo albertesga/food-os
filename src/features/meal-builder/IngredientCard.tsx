@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ChevronDown, Lock, LockOpen, X } from 'lucide-react';
+import { ArrowLeftRight, ChevronDown, Lock, LockOpen, X } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
 import type { CulinaryRole, IngredientResult } from '@/lib/engine';
 import { fmt, foodApi, PREP_STATES, type PreparationState } from '@/lib/foodDb';
-import { ROLES, ROLE_ORDER } from '@/lib/meals';
+import { ROLES, ROLE_ORDER, type MealDraft } from '@/lib/meals';
+import { prefApi, type Verdict } from '@/lib/preferences';
+import { VerdictBadges } from '@/features/preferences/shared';
+import { SubstitutePanel } from './SubstitutePanel';
 import { cn } from '@/lib/utils';
 import { fk } from '@/features/food-db/queries';
 import { lookFor } from './plate/look';
@@ -49,9 +52,14 @@ function AmountInput({ label, value, disabled, onCommit }: { label: string; valu
 }
 
 /** Ingrediente del plato: cantidad, unidad, estado pesado, rol, candado y detalle del motor. */
-export function IngredientCard({ item, result, error }: { item: DraftItem; result?: IngredientResult; error?: string }) {
+export function IngredientCard({ item, result, error, verdict, draft, position }: {
+  item: DraftItem; result?: IngredientResult; error?: string; verdict?: Verdict; draft: MealDraft; position: number;
+}) {
   const { setQuantity, setRole, toggleLock, remove } = useBuilder();
   const [open, setOpen] = useState(false);
+  const [subs, setSubs] = useState(false);
+  const blocked = verdict != null && !verdict.allowed;
+  const unavailable = verdict?.availability === 'unavailable';
   const detail = useQuery({ queryKey: fk.food(item.food.id), queryFn: () => foodApi.get(item.food.id) });
   const portions = detail.data?.portions ?? [];
   const q = item.quantity;
@@ -72,6 +80,7 @@ export function IngredientCard({ item, result, error }: { item: DraftItem; resul
         'rounded-2xl border bg-card p-3 shadow-[0_1px_2px_rgba(28,36,32,0.04)] transition',
         locked ? 'border-brand/40 bg-brand-soft/40' : 'border-line',
         error && 'border-warn',
+        blocked && 'border-danger/50',
       )}
       aria-label={item.food.name}
     >
@@ -82,7 +91,21 @@ export function IngredientCard({ item, result, error }: { item: DraftItem; resul
           <p className="truncate text-xs text-muted">
             Registro {PREP_STATES[recordState].toLowerCase()} · {item.food.sourceName}
           </p>
+          {verdict && (blocked || unavailable || verdict.level !== 'neutral' || verdict.inPantry || verdict.warnings.length > 0) && (
+            <div className="mt-1"><VerdictBadges v={verdict} compact /></div>
+          )}
         </div>
+        <button
+          type="button"
+          disabled={locked}
+          onClick={() => setSubs((o) => !o)}
+          aria-expanded={subs}
+          aria-label={`Sustituir ${item.food.name}`}
+          title="Ver alternativas"
+          className={cn('flex size-8 items-center justify-center rounded-full disabled:opacity-30', blocked || unavailable ? 'bg-warn-soft text-warn' : 'text-muted hover:bg-brand-soft')}
+        >
+          <ArrowLeftRight className="size-4" />
+        </button>
         <button
           type="button"
           onClick={() => toggleLock(item.key)}
@@ -96,13 +119,24 @@ export function IngredientCard({ item, result, error }: { item: DraftItem; resul
         <button
           type="button"
           disabled={locked}
-          onClick={() => remove(item.key)}
+          onClick={() => {
+            remove(item.key);
+            // Aprendizaje (si está activado en Preferencias); sin efecto si no.
+            void prefApi.recordEvent('food_removed', item.food.id).catch(() => {});
+          }}
           aria-label={`Quitar ${item.food.name}`}
           className="flex size-8 items-center justify-center rounded-full text-muted hover:bg-danger-soft hover:text-danger disabled:opacity-30"
         >
           <X className="size-4" />
         </button>
       </div>
+
+      {blocked && (
+        <p role="alert" className="mt-2 rounded-lg bg-danger-soft px-2 py-1.5 text-xs text-danger">
+          Este ingrediente no está permitido por tus exclusiones: no se podrá guardar el plato. Sustitúyelo o quítalo.
+        </p>
+      )}
+      {subs && <SubstitutePanel item={item} draft={draft} position={position} onClose={() => setSubs(false)} />}
 
       <div className="mt-3 flex items-center gap-2">
         <AmountInput

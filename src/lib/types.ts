@@ -105,17 +105,19 @@ export type PreferenceLevel = 'love' | 'like' | 'neutral' | 'dislike' | 'exclude
 export type DietaryPattern = 'omnivore' | 'vegetarian' | 'vegan' | 'pescatarian' | 'other';
 export type Severity = 'mild' | 'moderate' | 'severe';
 
-export interface Intolerance { allergen: Allergen | null; foodId: string | null; label: string | null; severity: Severity }
+export interface Intolerance { allergen: Allergen | null; foodId: string | null; label: string | null; severity: Severity; strict?: boolean }
 export interface Restrictions {
   allergies: { allergens: Allergen[]; foodIds: string[] };
   intolerances: Intolerance[];
   pattern: { pattern: DietaryPattern; customLabel: string | null };
 }
 
+export type BlockKind =
+  | 'allergy' | 'unverified_data' | 'intolerance' | 'medical' | 'pattern' | 'religious_ethical' | 'exclusion' | 'temporary';
 export interface FoodStatus {
   allowed: boolean;
   allergyBlocked: boolean;
-  blocks: { kind: 'allergy' | 'pattern' | 'exclusion'; message: string }[];
+  blocks: { kind: BlockKind; message: string }[];
   warnings: { severity: Severity; message: string }[];
 }
 export interface FoodView {

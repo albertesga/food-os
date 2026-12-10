@@ -17,6 +17,10 @@ const food = (id: string, name: string, foodGroup: string | null): FoodSummary =
   sourceId: 'usda-fdc-sr-legacy', sourceName: 'USDA SR Legacy', sourceType: 'official_analytical', verificationStatus: 'official',
   energyKcal: 165, protein: 31.02, carbohydrate: 0, fatTotal: 3.57, favorite: false, superseded: false,
 });
+const okVerdict = {
+  allowed: true, allergyBlocked: false, blocks: [], warnings: [], level: 'neutral' as const, levelSource: null,
+  availability: null, inPantry: false, dataStatus: 'reviewed' as const,
+};
 const chicken = food('usda-fdc-sr-legacy:171477', 'Chicken, broilers or fryers, breast, roasted', 'Poultry Products');
 const broccoli = food('usda-fdc-sr-legacy:170379', 'Broccoli, raw', 'Vegetables and Vegetable Products');
 
@@ -77,6 +81,8 @@ function backend() {
       switch (cmd) {
         case 'get_onboarding_state': return completeState;
         case 'search_foods': return { items: [chicken, broccoli], hasMore: false };
+        case 'search_preference_foods': return { items: [chicken, broccoli].map((f) => ({ ...f, verdict: okVerdict })), hasMore: false };
+        case 'get_food_verdicts': return (args.foodIds as string[]).map((id) => ({ ...(id === chicken.id ? chicken : broccoli), verdict: okVerdict }));
         case 'get_food': return { ...(args.id === chicken.id ? chicken : broccoli), portions: [], nutrients: [] };
         case 'evaluate_meal': drafts.push(args.draft as MealDraft); return fakeEval(args.draft as MealDraft);
         case 'save_meal': { const i = args.input as { name: string; draft: MealDraft; mealId: number | null }; saved = i.draft; return savedFrom(i.draft, i.mealId ?? 7, i.name, i.mealId ? 2 : 1); }

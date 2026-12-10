@@ -8,9 +8,9 @@ El sistema SHALL distinguir alergia, intolerancia, restricción médica indicada
 - **WHEN** se evalúa "Café" el 2026-12-15 y el 2026-12-21
 - **THEN** está bloqueado el 15 y permitido el 21, y la exclusión sigue registrada
 
-#### Scenario: Restricción religiosa por origen
-- **WHEN** el usuario añade una restricción religiosa sobre la marca o categoría "Cerdo"
-- **THEN** los registros de esa categoría quedan bloqueados con el motivo "restricción religiosa/ética"
+#### Scenario: Restricción religiosa por grupo
+- **WHEN** el usuario añade una restricción religiosa sobre el grupo de la fuente "Pork Products"
+- **THEN** los registros de ese grupo quedan bloqueados con el motivo "Restricción religiosa/ética"
 
 ### Requirement: Las exclusiones estrictas no son preferencias
 Las exclusiones estrictas MUST evaluarse antes que cualquier preferencia y MUST bloquear el alimento aunque tenga Favorito o Preferido en otro ámbito. El aprendizaje MUST NOT crearlas, modificarlas ni retirarlas.

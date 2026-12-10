@@ -321,7 +321,8 @@ pub fn save_meal(conn: &mut Connection, input: SaveMealInput) -> AppResult<MealD
     insert_version(&tx, id, &input.draft, &at)?;
     write_tags(&tx, id, &tags)?;
     tx.commit()?;
-    super::preferences_repo::record_meal_event(conn, EventKind::MealSaved, id)?;
+    // El aprendizaje es secundario: un fallo aquí no debe hacer parecer fallido un guardado ya hecho.
+    let _ = super::preferences_repo::record_meal_event(conn, EventKind::MealSaved, id);
     get_meal(conn, id, None)
 }
 
@@ -625,7 +626,7 @@ pub fn duplicate_meal(conn: &mut Connection, id: i64) -> AppResult<MealDetail> {
     insert_version(&tx, new_id, &src.version.draft, &at)?;
     write_tags(&tx, new_id, &src.tags)?;
     tx.commit()?;
-    super::preferences_repo::record_meal_event(conn, EventKind::MealRepeated, new_id)?;
+    let _ = super::preferences_repo::record_meal_event(conn, EventKind::MealRepeated, new_id);
     get_meal(conn, new_id, None)
 }
 

@@ -22,12 +22,12 @@
 - Niveles UI → códigos BD: Favorito=`love`, Preferido=`like`, Neutral=`neutral`, No me gusta=`dislike`. «Excluido» no es un nivel blando: crea una exclusión estricta de tipo `personal` (como ya hacía la Fase 1).
 - Ámbito alimento: se sigue usando `food_preference` (sin perder filas). Nueva tabla `preference_rule(scope, scope_value, preparation, level)` para `food_preparation` (alimento + estilo), `category`, `food_group`, `brand`, `preparation`.
 - Resolución (más específica gana): alimento+estilo → alimento → concepto vinculado (`concept_id`) → marca → grupo → categoría → estilo de preparación → neutral. Se devuelve también qué regla decidió (explicable).
-- `food_favorite` (Fase 2) se migra a `food_preference = 'love'` solo donde no haya valoración; la estrella de la base de alimentos pasa a escribir esa preferencia. La tabla se elimina tras migrar (no es histórico).
+- `food_favorite` (Fase 2) se migra a `food_preference = 'love'` solo donde no haya valoración (si había una valoración explícita, prevalece y la estrella no se conserva); la estrella de la base de alimentos pasa a escribir esa preferencia. La tabla se elimina tras migrar (no es histórico).
 
 ### D2. Exclusiones estrictas
-- Tipos: `allergy`, `intolerance`, `medical`, `religious_ethical`, `personal`, `temporary` (`ends_on` obligatorio; vencida = inactiva, no se borra).
+- Tipos: `allergy`, `intolerance`, `medical`, `religious_ethical`, `personal`, `temporary` (`ends_on` obligatorio; vencida = inactiva, no se borra). Quitar una exclusión es una acción manual del usuario y borra la regla (no es histórico de comidas ni de valores nutricionales).
 - Las alergias siguen en `food_allergy` y el patrón en `dietary_pattern` (onboarding intacto). Intolerancias: columna nueva `strict` (0 = aviso como en Fase 1; 1 = bloqueo).
-- Nueva tabla `exclusion_rule(id, kind, scope, scope_value, note, ends_on, created_at, revoked_at)` para medical/religious_ethical/personal/temporary con ámbitos alimento, categoría, grupo, marca, estilo de preparación, alérgeno y origen. `food_exclusion` se migra a `exclusion_rule(personal, food)` y se elimina.
+- Nueva tabla `exclusion_rule(id, kind, scope, scope_value, note, ends_on, created_at)` para medical/religious_ethical/personal/temporary con ámbitos alimento, categoría, grupo, marca, estilo de preparación, alérgeno y origen. `food_exclusion` se migra a `exclusion_rule(personal, food)` y se elimina.
 - `evaluate_food` se amplía (misma firma conceptual: una sola regla) y devuelve `strict_blocks` con tipo y motivo. Estricta siempre gana: un alimento con exclusión estricta nunca aparece como candidato, ni aunque tenga «Favorito».
 - Aplicación en backend: `evaluate_meal` marca violaciones; `save_meal` y la añadidura desde la biblioteca las rechazan con `AppError::validation`. Las comidas guardadas antes no se modifican; al abrirlas se avisa.
 
@@ -39,7 +39,7 @@ Efectivos = propios ∪ concepto vinculado ∪ revisión del usuario (`food_rest
 ### D4. Sustituciones
 - Candidatos: registros con energía, proteína, HC y grasa conocidos, del mismo grupo de la fuente o rol sugerido, más favoritos/preferidos y despensa; máx. 400, prefiltrados en SQL. Se descartan los bloqueados por D2/D3.
 - Similitud nutricional (criterio FOOD OS, no recomendación científica): distancia entre perfiles por 100 g de proteína, HC, grasa y fibra (g) y energía (kcal/10), normalizada a 0–1. Ningún nombre interviene.
-- Puntuación = 0,45 similitud + 0,20 preferencia + 0,15 grupo/rol + 0,15 disponibilidad + 0,05 precio/tiempo; componentes sin dato (precio o tiempo no introducidos) se omiten y los pesos se renormalizan. Se devuelve el desglose.
+- Puntuación = 0,40 similitud + 0,20 preferencia + 0,15 grupo + 0,15 disponibilidad + 0,05 precio + 0,05 tiempo; componentes sin dato (precio o tiempo no introducidos) se omiten y los pesos se renormalizan. Se devuelve el desglose.
 - Consecuencias: el motor calcula el plato con la alternativa a los mismos gramos y, aparte, a los gramos que igualan la energía del original. Se muestran Δ energía, proteína, HC, grasa, fibra, % de macros y rol. Aplicar requiere elegir explícitamente una de las dos cantidades.
 - Precio (€/kg) y tiempo de preparación (min) por alimento: atributos opcionales del usuario en `food_user_attribute`.
 
