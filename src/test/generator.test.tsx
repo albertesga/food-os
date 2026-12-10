@@ -15,8 +15,8 @@ import { setup } from './render';
 // Datos SINTÉTICOS: el optimizador y el motor están simulados; la UI solo debe mostrar lo que llega.
 const food = (id: string, name: string): FoodSummary => ({
   id, name, kind: 'custom', preparationState: 'unspecified', basis: 'per_100g', brand: null, category: null, foodGroup: null,
-  sourceId: 'user', sourceName: 'Usuario', sourceType: 'user', verificationStatus: 'user', energyKcal: 100, protein: 10, carbohydrate: 10, fatTotal: 1, favorite: false, superseded: false,
-} as FoodSummary);
+  sourceId: 'user', sourceName: 'Usuario', sourceType: 'user_entered', verificationStatus: 'user_entered', energyKcal: 100, protein: 10, carbohydrate: 10, fatTotal: 1, favorite: false, superseded: false,
+});
 const okVerdict = { allowed: true, allergyBlocked: false, blocks: [], warnings: [], level: 'neutral' as const, levelSource: null, availability: null, inPantry: false, dataStatus: 'reviewed' as const };
 const cereal = food('syn-hc', 'Sintético cereal');
 const prot = food('syn-prot', 'Sintético proteína');

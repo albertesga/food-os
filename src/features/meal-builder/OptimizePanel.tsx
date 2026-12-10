@@ -123,7 +123,7 @@ export function OptimizePanel({ draft, onClose }: { draft: MealDraft; onClose: (
                     <input type="number" aria-label={label} className="h-9 rounded-lg border border-line px-2" value={macros[k]} onChange={(e) => setMacros((m) => ({ ...m, [k]: Number(e.target.value) }))} />
                   </label>
                 ))}
-                <p className="col-span-3 text-[11px] text-muted">Deben sumar 100. No existe un reparto óptimo universal: es tu elección.</p>
+                <p className="col-span-3 text-[11px] text-muted">Deben sumar 100. Los valores iniciales son solo un punto de partida, no una recomendación: no existe un reparto óptimo universal.</p>
               </div>
             )}
             {def.value && (

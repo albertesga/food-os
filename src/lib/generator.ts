@@ -131,7 +131,7 @@ export const genApi = {
 
 export const LEVELS: Record<Level, string> = { hard: 'Obligatorio', preferred: 'Preferido', optional: 'Opcional' };
 export const MODES: Record<Mode, { label: string; hint: string }> = {
-  balanced: { label: 'Equilibrado', hint: 'Minimiza la desviación global (energía y proteína pesan más).' },
+  balanced: { label: 'Equilibrado', hint: 'Minimiza la desviación global (por criterio de FOOD OS, energía y proteína pesan más).' },
   high_protein: { label: 'Alta proteína', hint: 'Prioriza llegar a la proteína respetando energía y grasa.' },
   high_fiber: { label: 'Alta fibra', hint: 'Prioriza la fibra respetando el resto de objetivos.' },
   budget: { label: 'Presupuesto', hint: 'Minimiza el coste con los precios que hayas introducido.' },

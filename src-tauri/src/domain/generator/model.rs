@@ -240,6 +240,20 @@ pub struct GenerationRequest {
 }
 
 pub const MAX_CANDIDATES: usize = 60;
+pub const MAX_EXCLUDED: usize = 200;
+pub const MAX_ID_LEN: usize = 200;
+/// Presupuesto total del solver por petición (s): límite por solución × alternativas.
+pub const MAX_TOTAL_TIME_S: f64 = 30.0;
+
+pub fn check_id(field: &str, id: &str) -> AppResult<()> {
+    if id.trim().is_empty() || id.chars().count() > MAX_ID_LEN {
+        return Err(AppError::validation(
+            field,
+            "Identificador de alimento no válido.",
+        ));
+    }
+    Ok(())
+}
 pub const MAX_ALTERNATIVES: usize = 10;
 pub const MAX_GRAMS: f64 = 2_000.0;
 
@@ -274,7 +288,17 @@ impl GenerationRequest {
                 format!("Como máximo {MAX_CANDIDATES} ingredientes."),
             ));
         }
+        if self.excluded.len() > MAX_EXCLUDED {
+            return Err(AppError::validation(
+                "excluded",
+                format!("Como máximo {MAX_EXCLUDED} excluidos."),
+            ));
+        }
+        for (k, id) in self.excluded.iter().enumerate() {
+            check_id(&format!("excluded.{k}"), id)?;
+        }
         for (k, c) in self.candidates.iter().enumerate() {
+            check_id(&format!("candidates.{k}.foodId"), &c.food_id)?;
             for (name, v) in [
                 ("minG", c.min_g),
                 ("maxG", c.max_g),
@@ -320,6 +344,12 @@ impl GenerationRequest {
             return Err(AppError::validation(
                 "timeLimitS",
                 "Entre 0,1 y 30 s por solución.",
+            ));
+        }
+        if self.time_limit_s * self.alternatives as f64 > MAX_TOTAL_TIME_S {
+            return Err(AppError::validation(
+                "timeLimitS",
+                format!("El tiempo total (límite × alternativas) no puede pasar de {MAX_TOTAL_TIME_S} s."),
             ));
         }
         if let Some(w) = &self.weights {
@@ -468,6 +498,26 @@ mod tests {
         assert!(r.validate().is_err());
         r.candidates.clear();
         r.targets.clear();
+        assert!(r.validate().is_err());
+    }
+
+    #[test]
+    fn limites_de_tiempo_y_tamano() {
+        let mut r: GenerationRequest = serde_json::from_value(serde_json::json!({
+            "targets": [{ "metric": "energy_kcal", "value": 600 }],
+            "alternatives": 10,
+            "timeLimitS": 5
+        }))
+        .unwrap();
+        assert!(
+            r.validate().is_err(),
+            "10 × 5 s supera el presupuesto total"
+        );
+        r.time_limit_s = 2.0;
+        assert!(r.validate().is_ok());
+        r.excluded = vec!["x".repeat(MAX_ID_LEN + 1)];
+        assert!(r.validate().is_err());
+        r.excluded = vec!["a".into(); MAX_EXCLUDED + 1];
         assert!(r.validate().is_err());
     }
 }

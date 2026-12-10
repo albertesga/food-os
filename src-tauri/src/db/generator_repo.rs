@@ -22,9 +22,18 @@ fn candidate(
     ctx: &PreferenceContext,
     input: CandidateInput,
 ) -> AppResult<Candidate> {
+    Ok(candidate_with_facts(conn, ctx, input)?.0)
+}
+
+fn candidate_with_facts(
+    conn: &Connection,
+    ctx: &PreferenceContext,
+    input: CandidateInput,
+) -> AppResult<(Candidate, crate::domain::preferences::FoodFacts)> {
     let food = calc_repo::load_calc_food(conn, &input.food_id)?;
     let facts = preferences_repo::food_facts(conn, &input.food_id)?;
     let verdict = evaluate(&facts, ctx);
+    let facts_out = facts.clone();
     let attrs = preferences_repo::get_attributes(conn, &input.food_id)?;
     let summary = foods_repo::summary(conn, &input.food_id)?;
     let role = food.culinary_role.or_else(|| {
@@ -34,14 +43,17 @@ fn candidate(
             summary.food_group.as_deref(),
         )
     });
-    Ok(Candidate {
-        input,
-        food,
-        verdict,
-        role,
-        price_per_kg: attrs.price_per_kg,
-        prep_minutes: attrs.prep_minutes,
-    })
+    Ok((
+        Candidate {
+            input,
+            food,
+            verdict,
+            role,
+            price_per_kg: attrs.price_per_kg,
+            prep_minutes: attrs.prep_minutes,
+        },
+        facts_out,
+    ))
 }
 
 fn blank(id: &str) -> CandidateInput {
@@ -71,13 +83,12 @@ fn auto_pool(conn: &Connection, ctx: &PreferenceContext) -> AppResult<Vec<Candid
         .query_map([], |r| r.get(0))?
         .collect::<Result<_, _>>()?;
     let mut all = Vec::with_capacity(ids.len());
+    let mut facts = Vec::with_capacity(ids.len());
     for id in &ids {
-        all.push(candidate(conn, ctx, blank(id))?);
+        let (c, f) = candidate_with_facts(conn, ctx, blank(id))?;
+        all.push(c);
+        facts.push(f);
     }
-    let facts: Vec<_> = all
-        .iter()
-        .map(|c| preferences_repo::food_facts(conn, &c.food.id))
-        .collect::<AppResult<_>>()?;
     let allowed = crate::domain::preferences::filter_candidates(&facts, ctx);
     let ranked = rank_candidates(allowed);
     let by_id: HashMap<&str, &Candidate> = all.iter().map(|c| (c.food.id.as_str(), c)).collect();

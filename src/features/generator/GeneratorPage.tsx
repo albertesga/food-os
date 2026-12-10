@@ -46,7 +46,7 @@ function TargetsSection() {
   const g = useGenerator();
   const builderTargets = useBuilder((s) => s.targets);
   return (
-    <Section title="Objetivos por ración" hint="Obligatorio = debe cumplirse dentro del margen. Preferido y opcional se acercan según su peso.">
+    <Section title="Objetivos por ración" hint="Obligatorio = el optimizador lo exige dentro del margen. Preferido y opcional se acercan según su peso. Son tus objetivos, no una pauta de FOOD OS.">
       {builderTargets.length > 0 && (
         <Button size="sm" variant="ghost" className="mb-2" onClick={() => g.setTargets(builderTargets.map((t) => ({ metric: t.metric, value: t.value, level: t.priority === 'mandatory' ? 'hard' : 'preferred' })))}>
           Usar los objetivos del constructor

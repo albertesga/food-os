@@ -20,18 +20,19 @@ use super::problem::{coefficients, metric_es, metric_index, Item, Problem};
 pub enum OptimizeAction {
     /// Ajusta las cantidades no bloqueadas hacia los objetivos.
     Rebalance,
-    /// Reduce un ingrediente (por defecto un 10 %; `value` = gramos menos).
+    /// Reduce un ingrediente (por defecto un 10 %, criterio FOOD OS; `value` = gramos menos).
     Reduce { position: usize },
-    /// Aumenta un ingrediente (por defecto un 10 %; `value` = gramos más).
+    /// Aumenta un ingrediente (por defecto un 10 %, criterio FOOD OS; `value` = gramos más).
     Increase { position: usize },
     /// Sustituye un ingrediente por otro permitido y reajusta.
     #[serde(rename_all = "camelCase")]
     Replace { position: usize, food_id: String },
-    /// Sube la fibra (`value` = g/ración; por defecto la actual + 5 g).
+    /// Sube la fibra (`value` = g/ración; por defecto la actual + 5 g, criterio FOOD OS).
     AddFiber,
-    /// Sube la proteína (`value` = g/ración; por defecto la actual + 10 g).
+    /// Sube la proteína (`value` = g/ración; por defecto la actual + 10 g, criterio FOOD OS).
     IncreaseProtein,
-    /// Baja la energía (`value` = kcal/ración, obligatorio dentro del margen; por defecto −15 %).
+    /// Baja la energía (`value` = kcal/ración, obligatorio dentro del margen; por defecto −15 %,
+    /// criterio FOOD OS).
     ReduceEnergy,
     /// Nuevo reparto de la energía de macros (% que suman 100).
     #[serde(rename_all = "camelCase")]
@@ -126,6 +127,9 @@ pub fn validate(req: &OptimizeRequest) -> AppResult<()> {
     {
         return Err(AppError::validation("value", "Valor no válido."));
     }
+    for (k, id) in req.extra_food_ids.iter().enumerate() {
+        super::model::check_id(&format!("extraFoodIds.{k}"), id)?;
+    }
     if req.extra_food_ids.len() > 10 {
         return Err(AppError::validation(
             "extraFoodIds",
@@ -138,9 +142,7 @@ pub fn validate(req: &OptimizeRequest) -> AppResult<()> {
         }
         OptimizeAction::Replace { position, food_id } => {
             position_ok(&req.draft, *position)?;
-            if food_id.trim().is_empty() {
-                return Err(AppError::validation("action.foodId", "Elige el sustituto."));
-            }
+            super::model::check_id("action.foodId", food_id)?;
         }
         OptimizeAction::SetMacros {
             protein_pct,

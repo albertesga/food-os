@@ -10,9 +10,9 @@ Estado: implementada. Especificación en `openspec/specs/` (meal-generator, meal
 - **Alternativas**: hasta 5 (configurable), distintas en al menos N ingredientes no bloqueados mediante cortes de «no repetir combinación».
 - **Candidatos**: los que elige el usuario o, si no elige, un conjunto de hasta 40 con preferidos, despensa y disponibles (ranking de la Fase 5, cubriendo roles). Un candidato sin dato para una métrica con objetivo se descarta con motivo; si está bloqueado, no hay solución fiable.
 - **Cantidades por defecto por rol** (criterio FOOD OS): grasa añadida 3–40 g, condimento 2–30 g, verdura 30–500 g, fruta 30–400 g, HC/proteína/legumbre 20–400 g; umbral de cantidad excesiva por rol.
-- **«Optimizar esta comida»** (constructor): optimizar resto, reducir/aumentar/sustituir un ingrediente, añadir fibra (con alimentos opcionales), aumentar proteína, reducir energía (obligatorio) o cambiar el reparto de macros. Vista previa con antes/después; nada cambia sin «Aplicar». Solo se ajustan ingredientes en gramos; raciones y ml quedan fijos.
+- **«Optimizar esta comida»** (constructor): optimizar resto, reducir/aumentar/sustituir un ingrediente (±10 % por defecto), añadir fibra (+5 g por defecto, con alimentos opcionales), aumentar proteína (+10 g por defecto), reducir energía (−15 % por defecto, obligatorio) o cambiar el reparto de macros. Los valores por defecto son criterio de FOOD OS y el usuario puede indicar otros. Vista previa con antes/después; nada cambia sin «Aplicar». Solo se ajustan ingredientes en gramos; raciones y ml quedan fijos.
 - **Pantalla «Generador»** con «Enviar al constructor» para editar y guardar.
-- IPC: `generate_meals`, `optimize_meal` (`src/lib/generator.ts`). El solver corre fuera del bloqueo de la BD.
+- IPC: `generate_meals`, `optimize_meal` (`src/lib/generator.ts`). El solver corre fuera del bloqueo de la BD, un cálculo a la vez y con un presupuesto total de 30 s por petición.
 
 ## Limitaciones
 - Sin datos de equipamiento ni de métodos por registro: no hay restricciones de equipamiento. Los estilos sin dato (horneado, vapor…) siguen sin aplicarse.
