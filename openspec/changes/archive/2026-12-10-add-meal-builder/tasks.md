@@ -23,5 +23,5 @@
 - [x] 4.7 Tests Vitest + mockIPC del constructor y de guardar
 
 ## 5. Verificación
-- [ ] 5.1 Revisión con `tauri-security-reviewer` y `science-reviewer`
-- [ ] 5.2 Verificar con scripts/check.sh en verde
+- [x] 5.1 Revisión con `tauri-security-reviewer` y `science-reviewer`
+- [x] 5.2 Verificar con scripts/check.sh en verde

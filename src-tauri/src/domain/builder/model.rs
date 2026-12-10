@@ -48,6 +48,7 @@ fn one() -> f64 {
     1.0
 }
 
+pub const MAX_LABEL: usize = 120;
 pub const DEFAULT_MARGIN_PCT: f64 = 5.0;
 pub const MAX_MARGIN_PCT: f64 = 50.0;
 
@@ -79,7 +80,7 @@ impl MealDraft {
                 .iter()
                 .map(|i| IngredientInput {
                     food_id: i.food_id.clone(),
-                    quantity: i.quantity.clone(),
+                    quantity: normalized_quantity(&i.quantity),
                     role: i.role,
                     allocation: i.allocation.clone(),
                 })
@@ -94,8 +95,44 @@ impl MealDraft {
 
     pub fn validate(&self) -> AppResult<()> {
         validate_shape(&self.calc_input())?;
+        for (k, i) in self.ingredients.iter().enumerate() {
+            let q = &i.quantity;
+            if !q.amount.is_finite() || q.amount <= 0.0 {
+                return Err(AppError::validation(
+                    format!("ingredients.{k}.quantity.amount"),
+                    "La cantidad debe ser mayor que 0.",
+                ));
+            }
+            if q.portion_label
+                .as_ref()
+                .is_some_and(|l| l.chars().count() > MAX_LABEL)
+            {
+                return Err(AppError::validation(
+                    format!("ingredients.{k}.quantity.portionLabel"),
+                    "Nombre de ración demasiado largo.",
+                ));
+            }
+        }
         super::targets::validate_targets(&self.targets, self.margin_pct)
     }
+}
+
+/// Deja a `None` los campos de cantidad que no aplican, para no guardar en el histórico datos que el
+/// motor no usó.
+pub fn normalized_quantity(q: &QuantityInput) -> QuantityInput {
+    use crate::domain::engine::quantity::{MeasuredAs, QuantityUnit};
+    let mut q = q.clone();
+    if q.unit != QuantityUnit::Portion {
+        q.portion_label = None;
+    }
+    if q.measured_as != MeasuredAs::NetWithLiquid {
+        q.label_net_g = None;
+        q.label_drained_g = None;
+    }
+    if q.weighed_state.is_none() {
+        q.user_yield_pct = None;
+    }
+    q
 }
 
 pub fn adjustable(ingredients: &[BuilderIngredient]) -> Vec<usize> {
@@ -168,5 +205,26 @@ mod tests {
         assert_eq!(PlateFormat::parse("warm_bowl"), Some(PlateFormat::WarmBowl));
         assert_eq!(PlateFormat::parse("pizza"), None);
         assert!(require_ingredients(&d).is_err());
+    }
+
+    #[test]
+    fn cantidad_cero_y_campos_que_no_aplican() {
+        let mut d = MealDraft {
+            format: PlateFormat::Bowl,
+            servings: 1.0,
+            ingredients: vec![ing("a", 0.0, false)],
+            targets: vec![],
+            margin_pct: 5.0,
+        };
+        assert!(d.validate().is_err());
+        d.ingredients[0].quantity.amount = 10.0;
+        d.ingredients[0].quantity.portion_label = Some("taza".into());
+        d.ingredients[0].quantity.user_yield_pct = Some(-5.0);
+        d.ingredients[0].quantity.label_net_g = Some(1e9);
+        let q = &d.calc_input().ingredients[0].quantity;
+        assert_eq!(
+            (q.portion_label.clone(), q.user_yield_pct, q.label_net_g),
+            (None, None, None)
+        );
     }
 }

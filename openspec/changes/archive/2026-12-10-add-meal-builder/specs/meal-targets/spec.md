@@ -9,7 +9,7 @@ El usuario SHALL poder fijar objetivos por ración para energía (kcal), proteí
 - **THEN** los objetivos muestran 700 kcal y 40 g de proteína como preferencia
 
 ### Requirement: Desviaciones en g, kcal y %
-Para cada objetivo el backend SHALL calcular el valor real por ración, la desviación en g (o kcal para energía), en kcal (factores 4/4/9/2 de `eu1169_annex14`; sin kcal para verdura y fruta) y en % del objetivo. Un valor ausente MUST dar estado `no_data`, nunca 0.
+Para cada objetivo el backend SHALL calcular el valor real por ración, la desviación en g (o kcal para energía), en kcal (factores 4/4/9 de `eu1169_annex14` para proteína, HC y grasa; sin kcal para fibra, verdura y fruta) y en % del objetivo. Un valor ausente MUST dar estado `no_data`, nunca 0.
 
 #### Scenario: Proteína por debajo
 - **GIVEN** objetivo de proteína 60 g y un plato con 50 g de proteína por ración

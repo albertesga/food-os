@@ -7,8 +7,8 @@ use super::{calc_repo, foods_repo, repo::now};
 use crate::domain::builder::image::{parse_data_url, to_data_url};
 use crate::domain::builder::snapshot::{group_rows, nutrient_rows, GroupSnapshotRow};
 use crate::domain::builder::{
-    code_of, evaluate_targets, require_ingredients, BuilderIngredient, MealDraft, MealEvaluation,
-    MealTarget, PlateFormat, TargetMetric, TargetPriority,
+    code_of, evaluate_targets, normalized_quantity, require_ingredients, BuilderIngredient,
+    MealDraft, MealEvaluation, MealTarget, PlateFormat, TargetMetric, TargetPriority,
 };
 use crate::domain::composition::enum_parse;
 use crate::domain::engine::food::CulinaryRole;
@@ -140,6 +140,10 @@ fn clean_text(field: &str, t: Option<String>) -> AppResult<Option<String>> {
 }
 
 fn clean_tags(tags: &[String]) -> AppResult<Vec<String>> {
+    let too_many = || AppError::validation("tags", format!("Máximo {MAX_TAGS} etiquetas."));
+    if tags.len() > MAX_TAGS * 4 {
+        return Err(too_many());
+    }
     let mut out: Vec<String> = Vec::new();
     for t in tags {
         let t = t.trim().to_lowercase();
@@ -154,13 +158,10 @@ fn clean_tags(tags: &[String]) -> AppResult<Vec<String>> {
         }
         if !out.contains(&t) {
             out.push(t);
+            if out.len() > MAX_TAGS {
+                return Err(too_many());
+            }
         }
-    }
-    if out.len() > MAX_TAGS {
-        return Err(AppError::validation(
-            "tags",
-            format!("Máximo {MAX_TAGS} etiquetas."),
-        ));
     }
     Ok(out)
 }
@@ -230,7 +231,7 @@ fn insert_version(tx: &Transaction, meal_id: i64, draft: &MealDraft, at: &str) -
                 i.locked
             ],
         )?;
-        let q = &i.quantity;
+        let q = &normalized_quantity(&i.quantity);
         tx.execute(
             "INSERT INTO meal_ingredient_quantity (version_id, position, amount, unit, portion_label, measured_as,
                weighed_state, user_yield_pct, label_net_g, label_drained_g, edible_amount)
@@ -256,6 +257,12 @@ fn insert_version(tx: &Transaction, meal_id: i64, draft: &MealDraft, at: &str) -
             params![vid, code_of(&t.metric), t.value, code_of(&t.priority)],
         )?;
     }
+    for g in group_rows(&eval.result) {
+        tx.execute(
+            "INSERT INTO meal_group_composition (version_id, role, grams, pct) VALUES (?1, ?2, ?3, ?4)",
+            params![vid, g.role, g.grams, g.pct],
+        )?;
+    }
     {
         let mut st = tx.prepare_cached(
             "INSERT INTO meal_nutrient_snapshot (version_id, scope, position, nutrient_code, unit, value, status)
@@ -272,12 +279,6 @@ fn insert_version(tx: &Transaction, meal_id: i64, draft: &MealDraft, at: &str) -
                 n.status
             ])?;
         }
-    }
-    for g in group_rows(&eval.result) {
-        tx.execute(
-            "INSERT INTO meal_group_composition (version_id, role, grams, pct) VALUES (?1, ?2, ?3, ?4)",
-            params![vid, g.role, g.grams, g.pct],
-        )?;
     }
     Ok(vid)
 }
@@ -527,6 +528,13 @@ pub fn get_meal(conn: &Connection, id: i64, version_no: Option<i64>) -> AppResul
 type ListRow = (i64, String, i64, String, f64, i64, String, i64, bool, bool);
 
 pub fn list_meals(conn: &Connection, q: &MealQuery) -> AppResult<Vec<MealSummary>> {
+    if q.text
+        .as_ref()
+        .is_some_and(|t| t.chars().count() > MAX_NAME)
+        || q.tag.as_ref().is_some_and(|t| t.chars().count() > MAX_TAG)
+    {
+        return Err(AppError::validation("query", "Búsqueda demasiado larga."));
+    }
     let text = q
         .text
         .as_deref()
@@ -827,6 +835,9 @@ mod tests {
             "DELETE FROM meal_version_target",
             "UPDATE meal_group_composition SET grams = 1",
             "DELETE FROM meal",
+            "INSERT INTO meal_version_target (version_id, metric, value, priority) VALUES (1, 'fat_g', 1, 'mandatory')",
+            "INSERT INTO meal_group_composition (version_id, role, grams) VALUES (1, 'fruit', 1)",
+            "INSERT OR REPLACE INTO meal_nutrient_snapshot (version_id, scope, position, nutrient_code, unit, value, status) VALUES (1, 'total', -1, 'protein', 'g', 0, 'complete')",
         ] {
             assert!(c.execute(sql, []).is_err(), "{sql}");
         }

@@ -72,7 +72,8 @@ pub struct TargetDeviation {
     pub partial: bool,
     /// real − objetivo, en la unidad de la métrica.
     pub diff: Option<f64>,
-    /// Desviación expresada en kcal (macros y fibra con factores de la convención; energía = diff).
+    /// Desviación expresada en kcal (proteína, HC y grasa con factores de la convención; energía =
+    /// diff; fibra, verdura y fruta sin kcal).
     pub diff_kcal: Option<f64>,
     pub diff_pct: Option<f64>,
     pub status: DeviationStatus,
@@ -173,8 +174,8 @@ pub fn evaluate_targets(
                 TargetMetric::ProteinG => Some(f.protein),
                 TargetMetric::CarbohydrateG => Some(f.carbohydrate),
                 TargetMetric::FatG => Some(f.fat),
-                TargetMetric::FiberG => Some(f.fiber),
-                TargetMetric::VegetablesG | TargetMetric::FruitG => None,
+                // Sin kcal para fibra: con HC totales (que la incluyen) se contaría dos veces.
+                TargetMetric::FiberG | TargetMetric::VegetablesG | TargetMetric::FruitG => None,
             };
             let diff_pct = diff.map(|d| d / t.value * 100.0);
             let status = match diff_pct {

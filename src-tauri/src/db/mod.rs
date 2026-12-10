@@ -34,7 +34,10 @@ pub fn schema_version() -> i64 {
 }
 
 fn configure(conn: &Connection) -> AppResult<()> {
-    conn.execute_batch("PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL;")?;
+    // recursive_triggers: un INSERT OR REPLACE dispara los triggers de borrado (histórico inmutable).
+    conn.execute_batch(
+        "PRAGMA foreign_keys = ON; PRAGMA recursive_triggers = ON; PRAGMA journal_mode = WAL;",
+    )?;
     // Varias conexiones (UI + importación en segundo plano): espera en vez de fallar si hay bloqueo.
     conn.busy_timeout(std::time::Duration::from_secs(30))?;
     Ok(())
@@ -66,7 +69,8 @@ pub fn open(path: &Path) -> AppResult<Connection> {
 #[cfg(test)]
 pub fn open_in_memory() -> Connection {
     let mut conn = Connection::open_in_memory().expect("memoria");
-    conn.execute_batch("PRAGMA foreign_keys = ON;").unwrap();
+    conn.execute_batch("PRAGMA foreign_keys = ON; PRAGMA recursive_triggers = ON;")
+        .unwrap();
     migrate(&mut conn).expect("migrar");
     conn
 }

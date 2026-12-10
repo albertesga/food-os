@@ -143,8 +143,8 @@ export function FoodLibrary({ onAdd }: { onAdd: (f: FoodSummary) => void }) {
                   {sources.data?.filter((s) => s.id !== 'foodos-catalog').map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                 </select>
               </label>
-              <label className="flex items-center gap-2"><input type="checkbox" checked={highProtein} onChange={(e) => setHighProtein(e.target.checked)} /> Alto en proteínas (≥ 20 % de la energía)</label>
-              <label className="flex items-center gap-2"><input type="checkbox" checked={highFiber} onChange={(e) => setHighFiber(e.target.checked)} /> Alto en fibra (≥ 6 g/100 g o ≥ 3 g/100 kcal)</label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={highProtein} onChange={(e) => setHighProtein(e.target.checked)} /> Alto en proteínas (umbral Reglamento CE 1924/2006: ≥ 20 % de la energía)</label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={highFiber} onChange={(e) => setHighFiber(e.target.checked)} /> Alto en fibra (umbral Reglamento CE 1924/2006: ≥ 6 g/100 g o ≥ 3 g/100 kcal)</label>
             </div>
           )}
         </>
@@ -162,7 +162,7 @@ export function FoodLibrary({ onAdd }: { onAdd: (f: FoodSummary) => void }) {
           </ul>
         )}
       </div>
-      <p className="text-[11px] leading-snug text-muted">Arrastra un alimento al plato o pulsa «+». Valores por 100 g de la fuente.</p>
+      <p className="text-[11px] leading-snug text-muted">Arrastra un alimento al plato o pulsa «+». Valores por 100 g (o 100 ml) de la fuente.</p>
     </aside>
   );
 }

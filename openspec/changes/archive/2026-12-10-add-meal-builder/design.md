@@ -14,7 +14,7 @@
 | Pantalla, estado del borrador (Zustand), biblioteca, plato, panel | frontend | `src/features/meal-builder/` |
 | Ilustración procedimental del plato (SVG) | frontend (solo presentación) | `src/features/meal-builder/plate/` |
 
-`domain/builder/` no importa `tauri` ni `rusqlite`. No hay cambios en capabilities, CSP ni dependencias. Sin fórmulas científicas nuevas: todo el cálculo nutricional es el del motor de la Fase 3 (`domain::engine`); los factores 4/4/9/2 kcal/g para expresar desviaciones en kcal salen de la convención `eu1169_annex14` ya implementada (`engine/energy.rs`, referencia `fitness-science/references/nutrition-engine.md`).
+`domain/builder/` no importa `tauri` ni `rusqlite`. No hay cambios en capabilities, CSP ni dependencias. Sin fórmulas científicas nuevas: todo el cálculo nutricional es el del motor de la Fase 3 (`domain::engine`); los factores 4/4/9 kcal/g para expresar desviaciones en kcal salen de la convención `eu1169_annex14` ya implementada (`engine/energy.rs`, referencia `fitness-science/references/nutrition-engine.md`).
 
 ## Cálculo en tiempo real
 
@@ -26,7 +26,7 @@
 
 - Métricas: `energy_kcal`, `protein_g`, `carbohydrate_g`, `fat_g`, `fiber_g`, `vegetables_g`, `fruit_g`. Cada objetivo: `value > 0`, `priority ∈ {mandatory, preference}`.
 - Valor real **por ración** (el objetivo es lo que come una persona): energía y fibra de `perServing`; proteína, HC y grasa de los gramos de la distribución energética (misma base de HC que el %), divididos por raciones; verdura y fruta = g del grupo `vegetable` / `fruit` de la composición del plato, divididos por raciones.
-- Desviación: `diff = real − objetivo` (en g o kcal), `diff_kcal = diff × factor` (4 proteína/HC, 9 grasa, 2 fibra; energía: el propio diff; verdura/fruta: sin kcal), `diff_pct = diff / objetivo × 100`.
+- Desviación: `diff = real − objetivo` (en g o kcal), `diff_kcal = diff × factor` (4 proteína/HC, 9 grasa; energía: el propio diff; fibra, verdura y fruta: sin kcal, para no contar dos veces la fibra incluida en HC totales), `diff_pct = diff / objetivo × 100`.
 - Estado: `within` si `|diff_pct| ≤ margen`, `below` / `above` en otro caso; `no_data` si el valor es ausente; `partial` señalado si el total es parcial. Margen por defecto ±5 %, editable 0–50 % por el usuario. *Criterio FOOD OS, no recomendación científica.*
 - Cumplimiento global: «obligatorios dentro del margen: n/m». Sin puntuaciones, sin colores de semáforo.
 
@@ -46,10 +46,10 @@ Nombre de tabla `meal_target` ya existe (objetivos por franja de la Fase 1): la 
 
 | Entidad | Tabla | Mutabilidad |
 |---|---|---|
-| Meal | `meal` (id, name, notes, instructions, created_at, updated_at, duplicated_from_meal_id, current_version_id) | Metadatos editables (nombre, notas, preparación); `updated_at` |
-| MealVersion | `meal_version` (id, meal_id, version_no, plate_format, servings, target_margin_pct, created_at, engine_result_json) | **Inmutable** (triggers sin UPDATE/DELETE) |
+| Meal | `meal` (id, name, notes, instructions, created_at, updated_at, duplicated_from_meal_id) | Metadatos editables (nombre, notas, preparación); `updated_at` |
+| MealVersion | `meal_version` (id, meal_id, version_no, plate_format, servings, target_margin_pct, created_at, engine_result_json) | **Inmutable** (triggers sin UPDATE/DELETE; la versión se sella al escribir la instantánea y `recursive_triggers` hace que REPLACE dispare los de borrado) |
 | MealIngredient | `meal_ingredient` (version_id, position, food_id, role, locked) | Inmutable |
-| MealIngredientQuantity | `meal_ingredient_quantity` (version_id, position, amount, unit, portion_label, measured_as, weighed_state, user_yield_pct, label_net_g, label_drained_g, edible_g) | Inmutable |
+| MealIngredientQuantity | `meal_ingredient_quantity` (version_id, position, amount, unit, portion_label, measured_as, weighed_state, user_yield_pct, label_net_g, label_drained_g, edible_amount) | Inmutable |
 | MealTarget | `meal_version_target` (version_id, metric, value, priority) | Inmutable |
 | MealNutrientSnapshot | `meal_nutrient_snapshot` (version_id, scope total/per_serving/ingredient, position, code, unit, value, status) | Inmutable |
 | MealGroupComposition | `meal_group_composition` (version_id, role, grams, pct; fila `unclassified`) | Inmutable |

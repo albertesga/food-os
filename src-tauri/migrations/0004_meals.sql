@@ -131,3 +131,17 @@ CREATE TRIGGER meal_group_composition_no_update BEFORE UPDATE ON meal_group_comp
 BEGIN SELECT RAISE(ABORT, 'meal versions are immutable'); END;
 CREATE TRIGGER meal_group_composition_no_delete BEFORE DELETE ON meal_group_composition
 BEGIN SELECT RAISE(ABORT, 'meal versions are immutable'); END;
+
+-- Una versión queda sellada al escribir su instantánea (lo último que se inserta): no admite filas nuevas.
+CREATE TRIGGER meal_ingredient_sealed BEFORE INSERT ON meal_ingredient
+WHEN EXISTS (SELECT 1 FROM meal_nutrient_snapshot WHERE version_id = NEW.version_id)
+BEGIN SELECT RAISE(ABORT, 'meal versions are immutable'); END;
+CREATE TRIGGER meal_ingredient_quantity_sealed BEFORE INSERT ON meal_ingredient_quantity
+WHEN EXISTS (SELECT 1 FROM meal_nutrient_snapshot WHERE version_id = NEW.version_id)
+BEGIN SELECT RAISE(ABORT, 'meal versions are immutable'); END;
+CREATE TRIGGER meal_version_target_sealed BEFORE INSERT ON meal_version_target
+WHEN EXISTS (SELECT 1 FROM meal_nutrient_snapshot WHERE version_id = NEW.version_id)
+BEGIN SELECT RAISE(ABORT, 'meal versions are immutable'); END;
+CREATE TRIGGER meal_group_composition_sealed BEFORE INSERT ON meal_group_composition
+WHEN EXISTS (SELECT 1 FROM meal_nutrient_snapshot WHERE version_id = NEW.version_id)
+BEGIN SELECT RAISE(ABORT, 'meal versions are immutable'); END;
