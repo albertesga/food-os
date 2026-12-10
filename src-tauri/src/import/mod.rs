@@ -1,9 +1,11 @@
 //! Lectores de formatos de importación. Rust puro (sin `tauri`): convierten cada registro de la
 //! fuente en un `FoodDraft` y lo entregan a un sumidero. No validan ni escriben en la BD: eso lo
 //! hacen `domain::composition::validate` y `db::foods_repo`.
+pub mod apple_health;
 pub mod bundled;
 pub mod canonical;
 pub mod json_stream;
+pub mod labels;
 pub mod off;
 pub mod usda;
 
@@ -34,6 +36,10 @@ pub enum ImportFormat {
     OffCsv,
     /// Exportación JSONL de Open Food Facts.
     OffJsonl,
+    /// Producto suelto de la API v2 de Open Food Facts guardado como JSON (Fase 10).
+    OffProductJson,
+    /// CSV de etiquetas propias por ración (Fase 10).
+    LabelCsv,
 }
 
 impl ImportFormat {
@@ -44,6 +50,8 @@ impl ImportFormat {
             ImportFormat::UsdaFdcJson => "usda_fdc_json",
             ImportFormat::OffCsv => "off_csv",
             ImportFormat::OffJsonl => "off_jsonl",
+            ImportFormat::OffProductJson => "off_product_json",
+            ImportFormat::LabelCsv => "label_csv",
         }
     }
 }
@@ -55,6 +63,8 @@ pub fn read(format: ImportFormat, reader: impl Read, sink: &mut Sink) -> AppResu
         ImportFormat::UsdaFdcJson => usda::read(reader, sink),
         ImportFormat::OffCsv => off::read_csv(reader, sink),
         ImportFormat::OffJsonl => off::read_jsonl(reader, sink),
+        ImportFormat::OffProductJson => off::read_product_json(reader, sink),
+        ImportFormat::LabelCsv => labels::read_csv(reader, sink),
     }
 }
 

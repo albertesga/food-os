@@ -20,3 +20,11 @@ La gráfica de peso SHALL mostrar los valores medidos y la media móvil simple d
 - **GIVEN** 7 pesos de 80,0; 80,4; 79,8; 80,2; 80,6; 80,0; 80,4 kg
 - **WHEN** se muestra la tendencia
 - **THEN** la media móvil del 7.º día es 80,2 kg y aparece el aviso
+
+### Requirement: Procedencia de medidas importadas
+Las medidas importadas desde un conector SHALL guardarse como medidas nuevas, con su procedencia (conector, trabajo de importación, clave externa), convivir con las manuales sin sustituirlas y anularse, nunca borrarse, al revocar el conector si el usuario lo elige. Solo SHALL exportarse por decisión explícita del usuario (exportación de medidas o copia completa).
+
+#### Scenario: Medida importada y manual el mismo día
+- **GIVEN** un peso manual el 5 de marzo
+- **WHEN** el usuario elige importar también ese día desde Apple Health
+- **THEN** existen ambas medidas, la importada con su procedencia, y la serie usa el último valor del día

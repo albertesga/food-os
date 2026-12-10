@@ -850,6 +850,7 @@ version = "0.1.0"
 dependencies = [
  "csv",
  "good_lp",
+ "quick-xml",
  "rusqlite",
  "serde",
  "serde_json",

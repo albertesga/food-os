@@ -2,8 +2,7 @@
 //! `db::foods_repo`. Las importaciones corren en un hilo con su propia conexión SQLite para no
 //! bloquear la UI; el progreso se consulta con `get_import_job`.
 use std::path::PathBuf;
-use tauri::{AppHandle, State};
-use tauri_plugin_dialog::DialogExt;
+use tauri::State;
 
 use super::{lock, AppState};
 use crate::db::foods_repo::{
@@ -119,7 +118,7 @@ pub async fn list_import_issues(
     )
 }
 
-const MAX_IMPORT_BYTES: u64 = 4 * 1024 * 1024 * 1024;
+pub(crate) const MAX_IMPORT_BYTES: u64 = 4 * 1024 * 1024 * 1024;
 
 fn fail_job(path: &std::path::Path, job: i64, msg: &str) {
     if let Ok(c) = rusqlite::Connection::open(path) {
@@ -130,13 +129,13 @@ fn fail_job(path: &std::path::Path, job: i64, msg: &str) {
     }
 }
 
-enum Input {
+pub(crate) enum Input {
     File(PathBuf),
     Bundled(&'static bundled::BundledDataset),
 }
 
 /// Crea el trabajo y lo ejecuta en segundo plano con otra conexión a la misma BD.
-fn start(
+pub(crate) fn start(
     state: &State<'_, AppState>,
     spec: ImportSpec,
     format: ImportFormat,
@@ -172,7 +171,7 @@ fn start(
     };
     let policy = spec.conflict_policy;
     std::thread::spawn(move || {
-        let Ok(conn) = crate::db::open(&path) else {
+        let Ok(conn) = super::open_aux(&path) else {
             fail_job(&path, job, "No se pudo abrir la base de datos.");
             return;
         };
@@ -194,63 +193,29 @@ fn start(
     Ok(job)
 }
 
-fn source_allowed(format: ImportFormat, source_id: &str) -> bool {
+pub(crate) fn extensions(format: ImportFormat) -> &'static [&'static str] {
+    match format {
+        ImportFormat::CanonicalCsv | ImportFormat::OffCsv | ImportFormat::LabelCsv => {
+            &["csv", "tsv", "txt"]
+        }
+        ImportFormat::CanonicalJson | ImportFormat::OffJsonl => &["json", "jsonl"],
+        ImportFormat::UsdaFdcJson | ImportFormat::OffProductJson => &["json"],
+    }
+}
+
+pub(crate) fn source_allowed(format: ImportFormat, source_id: &str) -> bool {
     match format {
         ImportFormat::UsdaFdcJson => source_id.starts_with("usda-fdc-"),
-        ImportFormat::OffCsv | ImportFormat::OffJsonl => source_id == "off",
+        ImportFormat::OffCsv | ImportFormat::OffJsonl | ImportFormat::OffProductJson => {
+            source_id == "off"
+        }
+        // Etiquetas propias: siempre «Introducido por el usuario».
+        ImportFormat::LabelCsv => source_id == "user",
         // Un fichero propio no puede etiquetarse con la procedencia de una fuente oficial.
         ImportFormat::CanonicalCsv | ImportFormat::CanonicalJson => {
             !matches!(source_id, "foodos-catalog" | "off") && !source_id.starts_with("usda-fdc-")
         }
     }
-}
-
-/// Abre el diálogo nativo desde Rust (la webview nunca envía rutas) e importa el fichero.
-/// Devuelve `None` si el usuario cancela.
-#[tauri::command]
-pub async fn import_food_file(
-    app: AppHandle,
-    state: State<'_, AppState>,
-    source_id: String,
-    format: ImportFormat,
-    conflict_policy: ConflictPolicy,
-    license_accepted: bool,
-) -> AppResult<Option<i64>> {
-    if !source_allowed(format, &source_id) {
-        return Err(AppError::validation(
-            "sourceId",
-            "Esa fuente no corresponde al formato elegido.",
-        ));
-    }
-    let exts: &[&str] = match format {
-        ImportFormat::CanonicalCsv | ImportFormat::OffCsv => &["csv", "tsv", "txt"],
-        ImportFormat::CanonicalJson | ImportFormat::OffJsonl => &["json", "jsonl"],
-        ImportFormat::UsdaFdcJson => &["json"],
-    };
-    let Some(picked) = app
-        .dialog()
-        .file()
-        .set_title("Elige el fichero a importar")
-        .add_filter("Datos", exts)
-        .blocking_pick_file()
-    else {
-        return Ok(None);
-    };
-    let path = picked
-        .into_path()
-        .map_err(|_| AppError::validation("file", "Ruta de fichero no válida."))?;
-    let file_name = path
-        .file_name()
-        .map(|n| n.to_string_lossy().into_owned())
-        .unwrap_or_default();
-    let spec = ImportSpec {
-        source_id,
-        format: format.label().into(),
-        file_name,
-        conflict_policy,
-        license_accepted,
-    };
-    start(&state, spec, format, Input::File(path)).map(Some)
 }
 
 /// Datasets que se importan solos en el primer arranque (CC0). FNDDS queda para importar a mano.
@@ -294,28 +259,10 @@ pub fn first_run_import(conn: &rusqlite::Connection, datasets: &[&str]) -> AppRe
 /// Lanza `first_run_import` en segundo plano con su propia conexión.
 pub fn spawn_first_run_import(path: PathBuf) {
     std::thread::spawn(move || {
-        if let Ok(conn) = crate::db::open(&path) {
+        if let Ok(conn) = super::open_aux(&path) {
             let _ = first_run_import(&conn, &FIRST_RUN);
         }
     });
-}
-
-#[tauri::command]
-pub async fn import_bundled_dataset(
-    state: State<'_, AppState>,
-    dataset_id: String,
-    conflict_policy: ConflictPolicy,
-    license_accepted: bool,
-) -> AppResult<i64> {
-    let d = bundled::find(&dataset_id)?;
-    let spec = ImportSpec {
-        source_id: d.source_id.into(),
-        format: ImportFormat::UsdaFdcJson.label().into(),
-        file_name: d.file_name.into(),
-        conflict_policy,
-        license_accepted,
-    };
-    start(&state, spec, ImportFormat::UsdaFdcJson, Input::Bundled(d))
 }
 
 #[cfg(test)]

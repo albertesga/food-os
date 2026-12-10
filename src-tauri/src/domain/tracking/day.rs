@@ -135,6 +135,17 @@ pub enum FoodGroup {
     AddedFats,
 }
 
+impl FoodGroup {
+    pub const ALL: [FoodGroup; 6] = [
+        FoodGroup::Vegetables,
+        FoodGroup::Fruit,
+        FoodGroup::WholeGrains,
+        FoodGroup::Legumes,
+        FoodGroup::ProteinSources,
+        FoodGroup::AddedFats,
+    ];
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GroupRow {

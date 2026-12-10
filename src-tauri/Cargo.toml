@@ -22,5 +22,6 @@ csv = "1"
 zip = { version = "2", default-features = false, features = ["deflate"] }
 tauri-plugin-dialog = "2"
 good_lp = { version = "1.16", default-features = false, features = ["microlp"] }
+quick-xml = "0.42"
 
 [dev-dependencies]

@@ -5,8 +5,9 @@ import { Card, CardHint, CardTitle } from '@/components/ui/card';
 import { Notice } from '@/components/ui/notice';
 import { errorMessage } from '@/lib/ipc';
 import {
-  fmt, FORMATS, foodApi, ISSUE_KINDS, sourcesFor, type ConflictPolicy, type FoodSource, type ImportFormat, type ImportJob, type IssueKind,
+  basisLabel, fmt, FORMATS, foodApi, ISSUE_KINDS, PREP_STATES, sourcesFor, type ConflictPolicy, type FoodSource, type ImportFormat, type ImportJob, type IssueKind,
 } from '@/lib/foodDb';
+import { interopApi, type FoodPreviewResult } from '@/lib/interop';
 import { fk, sourcesQuery } from './queries';
 
 function LicenseBox({ s, accepted, onChange }: { s: FoodSource; accepted: boolean; onChange: (v: boolean) => void }) {
@@ -87,55 +88,92 @@ export function ImportReport({ jobId }: { jobId: number }) {
   );
 }
 
+function FoodPreviewCard({ r, source, onConfirm, onCancel, pending }: {
+  r: FoodPreviewResult; source: FoodSource | undefined; pending: boolean; onConfirm: (accepted: boolean) => void; onCancel: () => void;
+}) {
+  const [accepted, setAccepted] = useState(false);
+  const c = r.preview.counts;
+  const counts: [string, number][] = [
+    ['Leídos', c.recordsRead], ['Se importarían', c.imported], ['Errores', c.errors], ['Avisos', c.warnings],
+    ['Duplicados', c.duplicates], ['Conflictos', c.conflicts], ['Posibles duplicados', c.possibleDuplicates],
+  ];
+  return (
+    <Card aria-label="Vista previa de alimentos">
+      <CardTitle>Vista previa · {r.fileName}</CardTitle>
+      <CardHint>
+        Todavía no se ha importado nada.
+        {r.preview.partial && ` Análisis parcial: solo los primeros ${r.preview.recordsLimit?.toLocaleString('es-ES') ?? ''} registros (fichero grande o tiempo agotado).`}
+      </CardHint>
+      <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {counts.map(([k, v]) => <div key={k} className="rounded-md bg-paper p-2"><dt className="text-xs text-muted">{k}</dt><dd className="text-lg font-semibold">{v.toLocaleString('es-ES')}</dd></div>)}
+      </dl>
+      {r.preview.issues.length > 0 && (
+        <ul className="mt-3 max-h-48 divide-y divide-line overflow-auto text-sm">
+          {r.preview.issues.map((i, n) => <li key={n} className="py-1"><span className="text-muted">[{ISSUE_KINDS[i.kind]}] {i.rowRef}{i.field ? ` · ${i.field}` : ''}:</span> {i.message}</li>)}
+        </ul>
+      )}
+      {r.preview.sample.length > 0 && (
+        <table className="mt-3 w-full text-sm">
+          <thead><tr className="text-left text-muted"><th>Alimento</th><th>Estado</th><th>Base</th><th>Valores</th></tr></thead>
+          <tbody>
+            {r.preview.sample.map((f, k) => (
+              <tr key={k} className="border-t border-line">
+                <td className="py-1">{f.name}{f.brand ? ` · ${f.brand}` : ''}</td>
+                <td>{PREP_STATES[f.preparationState as keyof typeof PREP_STATES] ?? f.preparationState}</td>
+                <td>{basisLabel(f.basis as 'per_100g' | 'per_100ml')}</td>
+                <td className="text-xs">{f.nutrients.map(([code, v, unit]) => `${code} ${v == null ? 'sin dato' : `${fmt(v)} ${unit}`}`).join(' · ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {source && <LicenseBox s={source} accepted={accepted} onChange={setAccepted} />}
+      <div className="mt-3 flex gap-2">
+        <Button disabled={!accepted || pending} onClick={() => onConfirm(accepted)}>Importar</Button>
+        <Button variant="outline" onClick={onCancel}>Cancelar</Button>
+      </div>
+    </Card>
+  );
+}
+
 export function ImportView() {
   const qc = useQueryClient();
   const sources = useQuery(sourcesQuery);
   const bundled = useQuery({ queryKey: fk.bundled, queryFn: foodApi.bundled });
   const [policy, setPolicy] = useState<ConflictPolicy>('skip');
-  const [accepted, setAccepted] = useState<Record<string, boolean>>({});
   const [format, setFormat] = useState<ImportFormat>('canonical_csv');
   const [fileSource, setFileSource] = useState('');
+  const [preview, setPreview] = useState<FoodPreviewResult | null>(null);
   const [jobId, setJobId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const done = (id: number | null) => {
-    if (id !== null) setJobId(id);
-    void qc.invalidateQueries({ queryKey: fk.all });
-  };
-  const bundledImport = useMutation({
-    mutationFn: ({ id, ok }: { id: string; ok: boolean }) => foodApi.importBundled(id, policy, ok),
-    onSuccess: done, onError: (e) => setError(errorMessage(e)),
-  });
-  const fileImport = useMutation({
-    mutationFn: () => foodApi.importFile(fileSource, format, policy, !!accepted[fileSource]),
-    onSuccess: done, onError: (e) => setError(errorMessage(e)),
+  const previewed = (r: FoodPreviewResult | null) => { setError(null); setJobId(null); setPreview(r); };
+  const bundledPreview = useMutation({ mutationFn: (id: string) => interopApi.previewBundled(id, policy), onSuccess: previewed, onError: (e) => setError(errorMessage(e)) });
+  const filePreview = useMutation({ mutationFn: () => interopApi.previewFoodFile(fileSource, format, policy), onSuccess: previewed, onError: (e) => setError(errorMessage(e)) });
+  const confirm = useMutation({
+    mutationFn: ({ token, ok }: { token: string; ok: boolean }) => interopApi.confirmFoodImport(token, ok),
+    onSuccess: (id) => { setPreview(null); setJobId(id); void qc.invalidateQueries({ queryKey: fk.all }); },
+    onError: (e) => setError(errorMessage(e)),
   });
 
   const srcById = (id: string) => sources.data?.find((s) => s.id === id);
   const candidates = sourcesFor(format, sources.data ?? []);
-  const selected = srcById(fileSource);
+  const busy = bundledPreview.isPending || filePreview.isPending;
 
   return (
     <div className="flex flex-col gap-4">
-      <Notice tone="info">La importación es siempre desde ficheros locales: FOOD OS no accede a Internet. Los datos existentes nunca se sobrescriben.</Notice>
+      <Notice tone="info">La importación es siempre desde ficheros locales: FOOD OS no accede a Internet. Primero verás una vista previa; los datos existentes nunca se sobrescriben.</Notice>
+      <div className="flex"><PolicyPicker value={policy} onChange={setPolicy} /></div>
       <Card>
         <CardTitle>Datasets incluidos (USDA FoodData Central)</CardTitle>
         <CardHint>Dominio público (CC0). Se importan desde el propio instalador, sin red.</CardHint>
-        <div className="mt-2"><PolicyPicker value={policy} onChange={setPolicy} /></div>
         <ul className="mt-3 flex flex-col gap-3">
-          {(bundled.data ?? []).map((d) => {
-            const s = srcById(d.sourceId);
-            const ok = accepted[d.sourceId] ?? false;
-            return (
-              <li key={d.id} className="rounded-md border border-line p-3">
-                <div className="flex items-center justify-between gap-3">
-                  <div><p className="font-medium">{d.name}</p><p className="text-sm text-muted">{d.release} · {d.records.toLocaleString('es-ES')} registros</p></div>
-                  <Button disabled={!ok || bundledImport.isPending} onClick={() => bundledImport.mutate({ id: d.id, ok })} aria-label={`Importar ${d.name}`}>Importar</Button>
-                </div>
-                {s && <LicenseBox s={s} accepted={ok} onChange={(v) => setAccepted({ ...accepted, [d.sourceId]: v })} />}
-              </li>
-            );
-          })}
+          {(bundled.data ?? []).map((d) => (
+            <li key={d.id} className="flex items-center justify-between gap-3 rounded-md border border-line p-3">
+              <div><p className="font-medium">{d.name}</p><p className="text-sm text-muted">{d.release} · {d.records.toLocaleString('es-ES')} registros</p></div>
+              <Button variant="outline" disabled={busy} onClick={() => bundledPreview.mutate(d.id)} aria-label={`Vista previa de ${d.name}`}>Vista previa</Button>
+            </li>
+          ))}
         </ul>
       </Card>
 
@@ -156,13 +194,16 @@ export function ImportView() {
           </label>
         </div>
         <p className="mt-2 text-sm text-muted">{FORMATS[format].hint}</p>
-        {selected && <LicenseBox s={selected} accepted={!!accepted[selected.id]} onChange={(v) => setAccepted({ ...accepted, [selected.id]: v })} />}
         <div className="mt-3">
-          <Button disabled={!selected || !accepted[fileSource] || fileImport.isPending} onClick={() => fileImport.mutate()}>Elegir fichero e importar</Button>
+          <Button disabled={!fileSource || busy} onClick={() => filePreview.mutate()}>Elegir fichero y ver vista previa</Button>
         </div>
       </Card>
 
       {error && <Notice tone="danger">{error}</Notice>}
+      {preview && (
+        <FoodPreviewCard r={preview} source={srcById(preview.sourceId)} pending={confirm.isPending}
+          onCancel={() => setPreview(null)} onConfirm={(ok) => confirm.mutate({ token: preview.token, ok })} />
+      )}
       {jobId !== null && <ImportReport jobId={jobId} />}
     </div>
   );

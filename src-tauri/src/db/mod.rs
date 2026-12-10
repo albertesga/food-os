@@ -1,12 +1,16 @@
 //! Persistencia SQLite con rusqlite (ADR 0001). Migraciones versionadas con `PRAGMA user_version`.
 pub mod calc_repo;
+pub mod data_import_repo;
+pub mod export_repo;
 pub mod foods_repo;
 pub mod generator_repo;
+pub mod interop_repo;
 pub mod meals_repo;
 pub mod planner_repo;
 pub mod preferences_repo;
 pub mod prep_repo;
 pub mod repo;
+pub mod reports_repo;
 pub mod shopping_repo;
 #[cfg(test)]
 pub(crate) mod test_support;
@@ -50,6 +54,10 @@ const MIGRATIONS: &[(&str, &str)] = &[
     (
         "0008_nutrition_tracking",
         include_str!("../../migrations/0008_nutrition_tracking.sql"),
+    ),
+    (
+        "0009_reports_interop",
+        include_str!("../../migrations/0009_reports_interop.sql"),
     ),
 ];
 
