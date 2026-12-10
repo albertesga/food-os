@@ -1,0 +1,60 @@
+# food-import
+
+## Purpose
+
+Importar datos de composición de alimentos desde ficheros reconocidos, de forma segura, trazable y sin sobrescribir datos, con un informe que el usuario puede revisar.
+
+## ADDED Requirements
+
+### Requirement: Formatos de importación
+El sistema SHALL importar: CSV y JSON en la plantilla canónica de FOOD OS, ficheros JSON descargados de USDA FoodData Central (Foundation, SR Legacy, FNDDS, Branded) y ficheros CSV/JSONL de Open Food Facts. El fichero lo elige el usuario en un diálogo nativo.
+
+#### Scenario: Plantilla canónica CSV
+- **WHEN** el usuario importa un CSV con cabeceras de la plantilla (nombre, estado de preparación, códigos de nutriente con unidad)
+- **THEN** cada fila válida crea un alimento con sus nutrientes y la fuente elegida
+
+### Requirement: Importación masiva
+Las importaciones SHALL procesar el fichero en streaming, por lotes transaccionales, sin cargar el fichero entero en memoria, y SHALL poder importar ficheros de varios GB.
+
+#### Scenario: Fichero grande
+- **WHEN** se importa un fichero de USDA Branded de más de 1 GB
+- **THEN** la memoria usada no crece con el tamaño del fichero y el progreso se puede consultar
+
+### Requirement: Normalización y validación
+Cada registro SHALL normalizarse (unidades a la unidad canónica, nombres sin espacios sobrantes, estado de preparación) y validarse: nombre obligatorio, valores numéricos finitos y no negativos, unidades conocidas, código de barras con dígito de control GS1 válido, y coherencia básica (ningún componente en gramos supera 100 g por 100 g; azúcares ≤ carbohidratos; saturada ≤ grasa total). Un registro inválido SHALL omitirse con su error, sin detener el resto.
+
+#### Scenario: Valor negativo
+- **WHEN** una fila trae proteína -3 g
+- **THEN** la fila se omite y el informe muestra fila, campo y motivo
+
+### Requirement: Duplicados y conflictos
+Un registro con la misma fuente e ID de fuente que uno existente SHALL tratarse como duplicado si sus valores coinciden (se omite) o como conflicto si difieren. Ante un conflicto, por defecto se omite y se informa; solo si el usuario elige "crear nueva versión" se crea un registro nuevo que sustituye al anterior sin borrarlo. Coincidencias de código de barras o de nombre normalizado + estado + marca con otra fuente SHALL marcarse como posible duplicado sin fusionar.
+
+#### Scenario: Reimportar el mismo fichero
+- **WHEN** el usuario importa dos veces el mismo fichero
+- **THEN** la segunda vez no se crea ningún alimento y el informe cuenta todos los registros como duplicados
+
+#### Scenario: Valor distinto para el mismo ID
+- **WHEN** se importa un registro con el mismo ID de fuente y proteína distinta
+- **THEN** no se modifica el existente y el informe lo lista como conflicto
+
+### Requirement: Informe de importación
+Cada importación SHALL registrar un trabajo con fuente, formato, fichero, fechas, estado y recuentos de: leídos, importados, omitidos, errores de validación, duplicados, conflictos y nutrientes que faltan (por nutriente). El usuario SHALL poder consultar el informe y la lista de incidencias de trabajos anteriores.
+
+#### Scenario: Ver el informe
+- **WHEN** termina una importación
+- **THEN** el usuario ve cuántos alimentos se importaron, cuántos se omitieron, los errores de validación, los duplicados y qué nutrientes faltan
+
+### Requirement: Licencia y atribución en la importación
+Antes de importar desde una fuente de terceros, el sistema SHALL mostrar su licencia y condiciones y registrar en el trabajo que el usuario las aceptó. Los datos importados quedan solo en la base local.
+
+#### Scenario: BEDCA uso personal
+- **WHEN** el usuario elige la fuente BEDCA
+- **THEN** ve que el uso permitido es personal, educativo o no comercial y que debe citarse "AESAN/BEDCA Base de Datos Española de Composición de Alimentos v1.0 (2010)"
+
+### Requirement: Funcionamiento offline
+Tras importar, todas las búsquedas y fichas SHALL funcionar sin conexión.
+
+#### Scenario: Sin red
+- **WHEN** el equipo no tiene red
+- **THEN** la búsqueda y las fichas de los alimentos importados funcionan igual
