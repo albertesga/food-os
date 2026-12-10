@@ -29,7 +29,7 @@ Principios permanentes (Tito, 2026-12-10):
 | Frontend | React + TypeScript + Vite | Confirmado por Tito (2026-12-10) |
 | UI | Tailwind CSS + shadcn/ui + Lucide icons; gráficas con Recharts | Decidido (Tito) |
 | Estado y validación | Zustand, Zod; TanStack Query cuando aporte | Decidido (Tito) |
-| Persistencia | SQLite local con `rusqlite` en Rust (capa `db/`), migraciones versionadas | Confirmado por Tito (2026-12-10); librería en ADR 0002 |
+| Persistencia | SQLite local con `rusqlite` en Rust (capa `db/`), migraciones versionadas | Confirmado por Tito (2026-12-10); librería en ADR 0001 |
 | Lógica de dominio | Rust puro, sin dependencias de Tauri; cálculos nutricionales deterministas | Decidido |
 | Tests | `cargo test` (dominio y db), Vitest + `@tauri-apps/api/mocks` (frontend) | Decidido |
 
