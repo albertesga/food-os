@@ -75,9 +75,11 @@ fn auto_pool(conn: &Connection, ctx: &PreferenceContext) -> AppResult<Vec<Candid
             "SELECT f.id FROM food f
              JOIN food_nutrient ne ON ne.food_id = f.id AND ne.nutrient_code = 'energy_kcal' AND ne.value IS NOT NULL
              WHERE f.kind <> 'concept' AND f.superseded_by_food_id IS NULL
-               AND (f.id IN (SELECT food_id FROM food_preference WHERE level IN ('love', 'like'))
-                    OR f.id IN (SELECT food_id FROM pantry_item)
-                    OR f.id IN (SELECT food_id FROM food_availability WHERE status IN ('always', 'usually')))
+               AND EXISTS (SELECT 1 FROM (
+                      SELECT food_id FROM food_preference WHERE level IN ('love', 'like')
+                      UNION SELECT food_id FROM pantry_item
+                      UNION SELECT food_id FROM food_availability WHERE status IN ('always', 'usually')
+                    ) k WHERE k.food_id = f.id OR k.food_id = f.concept_id)
              ORDER BY f.id LIMIT {AUTO_SCAN}"
         ))?
         .query_map([], |r| r.get(0))?
@@ -298,6 +300,33 @@ mod tests {
         assert_eq!(
             cands.iter().map(|x| x.food.id.clone()).collect::<Vec<_>>(),
             vec![hc]
+        );
+    }
+
+    #[test]
+    fn conjunto_propuesto_incluye_lo_vinculado_a_un_concepto_preferido() {
+        let mut c = open_in_memory();
+        let arroz = add(
+            &mut c,
+            "Sintético arroz",
+            "cereals_grains",
+            [360.0, 7.0, 80.0, 1.0, 1.5],
+        );
+        // Favorito elegido en el onboarding (concepto del catálogo) y registro vinculado a él.
+        c.execute(
+            "INSERT INTO food_preference (food_id, level, updated_at) VALUES ('white-rice', 'love', '2026-12-10T00:00:00Z')",
+            [],
+        )
+        .unwrap();
+        c.execute(
+            "UPDATE food SET concept_id = 'white-rice' WHERE id = ?1",
+            [&arroz],
+        )
+        .unwrap();
+        let (cands, _) = generation_candidates(&c, &req(&[])).unwrap();
+        assert_eq!(
+            cands.iter().map(|x| x.food.id.clone()).collect::<Vec<_>>(),
+            vec![arroz]
         );
     }
 }

@@ -1,5 +1,6 @@
 //! Persistencia SQLite con rusqlite (ADR 0001). Migraciones versionadas con `PRAGMA user_version`.
 pub mod calc_repo;
+pub mod catalog_links;
 pub mod data_import_repo;
 pub mod export_repo;
 pub mod foods_repo;

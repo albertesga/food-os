@@ -109,3 +109,19 @@ El generador SHALL construir combinaciones modulares por rol culinario (p. ej., 
 - **GIVEN** la estructura HC + proteína + verdura + grasa añadida
 - **WHEN** hay solución
 - **THEN** contiene al menos un ingrediente de cada uno de esos roles
+
+### Requirement: Objetivos desde el plan
+El generador SHALL permitir cargar los objetivos por comida del reparto diario (redondeados a unidades enteras de kcal y g) y editarlos después. El constructor SHALL redondear igual al cargar del plan.
+
+#### Scenario: Cargar la comida principal
+- **GIVEN** un día de 2901 kcal repartido a partes iguales entre 3 comidas
+- **WHEN** el usuario elige «Comida principal» en «Cargar de tu plan»
+- **THEN** el objetivo de energía es 967 kcal, editable
+
+### Requirement: Conjunto propuesto desde el catálogo
+Si el usuario no elige ingredientes, el conjunto que propone FOOD OS SHALL incluir los registros con datos cuyo concepto del catálogo vinculado es preferido, está en la despensa o se suele tener, además de los registros marcados directamente.
+
+#### Scenario: Usuario recién configurado
+- **GIVEN** «Arroz blanco», «Pechuga de pollo» y «Brócoli» marcados como favoritos en el onboarding y vinculados a registros USDA por el mapeo curado
+- **WHEN** se genera sin elegir ingredientes con objetivos de energía, proteína, HC y grasa
+- **THEN** hay soluciones con esos registros y el estado no es «Imposible»

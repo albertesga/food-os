@@ -48,7 +48,7 @@ export function SummaryStep({ state, onEdit, back }: { state: OnboardingState; o
         }
       }}
     >
-      {done && <Notice>Configuración inicial completada. Es la base para construir tus platos en la siguiente fase.</Notice>}
+      {done && <Notice>Configuración inicial completada. Ya puedes montar platos en «Platos» o pedir propuestas al «Generador».</Notice>}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Section title="Perfil" onEdit={() => onEdit(stepIndex('profile'))}>
           {p ? (
@@ -109,8 +109,8 @@ export function SummaryStep({ state, onEdit, back }: { state: OnboardingState; o
         </Section>
 
         <Section title="Alimentos" onEdit={() => onEdit(stepIndex('foods'))}>
-          <p className="mb-1 text-xs uppercase tracking-wide text-muted">Favoritos ({favorites.length})</p>
-          <p className="mb-3 text-2xl leading-relaxed" aria-label="Favoritos">{favorites.length ? favorites.map((f) => <span key={f.id} title={f.name}>{f.emoji}</span>) : <span className="text-sm text-muted">Aún ninguno</span>}</p>
+          <p className="mb-1 text-xs uppercase tracking-wide text-muted">Favoritos y preferidos ({favorites.length})</p>
+          <p className="mb-3 text-2xl leading-relaxed" aria-label="Favoritos y preferidos">{favorites.length ? favorites.map((f) => <span key={f.id} title={f.name}>{f.emoji}</span>) : <span className="text-sm text-muted">Aún ninguno</span>}</p>
           <p className="mb-1 text-xs uppercase tracking-wide text-muted">Excluidos o que no te gustan ({excluded.length})</p>
           <p className="text-sm">{excluded.map((f) => f.name).join(', ') || 'Ninguno'}</p>
         </Section>

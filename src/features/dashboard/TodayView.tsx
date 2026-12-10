@@ -217,7 +217,7 @@ export function TodayView({ date, onDate }: { date: string; onDate: (d: string) 
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2">
         <Button variant="ghost" size="icon" aria-label="Día anterior" onClick={() => onDate(addDays(date, -1))}><ChevronLeft /></Button>
-        <h2 className="text-lg font-semibold capitalize">{date === today ? 'Hoy' : dayLabel(date)}</h2>
+        <h2 className="text-lg font-semibold first-letter:uppercase">{date === today ? 'Hoy' : dayLabel(date)}</h2>
         <Button variant="ghost" size="icon" aria-label="Día siguiente" onClick={() => onDate(addDays(date, 1))}><ChevronRight /></Button>
         {date !== today && <Button variant="outline" size="sm" onClick={() => onDate(today)}>Hoy</Button>}
         <span className="ml-auto text-sm text-muted">

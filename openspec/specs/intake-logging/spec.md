@@ -7,7 +7,7 @@ Registro de lo realmente comido desde el plan (ajustable), comidas guardadas, co
 ## Requirements
 
 ### Requirement: Formas de registrar
-El usuario SHALL poder registrar lo comido desde una entrada del plan, una comida guardada (con raciones), una comida construida en el momento o un alimento suelto con cantidad. Cada registro SHALL calcularse con el motor de la Fase 3 sobre la base de alimentos en ese momento.
+El usuario SHALL poder registrar lo comido desde una entrada del plan, una comida guardada (con raciones), una comida construida en el momento o un alimento suelto con cantidad. Cada registro SHALL calcularse con el motor de la Fase 3 sobre la base de alimentos en ese momento. Con «guardar también como comida», la comida guardada y el registro MUST crearse en una sola operación atómica: si uno falla, no se guarda ninguno.
 
 #### Scenario: Alimento suelto
 - **GIVEN** un alimento con 130 kcal/100 g
@@ -17,6 +17,11 @@ El usuario SHALL poder registrar lo comido desde una entrada del plan, una comid
 #### Scenario: Comida construida y guardada
 - **WHEN** se registra una comida construida con «guardar también como comida»
 - **THEN** se crea el registro y una comida guardada con la misma composición
+
+#### Scenario: Fallo al registrar con guardar como comida
+- **GIVEN** una comida construida con «guardar también como comida» cuyo registro no puede escribirse
+- **WHEN** se intenta registrar
+- **THEN** no se crea ni el registro ni la comida guardada
 
 ### Requirement: Ajustar al registrar una entrada del plan
 Al registrar una entrada del plan el usuario SHALL poder cambiar cantidades, sustituir, añadir y quitar ingredientes. Cada ingrediente SHALL guardar si coincide con el plan, cambió de cantidad, se sustituyó, se añadió o se quitó.

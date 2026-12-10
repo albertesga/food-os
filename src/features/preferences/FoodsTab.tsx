@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronDown, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { fmt, foodApi, PREP_STATES, type PreparationState } from '@/lib/foodDb';
+import { fmt, foodApi, groupOptions, PREP_STATES, type PreparationState } from '@/lib/foodDb';
 import { errorMessage } from '@/lib/ipc';
 import { PREFERENCES } from '@/lib/labels';
 import {
@@ -146,7 +146,7 @@ export function FoodsTab() {
         </div>
         <select aria-label="Categoría" className="h-10 rounded-xl border border-line bg-card px-3 text-sm" value={group} onChange={(e) => setGroup(e.target.value)} disabled={!!list}>
           <option value="">Todas las categorías</option>
-          {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+          {groupOptions(groups.data).map((g) => <option key={g.id} value={g.id}>{g.label}</option>)}
         </select>
         <select aria-label="Mostrar" className="h-10 rounded-xl border border-line bg-card px-3 text-sm" value={list} onChange={(e) => setList(e.target.value as ListFilter | '')}>
           <option value="">Todos (búsqueda)</option>

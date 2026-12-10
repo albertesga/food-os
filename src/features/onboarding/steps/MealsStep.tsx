@@ -41,12 +41,25 @@ function newRow(i: number): Row {
   const [name, timeHhmm, mealType] = TEMPLATE[i % TEMPLATE.length];
   return { key: key(), name, timeHhmm, mealType, energySharePct: null, manual: { ...EMPTY } };
 }
+/** Siguiente plantilla cuyo tipo aún no está en el día (si están todos, la primera). */
+function nextRow(rows: Row[]): Row {
+  const used = new Set(rows.map((r) => r.mealType));
+  const i = TEMPLATE.findIndex(([, , t]) => !used.has(t));
+  return newRow(i < 0 ? 0 : i);
+}
+/** Mismo % del día para cada comida, con un decimal; la última recibe el resto hasta 100 %. */
+function equalShares(n: number): number[] {
+  const each = Math.floor(1000 / n) / 10;
+  return Array.from({ length: n }, (_, i) => (i === n - 1 ? Math.round((100 - each * (n - 1)) * 10) / 10 : each));
+}
+/** Horario por defecto: desayuno, comida principal y cena. */
+const DEFAULT_ROWS = [0, 1, 3];
 
 export function MealsStep({ initial, hasTargets, next, back, editing }: StepProps & { initial: MealPlan | null; hasTargets: boolean }) {
   const [rows, setRows] = useState<Row[]>(() =>
     initial?.meals.length
       ? initial.meals.map(({ name, timeHhmm, mealType, energySharePct, manual }) => ({ key: key(), name, timeHhmm, mealType, energySharePct, manual }))
-      : [1, 2, 3].map(newRow),
+      : DEFAULT_ROWS.map(newRow),
   );
   const { busy, error, run } = useSaveStep(next);
   const meals: MealInput[] = useMemo(() => rows.map((r) => ({ name: r.name, timeHhmm: r.timeHhmm, mealType: r.mealType, energySharePct: r.energySharePct, manual: r.manual })), [rows]);
@@ -80,8 +93,21 @@ export function MealsStep({ initial, hasTargets, next, back, editing }: StepProp
         <span className="font-medium">Comidas al día</span>
         <Button variant="outline" size="icon" aria-label="Quitar comida" disabled={rows.length <= MIN_MEALS} onClick={() => setRows((r) => r.slice(0, -1))}><Minus /></Button>
         <span className="w-8 text-center text-2xl font-semibold tabular-nums" aria-live="polite">{rows.length}</span>
-        <Button variant="outline" size="icon" aria-label="Añadir comida" disabled={rows.length >= MAX_MEALS} onClick={() => setRows((r) => [...r, newRow(r.length)])}><Plus /></Button>
+        <Button variant="outline" size="icon" aria-label="Añadir comida" disabled={rows.length >= MAX_MEALS} onClick={() => setRows((r) => [...r, nextRow(r)])}><Plus /></Button>
         {rows.length >= MAX_MEALS && <span className="text-sm text-muted">Máximo 6 comidas.</span>}
+        {hasTargets && (
+          <Button
+            variant="outline"
+            size="sm"
+            className="ml-auto"
+            onClick={() => {
+              const shares = equalShares(rows.length);
+              setRows((rs) => rs.map((r, i) => ({ ...r, energySharePct: shares[i] })));
+            }}
+          >
+            Repartir por igual
+          </Button>
+        )}
       </Card>
 
       {!hasTargets && <Notice>Aún no tienes objetivos diarios: podrás repartirlos cuando los definas.</Notice>}
@@ -101,7 +127,7 @@ export function MealsStep({ initial, hasTargets, next, back, editing }: StepProp
       {hasTargets && plan && (
         <Card>
           <CardTitle className="mb-2">Sin asignar</CardTitle>
-          <p className="mb-3 text-sm text-muted">Repartido: {fmt(plan.allocatedSharePct)} % del día.</p>
+          <p className="mb-3 text-sm text-muted">Repartido: {fmt(plan.allocatedSharePct, 1)} % del día.</p>
           <dl className="grid grid-cols-4 gap-3 text-sm lg:grid-cols-7">
             {NUTRIENT_KEYS.filter((k) => plan.unallocated[k] != null).map((k) => (
               <div key={k} className="rounded-xl bg-paper px-3 py-2">
@@ -139,7 +165,7 @@ function MealRow({ row, computed, canRemove, hasTargets, onChange, onRemove }: {
         </div>
         {hasTargets && (
           <div className="flex items-center gap-4 pl-11">
-            <span className="w-40 text-sm text-muted">Del día: <strong className="text-ink">{row.energySharePct == null ? 'sin asignar' : `${fmt(row.energySharePct)} %`}</strong></span>
+            <span className="w-40 text-sm text-muted">Del día: <strong className="text-ink">{row.energySharePct == null ? 'sin asignar' : `${fmt(row.energySharePct, 1)} %`}</strong></span>
             <Slider className="max-w-sm" label={`Porcentaje del día para ${row.name}`} min={0} max={100} step={5} value={[row.energySharePct ?? 0]} onValueChange={([v]) => onChange({ energySharePct: v === 0 ? null : v })} />
             <button type="button" className="ml-auto flex items-center gap-1 text-xs text-muted hover:text-ink" aria-expanded={open} onClick={() => setOpen(!open)}>
               Ajustar a mano <ChevronDown className={`size-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />

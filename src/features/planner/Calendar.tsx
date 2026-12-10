@@ -149,12 +149,12 @@ export function SlotCell({ day, slot, entries, compact, onGenerate }: { day: str
 
 const ALL_ACTIVITIES: Activity[] = ['strength', 'padel', 'running', 'rest', 'other_sport'];
 
-export function ActivityChips({ day }: { day: DayView }) {
+export function ActivityChips({ day, compact = false }: { day: DayView; compact?: boolean }) {
   const { run } = useAction();
   const has = (a: Activity) => day.activities.some((x) => x.activity === a);
   const toggle = (a: Activity) =>
     run(() => plannerApi.setActivities(day.date, has(a) ? day.activities.filter((x) => x.activity !== a) : [...day.activities, { activity: a }]));
-  return (
+  const chips = (
     <div className="flex flex-wrap gap-1" aria-label={`Entrenamiento ${day.date}`}>
       {ALL_ACTIVITIES.map((a) => (
         <button key={a} aria-pressed={has(a)} onClick={() => toggle(a)} className={cn('rounded-full border px-2 py-0.5 text-[11px]', has(a) ? 'border-accent bg-accent text-white' : 'border-line text-muted')}>
@@ -162,6 +162,18 @@ export function ActivityChips({ day }: { day: DayView }) {
         </button>
       ))}
     </div>
+  );
+  // En la semana, un desplegable por día: los cinco chips ocupaban media columna.
+  if (!compact) return chips;
+  const chosen = day.activities.map((x) => ACTIVITIES[x.activity]).join(', ');
+  return (
+    <details className="group text-[11px]">
+      <summary className="flex cursor-pointer list-none items-center gap-1 rounded-lg px-1 py-0.5 text-muted hover:bg-line/50 [&::-webkit-details-marker]:hidden">
+        <span className="truncate">{chosen ? <span className="font-medium text-accent">{chosen}</span> : 'Entreno'}</span>
+        <span aria-hidden className="ml-auto text-[9px] transition group-open:rotate-180">▾</span>
+      </summary>
+      <div className="mt-1">{chips}</div>
+    </details>
   );
 }
 
@@ -172,14 +184,14 @@ function DayColumn({ plan, day, compact, onGenerate }: { plan: PlanView; day: Da
     <section aria-label={dayLabel(day.date)} className="flex min-w-0 flex-col gap-1.5">
       <header className="flex flex-col gap-1">
         <div className="flex items-center justify-between gap-1">
-          <h3 className="text-sm font-semibold capitalize">{dayLabel(day.date)}</h3>
+          <h3 className="text-sm font-semibold first-letter:uppercase">{dayLabel(day.date)}</h3>
           {energy && <StateBadge state={energy.state} />}
         </div>
         <p className="text-[11px] tabular-nums text-muted">
           {energy?.planned.value == null ? 's/d' : fmt(energy.planned.value, 0)} / {energy?.target == null ? '—' : fmt(energy.target, 0)} kcal
           {day.totals.targets.adjustment && ` · regla tuya: ${ACTIVITIES[day.totals.targets.adjustment.activity]}`}
         </p>
-        <ActivityChips day={day} />
+        <ActivityChips day={day} compact={compact} />
       </header>
       {plan.slots.map((s) => (
         <SlotCell key={s.position} day={day.date} slot={s} entries={day.entries.filter((e) => e.slotPosition === s.position)} compact={compact} onGenerate={onGenerate} />
@@ -196,7 +208,7 @@ function DayColumn({ plan, day, compact, onGenerate }: { plan: PlanView; day: Da
 
 export function WeekGrid({ plan, onGenerate }: { plan: PlanView; onGenerate?: (date: string, slot: SlotDef) => void }) {
   return (
-    <div className="grid grid-cols-7 gap-2">
+    <div className="grid grid-cols-[repeat(7,minmax(7rem,1fr))] gap-2 overflow-x-auto pb-1">
       {plan.days.map((d) => <DayColumn key={d.date} plan={plan} day={d} compact onGenerate={onGenerate} />)}
     </div>
   );

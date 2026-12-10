@@ -21,3 +21,15 @@ describe('búsqueda de alimentos', () => {
     expect(filterFoods([banana, walnuts], '', 'nuts_seeds').map((f) => f.id)).toEqual(['walnuts']);
   });
 });
+
+describe('groupOptions', () => {
+  it('distingue por fuente solo los nombres repetidos', async () => {
+    const { groupOptions } = await import('@/lib/foodDb');
+    const o = groupOptions([
+      { id: 'a:x', name: 'Beef Products', sourceId: 'usda-fdc-foundation' },
+      { id: 'b:x', name: 'Beef Products', sourceId: 'usda-fdc-sr-legacy' },
+      { id: 'a:y', name: 'Fruits', sourceId: 'usda-fdc-foundation' },
+    ]);
+    expect(o.map((x) => x.label)).toEqual(['Beef Products · Foundation', 'Beef Products · SR Legacy', 'Fruits']);
+  });
+});

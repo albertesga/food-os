@@ -179,6 +179,21 @@ fn upsert(targets: &mut Vec<GenTarget>, metric: TargetMetric, value: f64, level:
     }
 }
 
+/// Métricas que la propia acción persigue (su dato es imprescindible).
+fn action_metrics(action: &OptimizeAction) -> Vec<TargetMetric> {
+    match action {
+        OptimizeAction::AddFiber => vec![TargetMetric::FiberG],
+        OptimizeAction::IncreaseProtein => vec![TargetMetric::ProteinG],
+        OptimizeAction::ReduceEnergy => vec![TargetMetric::EnergyKcal],
+        OptimizeAction::SetMacros { .. } => vec![
+            TargetMetric::ProteinG,
+            TargetMetric::CarbohydrateG,
+            TargetMetric::FatG,
+        ],
+        _ => vec![],
+    }
+}
+
 /// `foods`: candidato de cada alimento del borrador, del sustituto y de los extra.
 pub fn optimize(
     req: &OptimizeRequest,
@@ -399,6 +414,39 @@ pub fn optimize(
         });
         item_food.push(food_id);
         previous.push(prev);
+    }
+    // Un objetivo que no es obligatorio ni el de la acción y al que le falta el dato en algún
+    // ingrediente no se puede evaluar: se deja fuera (avisando) en vez de bloquear toda la
+    // optimización. Nunca se cuenta el dato ausente como 0.
+    let action_metrics = action_metrics(&req.action);
+    let mut dropped: Vec<TargetMetric> = vec![];
+    for t in &problem.targets {
+        if t.level != Level::Hard && !action_metrics.contains(&t.metric) {
+            let names: Vec<String> = unreliable
+                .iter()
+                .filter(|c| c.metric == Some(t.metric))
+                .filter_map(|c| c.food_id.as_ref())
+                .filter_map(|id| foods.get(id).map(|c| format!("«{}»", c.food.name)))
+                .collect();
+            if !names.is_empty() {
+                dropped.push(t.metric);
+                notes.push(format!(
+                    "No se ha tenido en cuenta {} (preferencia): {} sin dato.",
+                    metric_es(t.metric).to_lowercase(),
+                    names.join(", ")
+                ));
+            }
+        }
+    }
+    if !dropped.is_empty() {
+        problem.targets.retain(|t| !dropped.contains(&t.metric));
+        unreliable.retain(|c| !c.metric.is_some_and(|m| dropped.contains(&m)));
+        if problem.targets.is_empty() {
+            return Err(AppError::validation(
+                "targets",
+                "Ningún objetivo de la comida tiene datos en todos sus ingredientes.",
+            ));
+        }
     }
     if !unreliable.is_empty() {
         return Ok(OptimizationPreview {

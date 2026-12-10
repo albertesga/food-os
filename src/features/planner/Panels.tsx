@@ -89,7 +89,7 @@ function Summary({ data, from }: { data: WeekSummary; from: string }) {
           <tbody>
             {data.days.map((d) => (
               <tr key={d.date} className="border-t border-line/60">
-                <td className="capitalize">{dayLabel(d.date)}</td>
+                <td className="first-letter:uppercase">{dayLabel(d.date)}</td>
                 {[0, 1, 2, 3, 4].map((k) => (
                   <td key={k} className="text-right">{d.rows[k].planned.value == null ? 's/d' : fmt(d.rows[k].planned.value, 0)}{d.rows[k].partial && '*'}</td>
                 ))}

@@ -313,6 +313,14 @@ pub(crate) fn create_meal_in_tx(
 }
 
 pub fn save_meal(conn: &mut Connection, input: SaveMealInput) -> AppResult<MealDetail> {
+    let tx = conn.transaction()?;
+    let id = write_meal(&tx, input)?;
+    tx.commit()?;
+    after_meal_saved(conn, id)
+}
+
+/// Valida y escribe la comida (y su versión) dentro de la transacción del llamador.
+pub(crate) fn write_meal(tx: &rusqlite::Transaction, input: SaveMealInput) -> AppResult<i64> {
     let name = clean_name(&input.name)?;
     let notes = clean_text("notes", input.notes)?;
     let instructions = clean_text("instructions", input.instructions)?;
@@ -326,12 +334,11 @@ pub fn save_meal(conn: &mut Connection, input: SaveMealInput) -> AppResult<MealD
         .iter()
         .map(|i| i.food_id.as_str())
         .collect();
-    super::preferences_repo::ensure_allowed(conn, &ids)?;
-    let at = now(conn)?;
-    let tx = conn.transaction()?;
+    super::preferences_repo::ensure_allowed(tx, &ids)?;
+    let at = now(tx)?;
     let id = match input.meal_id {
         Some(id) => {
-            require_meal(&tx, id)?;
+            require_meal(tx, id)?;
             tx.execute(
                 "UPDATE meal SET name = ?2, notes = ?3, instructions = ?4, updated_at = ?5 WHERE id = ?1",
                 params![id, name, notes, instructions, at],
@@ -346,9 +353,13 @@ pub fn save_meal(conn: &mut Connection, input: SaveMealInput) -> AppResult<MealD
             tx.last_insert_rowid()
         }
     };
-    insert_version(&tx, id, &input.draft, &at)?;
-    write_tags(&tx, id, &tags)?;
-    tx.commit()?;
+    insert_version(tx, id, &input.draft, &at)?;
+    write_tags(tx, id, &tags)?;
+    Ok(id)
+}
+
+/// Tras confirmar el guardado: aprendizaje (secundario) y ficha.
+pub(crate) fn after_meal_saved(conn: &mut Connection, id: i64) -> AppResult<MealDetail> {
     // El aprendizaje es secundario: un fallo aquí no debe hacer parecer fallido un guardado ya hecho.
     let _ = super::preferences_repo::record_meal_event(conn, EventKind::MealSaved, id);
     get_meal(conn, id, None)

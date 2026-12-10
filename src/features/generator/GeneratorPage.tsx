@@ -7,7 +7,7 @@ import { Ban, Loader2, Lock, Send, Sparkles, Star, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Notice } from '@/components/ui/notice';
 import type { CulinaryRole } from '@/lib/engine';
-import { errorMessage } from '@/lib/ipc';
+import { api, errorMessage, qk } from '@/lib/ipc';
 import { genApi, LEVELS, MODES, type GenerationRequest, type GenerationResult, type Level, type Mode, type Solution, type Weights } from '@/lib/generator';
 import { DEVIATION, METRICS, PLATE_FORMATS, ROLES, ROLE_ORDER, type PlateFormat, type TargetMetric } from '@/lib/meals';
 import { pk, prefApi } from '@/lib/preferences';
@@ -42,11 +42,37 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
   );
 }
 
+const PLAN_FIELD: Record<TargetMetric, 'energyKcal' | 'proteinG' | 'carbsG' | 'fatG' | 'fiberG' | 'vegetablesG' | 'fruitG'> = {
+  energy_kcal: 'energyKcal', protein_g: 'proteinG', carbohydrate_g: 'carbsG', fat_g: 'fatG', fiber_g: 'fiberG', vegetables_g: 'vegetablesG', fruit_g: 'fruitG',
+};
+
 function TargetsSection() {
   const g = useGenerator();
   const builderTargets = useBuilder((s) => s.targets);
+  const state = useQuery({ queryKey: qk.state, queryFn: api.getState });
+  const plan = (state.data?.mealPlan?.meals ?? []).filter((m) => (m.targets.energyKcal ?? 0) > 0);
   return (
     <Section title="Objetivos por ración" hint="Obligatorio = el optimizador lo exige dentro del margen. Preferido y opcional se acercan según su peso. Son tus objetivos, no una pauta de FOOD OS.">
+      {plan.length > 0 && (
+        <label className="mb-2 flex items-center gap-2 text-xs text-muted">
+          Cargar de tu plan
+          <select
+            className="h-8 flex-1 rounded-lg border border-line bg-card px-2 text-sm text-ink"
+            value=""
+            onChange={(e) => {
+              const m = plan[Number(e.target.value)];
+              if (!m) return;
+              g.setTargets(ALL.flatMap((metric) => {
+                const v = m.targets[PLAN_FIELD[metric]];
+                return v != null && v > 0 ? [{ metric, value: Math.round(v), level: g.targets.find((t) => t.metric === metric)?.level ?? 'preferred' }] : [];
+              }));
+            }}
+          >
+            <option value="">Elegir comida…</option>
+            {plan.map((m, k) => <option key={k} value={k}>{m.name}</option>)}
+          </select>
+        </label>
+      )}
       {builderTargets.length > 0 && (
         <Button size="sm" variant="ghost" className="mb-2" onClick={() => g.setTargets(builderTargets.map((t) => ({ metric: t.metric, value: t.value, level: t.priority === 'mandatory' ? 'hard' : 'preferred' })))}>
           Usar los objetivos del constructor

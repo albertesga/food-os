@@ -128,9 +128,9 @@ function Builder() {
               Ilustración orientativa generada con tus ingredientes: el tamaño sigue el peso comestible y no representa % de superficie. Los % están en el panel de composición.
             </p>
           </div>
-          <div className="flex items-center justify-between px-6 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-6 pt-4">
             <h2 className="text-sm font-semibold">Ingredientes <span className="font-normal text-muted">({s.items.length})</span></h2>
-            <div className="flex items-center gap-2 text-xs text-muted">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
               Raciones
               <button type="button" aria-label="Menos raciones" className="flex size-7 items-center justify-center rounded-full border border-line" onClick={() => s.setServings(Math.max(1, s.servings - 1))}><Minus className="size-3.5" /></button>
               <span className="w-5 text-center text-sm font-semibold tabular-nums text-ink" aria-label="Raciones">{s.servings}</span>

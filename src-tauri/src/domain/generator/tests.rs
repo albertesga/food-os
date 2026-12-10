@@ -647,3 +647,48 @@ fn optimizar_sin_objetivos_pide_objetivos() {
     );
     assert!(r.is_err());
 }
+
+#[test]
+fn objetivo_preferido_sin_dato_se_omite_con_aviso() {
+    let mut index = index_of(&all());
+    // La proteína sintética pierde el dato de fibra (como muchas carnes de USDA Foundation).
+    index
+        .get_mut("syn-prot-a")
+        .unwrap()
+        .food
+        .nutrients
+        .retain(|n| n.code != "fiber");
+    let target = |metric, value, priority| MealTarget {
+        metric,
+        value,
+        priority,
+    };
+    let run = |targets: Vec<MealTarget>| {
+        optimize(
+            &OptimizeRequest {
+                draft: meal(targets),
+                action: OptimizeAction::Rebalance,
+                value: None,
+                extra_food_ids: vec![],
+            },
+            &index,
+            &MicroLpSolver,
+        )
+        .unwrap()
+    };
+    let p = run(vec![
+        target(TargetMetric::EnergyKcal, 600.0, TargetPriority::Preference),
+        target(TargetMetric::FiberG, 8.0, TargetPriority::Preference),
+    ]);
+    assert!(
+        matches!(p.status, GenStatus::Optimal | GenStatus::Feasible),
+        "{p:?}"
+    );
+    assert!(p.notes.iter().any(|n| n.contains("fibra")), "{:?}", p.notes);
+    // Obligatorio: sigue sin poder optimizarse de forma fiable.
+    let p = run(vec![
+        target(TargetMetric::EnergyKcal, 600.0, TargetPriority::Preference),
+        target(TargetMetric::FiberG, 8.0, TargetPriority::Mandatory),
+    ]);
+    assert_eq!(p.status, GenStatus::Unreliable);
+}

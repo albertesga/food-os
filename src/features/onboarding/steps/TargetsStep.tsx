@@ -76,7 +76,7 @@ export function TargetsStep({ initial, next, back, editing }: StepProps & { init
           <span className="rounded-full bg-brand-soft px-2.5 py-1 text-xs text-brand">{method === 'estimated' ? 'Desde estimación' : 'Valores propios'}</span>
         </div>
         <NumberSlider id="energy" label="Energía diaria" unit="kcal" min={500} max={6000} step={10} value={v.energyKcal} onChange={set('energyKcal')} />
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-5">
           <NumberSlider id="protein" label="Proteína" unit="g" min={0} max={300} value={v.proteinG} onChange={set('proteinG')} optional />
           <NumberSlider id="carbs" label="Hidratos de carbono" unit="g" min={0} max={600} value={v.carbsG} onChange={set('carbsG')} optional />
           <NumberSlider id="fat" label="Grasa" unit="g" min={0} max={250} value={v.fatG} onChange={set('fatG')} optional />
@@ -88,7 +88,7 @@ export function TargetsStep({ initial, next, back, editing }: StepProps & { init
 
       <Card className="flex flex-col gap-5">
         <CardTitle>Fibra, verdura y fruta</CardTitle>
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-5">
           <NumberSlider id="fiber" label="Fibra" unit="g" min={0} max={80} value={v.fiberG} onChange={set('fiberG')} optional hint="EFSA: 25 g/día es adecuado en adultos." />
           <NumberSlider id="vegetables" label="Verdura" unit="g" min={0} max={1000} step={10} value={v.vegetablesG} onChange={set('vegetablesG')} optional />
           <NumberSlider id="fruit" label="Fruta" unit="g" min={0} max={1000} step={10} value={v.fruitG} onChange={set('fruitG')} optional />
