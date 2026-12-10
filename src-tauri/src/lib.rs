@@ -154,6 +154,19 @@ pub fn run() {
             commands::apply_plan_template,
             commands::preview_week_plan,
             commands::apply_week_preview,
+            commands::get_tracking_day,
+            commands::get_log_draft,
+            commands::log_intake,
+            commands::correct_intake,
+            commands::void_intake,
+            commands::add_intake_note,
+            commands::get_nutrition_analytics,
+            commands::get_plan_vs_actual,
+            commands::add_body_measurement,
+            commands::void_body_measurement,
+            commands::list_body_measurements,
+            commands::set_whole_grain,
+            commands::list_whole_grain,
         ])
         .run(tauri::generate_context!())
         .expect("error al iniciar FOOD OS");

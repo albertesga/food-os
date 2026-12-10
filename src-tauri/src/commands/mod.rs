@@ -10,6 +10,7 @@ pub mod planner;
 pub mod preferences;
 pub mod prep;
 pub mod shopping;
+pub mod tracking;
 
 pub use engine::*;
 pub use food_db::*;
@@ -19,6 +20,7 @@ pub use planner::*;
 pub use preferences::*;
 pub use prep::*;
 pub use shopping::*;
+pub use tracking::*;
 
 use rusqlite::Connection;
 use std::sync::{Mutex, MutexGuard};

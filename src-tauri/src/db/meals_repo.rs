@@ -326,7 +326,7 @@ pub fn save_meal(conn: &mut Connection, input: SaveMealInput) -> AppResult<MealD
     get_meal(conn, id, None)
 }
 
-fn load_draft(conn: &Connection, vid: i64) -> AppResult<(MealDraft, String)> {
+pub(crate) fn load_draft(conn: &Connection, vid: i64) -> AppResult<(MealDraft, String)> {
     let (format, servings, margin, json): (String, f64, f64, String) = conn.query_row(
         "SELECT plate_format, servings, target_margin_pct, engine_result_json FROM meal_version WHERE id = ?1",
         [vid],

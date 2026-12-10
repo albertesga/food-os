@@ -10,6 +10,7 @@ pub mod repo;
 pub mod shopping_repo;
 #[cfg(test)]
 pub(crate) mod test_support;
+pub mod tracking_repo;
 
 use rusqlite::Connection;
 use std::path::Path;
@@ -45,6 +46,10 @@ const MIGRATIONS: &[(&str, &str)] = &[
     (
         "0007_shopping_meal_prep",
         include_str!("../../migrations/0007_shopping_meal_prep.sql"),
+    ),
+    (
+        "0008_nutrition_tracking",
+        include_str!("../../migrations/0008_nutrition_tracking.sql"),
     ),
 ];
 
