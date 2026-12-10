@@ -1,0 +1,48 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  specs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install -g @fission-ai/openspec@latest
+      - run: OPENSPEC_TELEMETRY=0 openspec validate --all --strict --no-interactive || [ -z "$(ls openspec/changes | grep -v archive)$(ls openspec/specs | grep -v .gitkeep)" ]
+      - name: Hooks parse
+        run: for f in .claude/hooks/*.mjs; do node --check "$f"; done
+
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      has_app: ${{ steps.d.outputs.has_app }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: d
+        run: echo "has_app=$([ -f src-tauri/Cargo.toml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+  app:
+    needs: detect
+    if: needs.detect.outputs.has_app == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { components: "rustfmt, clippy" }
+      - name: Linux deps (Tauri 2) — ver https://v2.tauri.app/start/prerequisites/
+        if: startsWith(matrix.os, 'ubuntu')
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+      - run: npm ci
+        if: ${{ hashFiles('package-lock.json') != '' }}
+      - run: bash scripts/check.sh
+        shell: bash
