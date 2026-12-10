@@ -23,5 +23,5 @@
 - [x] 5.3 Tests Vitest + mockIPC
 
 ## 6. Verificación
-- [ ] 6.1 Revisión con `tauri-security-reviewer` (export a fichero)
-- [ ] 6.2 Verificar con scripts/check.sh en verde
+- [x] 6.1 Revisión con `tauri-security-reviewer` (export a fichero)
+- [x] 6.2 Verificar con scripts/check.sh en verde

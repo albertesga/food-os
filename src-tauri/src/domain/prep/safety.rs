@@ -116,7 +116,13 @@ mod tests {
 
     #[test]
     fn arroz_y_legumbres_sin_plazo_universal() {
-        for c in ["cereals_grains", "legumes", "vegetables", "sauces_condiments", "fish_seafood"] {
+        for c in [
+            "cereals_grains",
+            "legumes",
+            "vegetables",
+            "sauces_condiments",
+            "fish_seafood",
+        ] {
             let e = guidance_for(Some(c), PrepMethod::Boiled).unwrap();
             assert!(e.fridge.is_none() && e.freezer.is_none(), "{c}");
         }

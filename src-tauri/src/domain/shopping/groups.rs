@@ -103,7 +103,11 @@ pub fn from_source_group(g: &str) -> Option<ShoppingGroup> {
 pub fn group_for(f: &FoodInfo) -> ShoppingGroup {
     f.group_override
         .or_else(|| f.category.as_deref().and_then(from_catalog_category))
-        .or_else(|| f.concept_category.as_deref().and_then(from_catalog_category))
+        .or_else(|| {
+            f.concept_category
+                .as_deref()
+                .and_then(from_catalog_category)
+        })
         .or_else(|| f.source_group.as_deref().and_then(from_source_group))
         .unwrap_or(ShoppingGroup::Other)
 }

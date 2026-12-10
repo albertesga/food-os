@@ -161,14 +161,16 @@ mod tests {
             purchase_use(&f, &ing_raw("c", 100.0), origin(1, 1.0)),
         ];
         let p = kg(10.0);
-        let s = uses_cost(
-            [("a", &us[0]), ("b", &us[1]), ("c", &us[2])],
-            |id| (id != "c").then_some(&p),
-        );
+        let s = uses_cost([("a", &us[0]), ("b", &us[1]), ("c", &us[2])], |id| {
+            (id != "c").then_some(&p)
+        });
         assert_eq!((s.priced, s.total), (2, 3));
         assert!(s.partial());
         assert!((s.value - 2.0).abs() < 1e-9);
-        assert_eq!(compare_metrics(&s, 1.0, Some(500.0), Some(30.0)), (None, None, None));
+        assert_eq!(
+            compare_metrics(&s, 1.0, Some(500.0), Some(30.0)),
+            (None, None, None)
+        );
     }
 
     #[test]

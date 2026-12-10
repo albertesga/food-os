@@ -44,7 +44,11 @@ pub fn aggregate(uses: Vec<(&FoodInfo, PurchaseUse)>) -> Vec<ShoppingLine> {
     }
     let mut out: Vec<ShoppingLine> = map.into_values().collect();
     out.sort_by(|a, b| {
-        (a.group, a.label.to_lowercase(), a.measure).cmp(&(b.group, b.label.to_lowercase(), b.measure))
+        (a.group, a.label.to_lowercase(), a.measure).cmp(&(
+            b.group,
+            b.label.to_lowercase(),
+            b.measure,
+        ))
     });
     out
 }
@@ -109,10 +113,26 @@ mod tests {
         pollo.category = Some("meat_poultry".into());
         let arroz = info("arroz", "Arroz");
         let uses = vec![
-            (&pollo, purchase_use(&pollo, &ing_raw("pollo", 150.0), origin(1, 1.0))),
-            (&pollo, purchase_use(&pollo, &ing_raw("pollo", 180.0), origin(2, 1.0))),
-            (&pollo, purchase_use(&pollo, &ing_raw("pollo", 120.0), origin(3, 1.0))),
-            (&arroz, purchase_use(&arroz, &ing_cooked_from_raw("arroz", 200.0, 250.0), origin(1, 1.0))),
+            (
+                &pollo,
+                purchase_use(&pollo, &ing_raw("pollo", 150.0), origin(1, 1.0)),
+            ),
+            (
+                &pollo,
+                purchase_use(&pollo, &ing_raw("pollo", 180.0), origin(2, 1.0)),
+            ),
+            (
+                &pollo,
+                purchase_use(&pollo, &ing_raw("pollo", 120.0), origin(3, 1.0)),
+            ),
+            (
+                &arroz,
+                purchase_use(
+                    &arroz,
+                    &ing_cooked_from_raw("arroz", 200.0, 250.0),
+                    origin(1, 1.0),
+                ),
+            ),
         ];
         let lines = aggregate(uses);
         assert_eq!(lines.len(), 2);
@@ -134,7 +154,10 @@ mod tests {
             origin: "x".into(),
         };
         let lines = aggregate(vec![
-            (&f, purchase_use(&f, &ing_in_record_state(&f, 150.0), origin(1, 1.0))),
+            (
+                &f,
+                purchase_use(&f, &ing_in_record_state(&f, 150.0), origin(1, 1.0)),
+            ),
             (&f, purchase_use(&f, &raw, origin(2, 1.0))),
         ]);
         assert_eq!(lines.len(), 2);
@@ -144,12 +167,27 @@ mod tests {
 
     #[test]
     fn despensa_descuenta_y_no_baja_de_cero() {
-        let r = remaining(Some(450.0), Measure::RawEdible, PantryStock::Quantity(200.0), None);
+        let r = remaining(
+            Some(450.0),
+            Measure::RawEdible,
+            PantryStock::Quantity(200.0),
+            None,
+        );
         assert_eq!(r.to_buy, Some(250.0));
         assert_eq!(r.from_pantry, 200.0);
-        let r = remaining(Some(450.0), Measure::RawEdible, PantryStock::Quantity(200.0), Some(300.0));
+        let r = remaining(
+            Some(450.0),
+            Measure::RawEdible,
+            PantryStock::Quantity(200.0),
+            Some(300.0),
+        );
         assert_eq!(r.to_buy, Some(0.0));
-        let r = remaining(Some(100.0), Measure::RawEdible, PantryStock::Quantity(500.0), None);
+        let r = remaining(
+            Some(100.0),
+            Measure::RawEdible,
+            PantryStock::Quantity(500.0),
+            None,
+        );
         assert_eq!((r.to_buy, r.from_pantry), (Some(0.0), 100.0));
     }
 
@@ -158,7 +196,12 @@ mod tests {
         let r = remaining(Some(450.0), Measure::RawEdible, PantryStock::Unknown, None);
         assert_eq!(r.to_buy, Some(450.0));
         assert!(r.pantry_not_applied);
-        let r = remaining(Some(450.0), Measure::CookedEdible, PantryStock::Quantity(500.0), None);
+        let r = remaining(
+            Some(450.0),
+            Measure::CookedEdible,
+            PantryStock::Quantity(500.0),
+            None,
+        );
         assert_eq!(r.to_buy, Some(450.0));
         assert!(r.pantry_not_applied);
     }

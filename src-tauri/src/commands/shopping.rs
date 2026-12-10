@@ -146,7 +146,13 @@ pub async fn export_shopping_list(
     let stem: String = data
         .name
         .chars()
-        .map(|c| if c.is_alphanumeric() || c == '-' || c == ' ' { c } else { '_' })
+        .map(|c| {
+            if c.is_alphanumeric() || c == '-' || c == ' ' {
+                c
+            } else {
+                '_'
+            }
+        })
         .collect::<String>()
         .trim()
         .chars()
@@ -156,7 +162,10 @@ pub async fn export_shopping_list(
         .dialog()
         .file()
         .set_title("Exportar lista de la compra")
-        .set_file_name(format!("{}.{ext}", if stem.is_empty() { "lista" } else { &stem }))
+        .set_file_name(format!(
+            "{}.{ext}",
+            if stem.is_empty() { "lista" } else { &stem }
+        ))
         .add_filter(if ext == "csv" { "CSV" } else { "Markdown" }, &[ext])
         .blocking_save_file()
     else {

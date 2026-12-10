@@ -116,15 +116,21 @@ pub fn record_batch(conn: &mut Connection, b: BatchInput) -> AppResult<i64> {
     }
     if let Some(g) = &b.guidance_id {
         if guide().entry(g).is_none() {
-            return Err(AppError::validation("guidanceId", "Ficha de conservación desconocida."));
+            return Err(AppError::validation(
+                "guidanceId",
+                "Ficha de conservación desconocida.",
+            ));
         }
     }
     if b.meals.len() > 50 {
         return Err(AppError::validation("meals", "Máximo 50 comidas destino."));
     }
     if let Some(f) = &b.food_id {
-        let ok: bool =
-            conn.query_row("SELECT EXISTS (SELECT 1 FROM food WHERE id = ?1)", [f], |r| r.get(0))?;
+        let ok: bool = conn.query_row(
+            "SELECT EXISTS (SELECT 1 FROM food WHERE id = ?1)",
+            [f],
+            |r| r.get(0),
+        )?;
         if !ok {
             return Err(AppError::validation("foodId", "Alimento no encontrado."));
         }
@@ -150,8 +156,22 @@ pub fn record_batch(conn: &mut Connection, b: BatchInput) -> AppResult<i64> {
     )?;
     let id = tx.last_insert_rowid();
     for m in b.meals {
-        let label = clean(Some(m.label), 160)
-            .ok_or_else(|| AppError::validation("meals", "Cada comida destino necesita un nombre."))?;
+        let label = clean(Some(m.label), 160).ok_or_else(|| {
+            AppError::validation("meals", "Cada comida destino necesita un nombre.")
+        })?;
+        if let Some(eid) = m.plan_entry_id {
+            let ok: bool = tx.query_row(
+                "SELECT EXISTS (SELECT 1 FROM plan_entry WHERE id = ?1)",
+                [eid],
+                |r| r.get(0),
+            )?;
+            if !ok {
+                return Err(AppError::validation(
+                    "meals",
+                    "Entrada del plan no encontrada.",
+                ));
+            }
+        }
         if let Some(mid) = m.meal_id {
             let ok: bool = tx.query_row(
                 "SELECT EXISTS (SELECT 1 FROM meal WHERE id = ?1)",
@@ -367,14 +387,25 @@ mod tests {
         }
         let p = batch_plan(&c, PlanScope::Week { date: MON.into() }).unwrap();
         assert_eq!(p.entries, 3);
-        let boiled = p.groups.iter().find(|g| g.method == PrepMethod::Boiled).unwrap();
+        let boiled = p
+            .groups
+            .iter()
+            .find(|g| g.method == PrepMethod::Boiled)
+            .unwrap();
         let rice = &boiled.tasks[0];
         assert!((rice.cooked_g.unwrap() - 500.0).abs() < 1e-9);
         assert!((rice.raw_g.unwrap() - 200.0).abs() < 1e-9);
         assert_eq!(rice.guidance_id.as_deref(), Some("cooked-rice-starch"));
-        let sauce = p.groups.iter().find(|g| g.method == PrepMethod::Sauce).unwrap();
+        let sauce = p
+            .groups
+            .iter()
+            .find(|g| g.method == PrepMethod::Sauce)
+            .unwrap();
         assert!((sauce.tasks[0].cooked_g.unwrap() - 90.0).abs() < 1e-9);
-        assert!(p.groups.iter().all(|g| g.tasks.iter().all(|t| t.food_id != BROCOLI)));
+        assert!(p
+            .groups
+            .iter()
+            .all(|g| g.tasks.iter().all(|t| t.food_id != BROCOLI)));
 
         let id = record_batch(
             &mut c,
@@ -401,7 +432,9 @@ mod tests {
         .unwrap();
         let b = &list_batches(&c, false).unwrap()[0];
         assert_eq!((b.id, b.expires_on.clone(), b.meals.len()), (id, None, 3));
-        assert!(c.execute("UPDATE prep_batch SET quantity_g = 1", []).is_err());
+        assert!(c
+            .execute("UPDATE prep_batch SET quantity_g = 1", [])
+            .is_err());
         assert!(c.execute("DELETE FROM prep_batch_meal", []).is_err());
         add_event(&c, id, BatchEventKind::Discarded, None).unwrap();
         assert!(add_event(&c, id, BatchEventKind::Consumed, None).is_err());
@@ -435,5 +468,13 @@ mod tests {
         b.expires_on = None;
         b.quantity_g = 0.0;
         assert!(record_batch(&mut c, b).is_err());
+        let mut b = base();
+        b.expires_on = None;
+        b.meals = vec![BatchMealRef {
+            plan_entry_id: Some(999),
+            meal_id: None,
+            label: "x".into(),
+        }];
+        assert!(record_batch(&mut c, b).is_err(), "entrada inexistente");
     }
 }

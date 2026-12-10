@@ -185,7 +185,10 @@ pub fn plan_batches(items: Vec<(&FoodInfo, PrepMethod, BatchUse)>) -> Vec<Method
             .or_insert_with(|| BatchTask {
                 key,
                 food_id: food.id.clone(),
-                label: food.concept_name.clone().unwrap_or_else(|| food.name.clone()),
+                label: food
+                    .concept_name
+                    .clone()
+                    .unwrap_or_else(|| food.name.clone()),
                 category: food.effective_category().map(Into::into),
                 method,
                 cooked_g: None,
@@ -210,8 +213,8 @@ pub fn plan_batches(items: Vec<(&FoodInfo, PrepMethod, BatchUse)>) -> Vec<Method
         };
         (t.cooked_g, t.cooked_partial) = sum(|u| u.cooked_g);
         (t.raw_g, t.raw_partial) = sum(|u| u.raw_g);
-        t.guidance_id = super::safety::guidance_for(t.category.as_deref(), t.method)
-            .map(|g| g.id.clone());
+        t.guidance_id =
+            super::safety::guidance_for(t.category.as_deref(), t.method).map(|g| g.id.clone());
         let g = groups.entry(t.method).or_insert_with(|| MethodGroup {
             method: t.method,
             tasks: vec![],
@@ -227,8 +230,16 @@ pub fn plan_batches(items: Vec<(&FoodInfo, PrepMethod, BatchUse)>) -> Vec<Method
     let mut out: Vec<MethodGroup> = groups.into_values().collect();
     for g in &mut out {
         g.tasks.sort_by(|a, b| {
-            let ka = (a.minutes.is_none(), std::cmp::Reverse(a.minutes), a.label.to_lowercase());
-            let kb = (b.minutes.is_none(), std::cmp::Reverse(b.minutes), b.label.to_lowercase());
+            let ka = (
+                a.minutes.is_none(),
+                std::cmp::Reverse(a.minutes),
+                a.label.to_lowercase(),
+            );
+            let kb = (
+                b.minutes.is_none(),
+                std::cmp::Reverse(b.minutes),
+                b.label.to_lowercase(),
+            );
             ka.cmp(&kb)
         });
     }
@@ -248,9 +259,12 @@ mod tests {
         let items: Vec<_> = [(1, 150.0), (2, 200.0), (3, 150.0)]
             .into_iter()
             .map(|(e, g)| {
-                let (m, u) =
-                    batch_use(&arroz, &ing_cooked_from_raw("arroz", g, 250.0), origin(e, 1.0))
-                        .unwrap();
+                let (m, u) = batch_use(
+                    &arroz,
+                    &ing_cooked_from_raw("arroz", g, 250.0),
+                    origin(e, 1.0),
+                )
+                .unwrap();
                 (&arroz, m, u)
             })
             .collect();

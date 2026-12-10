@@ -30,14 +30,26 @@ pub const MAX_ITEMS_PER_LIST: i64 = 1000;
 // ── Alcance y entradas ──────────────────────────────────────────────────────
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", rename_all_fields = "camelCase", tag = "kind")]
+#[serde(
+    rename_all = "snake_case",
+    rename_all_fields = "camelCase",
+    tag = "kind"
+)]
 pub enum PlanScope {
-    Day { date: String },
+    Day {
+        date: String,
+    },
     /// Semana lunes–domingo que contiene `date`.
-    Week { date: String },
-    Entries { ids: Vec<i64> },
+    Week {
+        date: String,
+    },
+    Entries {
+        ids: Vec<i64>,
+    },
     /// Desde `from` (hoy si falta) durante 12 semanas.
-    Plan { from: Option<String> },
+    Plan {
+        from: Option<String>,
+    },
 }
 
 impl PlanScope {
@@ -260,26 +272,32 @@ pub fn compute_lines(
 ) -> AppResult<(Vec<ShoppingLine>, InfoCache)> {
     let mut cache = InfoCache::default();
     let uses = entry_uses(conn, entries, &mut cache)?;
-    let lines = aggregate(
-        uses.into_iter()
-            .map(|(id, u)| (&cache.0[&id], u))
-            .collect(),
-    );
+    let lines = aggregate(uses.into_iter().map(|(id, u)| (&cache.0[&id], u)).collect());
     Ok((lines, cache))
 }
 
 // ── Precios ─────────────────────────────────────────────────────────────────
 
 pub fn currency(conn: &Connection) -> AppResult<String> {
-    Ok(conn.query_row("SELECT currency FROM shopping_settings WHERE id = 1", [], |r| r.get(0))?)
+    Ok(conn.query_row(
+        "SELECT currency FROM shopping_settings WHERE id = 1",
+        [],
+        |r| r.get(0),
+    )?)
 }
 
 pub fn set_currency(conn: &Connection, c: &str) -> AppResult<String> {
     let c = c.trim();
     if c.is_empty() || c.chars().count() > 8 {
-        return Err(AppError::validation("currency", "La moneda debe tener entre 1 y 8 caracteres."));
+        return Err(AppError::validation(
+            "currency",
+            "La moneda debe tener entre 1 y 8 caracteres.",
+        ));
     }
-    conn.execute("UPDATE shopping_settings SET currency = ?1 WHERE id = 1", [c])?;
+    conn.execute(
+        "UPDATE shopping_settings SET currency = ?1 WHERE id = 1",
+        [c],
+    )?;
     Ok(c.to_string())
 }
 
@@ -294,7 +312,11 @@ pub fn current_price(conn: &Connection, food_id: &str) -> AppResult<Option<Price
             let per: String = r.get(1)?;
             Ok(Price {
                 value: r.get(0)?,
-                per: if per == "l" { PricePer::L } else { PricePer::Kg },
+                per: if per == "l" {
+                    PricePer::L
+                } else {
+                    PricePer::Kg
+                },
                 currency: r.get(2)?,
                 source: PriceSource::PriceHistory,
                 source_note: r.get(3)?,
@@ -349,9 +371,11 @@ pub struct PriceRow {
 }
 
 fn food_exists(conn: &Connection, id: &str) -> AppResult<()> {
-    let ok: bool = conn.query_row("SELECT EXISTS (SELECT 1 FROM food WHERE id = ?1)", [id], |r| {
-        r.get(0)
-    })?;
+    let ok: bool = conn.query_row(
+        "SELECT EXISTS (SELECT 1 FROM food WHERE id = ?1)",
+        [id],
+        |r| r.get(0),
+    )?;
     if ok {
         Ok(())
     } else {
@@ -367,7 +391,10 @@ fn clean(s: Option<String>, max: usize) -> Option<String> {
 pub fn add_price(conn: &Connection, p: PriceInput) -> AppResult<i64> {
     food_exists(conn, &p.food_id)?;
     if !p.price.is_finite() || p.price <= 0.0 || p.price > 100_000.0 {
-        return Err(AppError::validation("price", "El precio debe ser mayor que 0 y como máximo 100 000."));
+        return Err(AppError::validation(
+            "price",
+            "El precio debe ser mayor que 0 y como máximo 100 000.",
+        ));
     }
     let date = match p.recorded_on {
         Some(d) => {
@@ -408,7 +435,11 @@ pub fn list_prices(conn: &Connection, food_id: Option<&str>) -> AppResult<Vec<Pr
                 id: r.get(0)?,
                 food_id: r.get(1)?,
                 price: r.get(2)?,
-                per: if per == "l" { PricePer::L } else { PricePer::Kg },
+                per: if per == "l" {
+                    PricePer::L
+                } else {
+                    PricePer::Kg
+                },
                 currency: r.get(4)?,
                 source_note: r.get(5)?,
                 recorded_on: r.get(6)?,
@@ -444,7 +475,10 @@ pub struct FoodShoppingPref {
 pub fn set_food_pref(conn: &Connection, p: FoodShoppingPref) -> AppResult<()> {
     food_exists(conn, &p.food_id)?;
     if p.group.is_none() && p.preferred_unit.is_none() {
-        conn.execute("DELETE FROM shopping_food_pref WHERE food_id = ?1", [&p.food_id])?;
+        conn.execute(
+            "DELETE FROM shopping_food_pref WHERE food_id = ?1",
+            [&p.food_id],
+        )?;
         return Ok(());
     }
     conn.execute(
@@ -610,7 +644,10 @@ fn insert_plan_lines(
 }
 
 fn insert_sources(conn: &Connection, list_id: i64, entries: &[PlannedEntry]) -> AppResult<()> {
-    conn.execute("DELETE FROM shopping_list_source WHERE list_id = ?1", [list_id])?;
+    conn.execute(
+        "DELETE FROM shopping_list_source WHERE list_id = ?1",
+        [list_id],
+    )?;
     let mut st = conn.prepare_cached(
         "INSERT INTO shopping_list_source (list_id, plan_entry_id, meal_version_id, servings)
          VALUES (?1, ?2, ?3, ?4)",
@@ -959,10 +996,8 @@ pub fn get_list(conn: &Connection, id: i64) -> AppResult<ListView> {
             cost,
         };
         if !item.removed && item.remaining.to_buy.is_some_and(|q| q > 0.0) {
-            v.cost.add(
-                item.cost,
-                item.price.as_ref().map(|p| p.currency.as_str()),
-            );
+            v.cost
+                .add(item.cost, item.price.as_ref().map(|p| p.currency.as_str()));
         }
         v.items.push(item);
     }
@@ -1032,20 +1067,26 @@ pub fn add_manual_item(conn: &Connection, list_id: i64, m: ManualItemInput) -> A
         |r| r.get(0),
     )?;
     if n >= MAX_ITEMS_PER_LIST {
-        return Err(AppError::validation("listId", "La lista tiene demasiados productos."));
+        return Err(AppError::validation(
+            "listId",
+            "La lista tiene demasiados productos.",
+        ));
     }
     let qty = valid_qty("qty", m.qty)?;
     let (label, group, measure) = match &m.food_id {
         Some(fid) => {
             let info = load_food_info(conn, fid)?;
             let measure = match m.measure {
-                Some(x @ (Measure::RawEdible | Measure::AsPurchased | Measure::Ml | Measure::Free)) => x,
+                Some(
+                    x @ (Measure::RawEdible | Measure::AsPurchased | Measure::Ml | Measure::Free),
+                ) => x,
                 _ if info.basis == Basis::Per100ml => Measure::Ml,
                 _ => Measure::AsPurchased,
             };
             (
                 clean(m.label, 120).unwrap_or(info.name.clone()),
-                m.group.unwrap_or_else(|| crate::domain::shopping::group_for(&info)),
+                m.group
+                    .unwrap_or_else(|| crate::domain::shopping::group_for(&info)),
                 measure,
             )
         }
@@ -1147,7 +1188,11 @@ pub fn set_item_status(conn: &mut Connection, item_id: i64, s: StatusInput) -> A
         params![
             item_id,
             s.status.code(),
-            if s.status == ItemStatus::Purchased { amount } else { item.purchased_qty },
+            if s.status == ItemStatus::Purchased {
+                amount
+            } else {
+                item.purchased_qty
+            },
             now(&tx)?
         ],
     )?;
@@ -1169,7 +1214,10 @@ pub fn rename_list(conn: &Connection, id: i64, name: &str) -> AppResult<()> {
     list_exists(conn, id)?;
     let name = clean(Some(name.to_string()), 80)
         .ok_or_else(|| AppError::validation("name", "Escribe un nombre."))?;
-    conn.execute("UPDATE shopping_list SET name = ?2 WHERE id = ?1", params![id, name])?;
+    conn.execute(
+        "UPDATE shopping_list SET name = ?2 WHERE id = ?1",
+        params![id, name],
+    )?;
     touch(conn, id)
 }
 
@@ -1181,17 +1229,27 @@ pub fn set_list_flags(
 ) -> AppResult<()> {
     list_exists(conn, id)?;
     if let Some(f) = favorite {
-        conn.execute("UPDATE shopping_list SET favorite = ?2 WHERE id = ?1", params![id, f])?;
+        conn.execute(
+            "UPDATE shopping_list SET favorite = ?2 WHERE id = ?1",
+            params![id, f],
+        )?;
     }
     if let Some(a) = archived {
-        conn.execute("UPDATE shopping_list SET archived = ?2 WHERE id = ?1", params![id, a])?;
+        conn.execute(
+            "UPDATE shopping_list SET archived = ?2 WHERE id = ?1",
+            params![id, a],
+        )?;
     }
     touch(conn, id)
 }
 
 /// Lista nueva a partir de otra (p. ej. una favorita): todas las líneas visibles pasan como manuales
 /// con la cantidad que contaba, sin marcar. La original no cambia.
-pub fn create_from_list(conn: &mut Connection, source_id: i64, name: Option<String>) -> AppResult<i64> {
+pub fn create_from_list(
+    conn: &mut Connection,
+    source_id: i64,
+    name: Option<String>,
+) -> AppResult<i64> {
     let src = get_list(conn, source_id)?;
     let at = now(conn)?;
     let tx = conn.transaction()?;
@@ -1199,7 +1257,8 @@ pub fn create_from_list(conn: &mut Connection, source_id: i64, name: Option<Stri
         "INSERT INTO shopping_list (name, scope, source_list_id, created_at, updated_at)
          VALUES (?1, 'manual', ?2, ?3, ?3)",
         params![
-            clean(name, 80).unwrap_or_else(|| format!("{} (copia)", src.name).chars().take(80).collect()),
+            clean(name, 80)
+                .unwrap_or_else(|| format!("{} (copia)", src.name).chars().take(80).collect()),
             source_id,
             at
         ],
@@ -1299,7 +1358,14 @@ fn refresh_compute(
              WHERE list_id = ?1 AND origin = 'plan' AND food_id IS NOT NULL",
         )?
         .query_map([list_id], |r| {
-            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?))
+            Ok((
+                r.get(0)?,
+                r.get(1)?,
+                r.get(2)?,
+                r.get(3)?,
+                r.get(4)?,
+                r.get(5)?,
+            ))
         })?
         .collect::<Result<_, _>>()?;
     let mut p = RefreshPreview {
@@ -1326,7 +1392,8 @@ fn refresh_compute(
         {
             None => p.added.push(ch(None, None, 0)),
             Some(c) => {
-                let same = c.4.is_some_and(|q| (q - l.qty).abs() < 1e-6) && c.5 as usize == l.uses.len();
+                let same =
+                    c.4.is_some_and(|q| (q - l.qty).abs() < 1e-6) && c.5 as usize == l.uses.len();
                 if !same {
                     p.changed.push(ch(Some(c.0), c.4, c.5 as u32));
                 }
@@ -1528,7 +1595,10 @@ pub fn plan_cost(conn: &Connection, scope: PlanScope) -> AppResult<PlanCost> {
 
 pub fn compare_meals(conn: &Connection, meal_ids: &[i64]) -> AppResult<Vec<MealCostComparison>> {
     if meal_ids.is_empty() || meal_ids.len() > 10 {
-        return Err(AppError::validation("mealIds", "Elige entre 1 y 10 comidas."));
+        return Err(AppError::validation(
+            "mealIds",
+            "Elige entre 1 y 10 comidas.",
+        ));
     }
     let mut cache = InfoCache::default();
     let mut prices = PriceCache::default();
@@ -1603,12 +1673,16 @@ mod tests {
     }
 
     fn plan_snapshot(c: &Connection) -> Vec<(i64, String, i64, f64, String)> {
-        c.prepare("SELECT id, date, meal_version_id, servings, updated_at FROM plan_entry ORDER BY id")
-            .unwrap()
-            .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)))
-            .unwrap()
-            .collect::<Result<_, _>>()
-            .unwrap()
+        c.prepare(
+            "SELECT id, date, meal_version_id, servings, updated_at FROM plan_entry ORDER BY id",
+        )
+        .unwrap()
+        .query_map([], |r| {
+            Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?))
+        })
+        .unwrap()
+        .collect::<Result<_, _>>()
+        .unwrap()
     }
 
     #[test]
@@ -1659,15 +1733,24 @@ mod tests {
         assert_eq!(v.date_from.as_deref(), Some(MON));
         let p = line(&v, POLLO);
         assert_eq!(p.measure, Measure::RawEdible);
-        assert!((p.required_qty.unwrap() - 450.0).abs() < 1e-9, "150 + 180 + 240/2");
+        assert!(
+            (p.required_qty.unwrap() - 450.0).abs() < 1e-9,
+            "150 + 180 + 240/2"
+        );
         assert_eq!(p.uses, 3);
         assert_eq!(p.group, ShoppingGroup::MeatPoultry);
         let a = line(&v, ARROZ);
-        assert!((a.required_qty.unwrap() - 80.0).abs() < 1e-9, "400/2 cocido ÷ 2,5");
+        assert!(
+            (a.required_qty.unwrap() - 80.0).abs() < 1e-9,
+            "400/2 cocido ÷ 2,5"
+        );
         assert_eq!(a.group, ShoppingGroup::Grains);
         let b = line(&v, BROCOLI);
         assert_eq!(b.measure, Measure::AsPurchased);
-        assert!((b.required_qty.unwrap() - 100.0).abs() < 1e-9, "80 g / 80 %");
+        assert!(
+            (b.required_qty.unwrap() - 100.0).abs() < 1e-9,
+            "80 g / 80 %"
+        );
         assert_eq!(b.group, ShoppingGroup::Vegetables, "grupo de la fuente");
     }
 
@@ -1722,7 +1805,11 @@ mod tests {
         )
         .unwrap();
         let stock: f64 = c
-            .query_row("SELECT quantity_g FROM pantry_item WHERE food_id = ?1", [POLLO], |r| r.get(0))
+            .query_row(
+                "SELECT quantity_g FROM pantry_item WHERE food_id = ?1",
+                [POLLO],
+                |r| r.get(0),
+            )
             .unwrap();
         assert_eq!(stock, 450.0);
         let v = get_list(&c, id).unwrap();
@@ -1742,7 +1829,9 @@ mod tests {
         assert_eq!(mv[2].kind, "adjust");
         assert_eq!((mv[0].kind.as_str(), mv[0].delta_g), ("use", -450.0));
         assert!(c.execute("DELETE FROM pantry_movement", []).is_err());
-        assert!(c.execute("UPDATE pantry_movement SET delta_g = 1", []).is_err());
+        assert!(c
+            .execute("UPDATE pantry_movement SET delta_g = 1", [])
+            .is_err());
         // El plan sigue con sus 450 g.
         let v = get_list(&c, id).unwrap();
         assert_eq!(line(&v, POLLO).required_qty, Some(450.0));
@@ -1782,7 +1871,10 @@ mod tests {
         let p = line(&v, POLLO);
         assert_eq!((p.manual_qty, p.required_qty), (Some(500.0), Some(150.0)));
         let paper = v.items.iter().find(|i| i.id == manual).unwrap();
-        assert_eq!((paper.display_qty, paper.display_unit.as_str()), (Some(2.0), "rollos"));
+        assert_eq!(
+            (paper.display_qty, paper.display_unit.as_str()),
+            (Some(2.0), "rollos")
+        );
 
         // Plan cambia: vista previa sin escribir, luego aplicar conserva la cantidad fijada.
         let m2 = meal(&mut c, "Arroz", 1.0, vec![ing(ARROZ, 70.0, None)]);
@@ -1895,7 +1987,9 @@ mod tests {
         let id = generate_list(
             &mut c,
             GenerateInput {
-                scope: PlanScope::Plan { from: Some(MON.into()) },
+                scope: PlanScope::Plan {
+                    from: Some(MON.into()),
+                },
                 name: None,
             },
         )

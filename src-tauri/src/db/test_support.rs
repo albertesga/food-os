@@ -41,7 +41,11 @@ pub fn setup() -> Connection {
     )
     .unwrap();
     run_import(&c, job, ConflictPolicy::Skip, |sink| {
-        crate::import::read(crate::import::ImportFormat::CanonicalCsv, CSV.as_bytes(), sink)
+        crate::import::read(
+            crate::import::ImportFormat::CanonicalCsv,
+            CSV.as_bytes(),
+            sink,
+        )
     })
     .unwrap();
     let ids: Vec<String> = c
@@ -89,7 +93,12 @@ pub fn ing(id: &str, g: f64, weighed: Option<PreparationState>) -> BuilderIngred
     }
 }
 
-pub fn meal(c: &mut Connection, name: &str, servings: f64, ingredients: Vec<BuilderIngredient>) -> i64 {
+pub fn meal(
+    c: &mut Connection,
+    name: &str,
+    servings: f64,
+    ingredients: Vec<BuilderIngredient>,
+) -> i64 {
     save_meal(
         c,
         SaveMealInput {
@@ -111,7 +120,13 @@ pub fn meal(c: &mut Connection, name: &str, servings: f64, ingredients: Vec<Buil
     .id
 }
 
-pub fn plan(c: &mut Connection, date: &str, slot: usize, meal_id: i64, servings: Option<f64>) -> i64 {
+pub fn plan(
+    c: &mut Connection,
+    date: &str,
+    slot: usize,
+    meal_id: i64,
+    servings: Option<f64>,
+) -> i64 {
     add_entry(
         c,
         AddEntryInput {

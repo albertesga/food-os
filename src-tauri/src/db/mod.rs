@@ -4,8 +4,8 @@ pub mod foods_repo;
 pub mod generator_repo;
 pub mod meals_repo;
 pub mod planner_repo;
-pub mod prep_repo;
 pub mod preferences_repo;
+pub mod prep_repo;
 pub mod repo;
 pub mod shopping_repo;
 #[cfg(test)]

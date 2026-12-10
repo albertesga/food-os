@@ -312,7 +312,11 @@ mod tests {
     fn pesado_cocinado_con_rendimiento_del_motor() {
         let f = info("arroz", "Arroz");
         // 200 g cocinados, rendimiento 250 % → 80 g crudos.
-        let u = purchase_use(&f, &ing_cooked_from_raw("arroz", 200.0, 250.0), origin(1, 1.0));
+        let u = purchase_use(
+            &f,
+            &ing_cooked_from_raw("arroz", 200.0, 250.0),
+            origin(1, 1.0),
+        );
         assert_eq!(u.measure, Measure::RawEdible);
         assert!((u.qty - 80.0).abs() < 1e-9);
         assert!(u.steps[0].origin.contains("usda"));
@@ -364,8 +368,17 @@ mod tests {
         f.basis = Basis::Per100ml;
         let u = purchase_use(&f, &ing_raw("leche", 250.0), origin(1, 2.0));
         assert_eq!((u.measure, u.qty), (Measure::Ml, 500.0));
-        assert_eq!(to_display(1500.0, Measure::RawEdible, Some(DisplayUnit::Kg)), (1.5, "kg"));
-        assert_eq!(to_display(500.0, Measure::Ml, Some(DisplayUnit::L)), (0.5, "l"));
-        assert_eq!(to_display(500.0, Measure::Ml, Some(DisplayUnit::Kg)), (500.0, "ml"));
+        assert_eq!(
+            to_display(1500.0, Measure::RawEdible, Some(DisplayUnit::Kg)),
+            (1.5, "kg")
+        );
+        assert_eq!(
+            to_display(500.0, Measure::Ml, Some(DisplayUnit::L)),
+            (0.5, "l")
+        );
+        assert_eq!(
+            to_display(500.0, Measure::Ml, Some(DisplayUnit::Kg)),
+            (500.0, "ml")
+        );
     }
 }

@@ -56,6 +56,15 @@ fn num_es(v: f64) -> String {
     num(v).replace('.', ",")
 }
 
+/// Neutraliza fórmulas al abrir el CSV en una hoja de cálculo (OWASP «CSV Injection»).
+fn csv_text(s: &str) -> String {
+    if s.starts_with(['=', '+', '-', '@', '\t', '\r']) {
+        format!("'{s}")
+    } else {
+        s.to_string()
+    }
+}
+
 fn csv_field(s: &str) -> String {
     if s.contains([',', '"', '\n', '\r', ';']) {
         format!("\"{}\"", s.replace('"', "\"\""))
@@ -103,20 +112,22 @@ pub fn to_markdown(l: &ExportList) -> String {
 }
 
 pub fn to_csv(l: &ExportList) -> String {
-    let mut out = String::from("grupo,alimento,cantidad,unidad,medida,usos,estado,marcado,coste_estimado,moneda\r\n");
+    let mut out = String::from(
+        "grupo,alimento,cantidad,unidad,medida,usos,estado,marcado,coste_estimado,moneda\r\n",
+    );
     for x in &l.lines {
         let row = [
             x.group.label_es().to_string(),
-            x.label.clone(),
+            csv_text(&x.label),
             x.qty.map(num).unwrap_or_default(),
-            x.unit.clone(),
+            csv_text(&x.unit),
             x.measure.clone(),
             x.uses.to_string(),
             x.status.clone(),
             if x.checked { "sí" } else { "no" }.to_string(),
             x.cost.map(num).unwrap_or_default(),
             if x.cost.is_some() {
-                l.currency.clone().unwrap_or_default()
+                csv_text(l.currency.as_deref().unwrap_or_default())
             } else {
                 String::new()
             },
@@ -181,9 +192,20 @@ mod tests {
         let s = to_csv(&list());
         let rows: Vec<&str> = s.split("\r\n").collect();
         assert!(rows[0].starts_with("grupo,alimento,cantidad"));
-        assert_eq!(rows[1], "Carne y aves,\"Pollo, pechuga\",0.25,kg,parte comestible,3,por comprar,no,3.6,€");
+        assert_eq!(
+            rows[1],
+            "Carne y aves,\"Pollo, pechuga\",0.25,kg,parte comestible,3,por comprar,no,3.6,€"
+        );
         assert!(rows[2].contains("\"Tomate \"\"pera\"\"\""));
         assert_eq!(rows.len(), 4);
+    }
+
+    #[test]
+    fn csv_neutraliza_formulas() {
+        let mut l = list();
+        l.lines[0].label = "=HYPERLINK(\"x\")".into();
+        let s = to_csv(&l);
+        assert!(s.contains("\"'=HYPERLINK(\"\"x\"\")\""));
     }
 
     #[test]
@@ -192,7 +214,9 @@ mod tests {
         let v = s.find("## Verduras").unwrap();
         let c = s.find("## Carne y aves").unwrap();
         assert!(v < c);
-        assert!(s.contains("- [ ] Pollo, pechuga — 0,25 kg (parte comestible, 3 usos, ≈ 3,6 € (estimación))"));
+        assert!(s.contains(
+            "- [ ] Pollo, pechuga — 0,25 kg (parte comestible, 3 usos, ≈ 3,6 € (estimación))"
+        ));
         assert!(s.contains("- [x] Tomate \"pera\" — cantidad sin calcular"));
         assert!(s.ends_with("_Costes estimados con tus precios._\n"));
     }
