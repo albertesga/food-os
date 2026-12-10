@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-reports-export-integrations. Update Purpose after archive.
+Importación en dos pasos (vista previa sin escribir y confirmación), sin sobrescribir en silencio y con procedencia de cada registro importado.
 
 ## Requirements
 

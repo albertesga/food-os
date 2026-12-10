@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-reports-export-integrations. Update Purpose after archive.
+Importación del fichero «Exportar todos los datos de salud» del iPhone (ZIP o XML): peso y cintura como medidas corporales y entrenos como sugerencias de etiqueta de día. El Mac no tiene almacén de HealthKit.
 
 ## Requirements
 

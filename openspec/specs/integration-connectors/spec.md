@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-reports-export-integrations. Update Purpose after archive.
+Arquitectura de conectores opcionales por fichero: catálogo con fuente, autenticación, permisos, campos, procedencia y errores; desactivados por defecto, con consentimiento explícito y revocable.
 
 ## Requirements
 

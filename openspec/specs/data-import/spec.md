@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-reports-export-integrations. Update Purpose after archive.
+Importación de comidas y registros de ingesta desde exportaciones de FOOD OS o CSV, recalculados con la base local, sin sobrescribir ni anular nada existente.
 
 ## Requirements
 

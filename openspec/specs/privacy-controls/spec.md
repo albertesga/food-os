@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-reports-export-integrations. Update Purpose after archive.
+Controles de privacidad: datos solo en local, sin red ni IA externa, información de dónde están los datos, copia completa y borrado total confirmado.
 
 ## Requirements
 

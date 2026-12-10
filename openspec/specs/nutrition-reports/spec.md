@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-reports-export-integrations. Update Purpose after archive.
+Informes semanal y mensual a partir de los registros, el plan y los objetivos, sin conclusiones médicas ni equiparar cumplir objetivos con una dieta adecuada.
 
 ## Requirements
 

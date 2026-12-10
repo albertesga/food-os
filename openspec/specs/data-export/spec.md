@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-reports-export-integrations. Update Purpose after archive.
+Exportación de informes (PDF, CSV, JSON) y de conjuntos de datos (alimentos, comidas, planes, registros, objetivos, medidas) con unidades, estado del alimento y procedencia, más copia completa en ZIP.
 
 ## Requirements
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change add-reports-export-integrations. Update Purpose after archive.
+Contrato de fichero `bodyos.training.v1` para recibir entrenos planificados y realizados, clasificación del día, volumen e intensidad de BODY OS; solo sugiere etiquetas de día y nunca añade kcal.
 
 ## Requirements
 
