@@ -31,6 +31,26 @@ const META: [&str; 14] = [
     "notes",
 ];
 
+/// Columnas de procedencia que añade la exportación de FOOD OS (Fase 10). Al importar se ignoran:
+/// la procedencia del alimento importado es la fuente que elige el usuario.
+pub const PROVENANCE_COLUMNS: &[&str] = &[
+    "food_id",
+    "kind",
+    "source_id",
+    "source",
+    "license",
+    "attribution",
+    "import_job_id",
+    "obtained_at",
+    "created_at",
+    "verification_status",
+    "quality",
+    "confidence",
+    "derived_from_food_id",
+    "superseded_by_food_id",
+    "source_name",
+];
+
 /// Cabecera de nutriente: `code`, `code[unit]` o `code (unit)`.
 fn nutrient_header(h: &str) -> Option<(String, Option<String>)> {
     let h = h.trim();
@@ -190,7 +210,12 @@ pub fn read_csv(reader: impl Read, sink: &mut Sink) -> AppResult<()> {
     }
     let unknown: Vec<&String> = headers
         .iter()
-        .filter(|h| !META.contains(&h.to_lowercase().as_str()) && nutrient_header(h).is_none())
+        .filter(|h| {
+            let l = h.to_lowercase();
+            !META.contains(&l.as_str())
+                && !PROVENANCE_COLUMNS.contains(&l.as_str())
+                && nutrient_header(h).is_none()
+        })
         .collect();
     if !unknown.is_empty() {
         return Err(super::file_error(format!(
@@ -279,6 +304,15 @@ fn from_json(v: Value) -> Result<FoodDraft, String> {
     build(&get, cells)
 }
 
+/// ¿Es una exportación `foodos.export.v1` (sobre con `records`)? Mira solo el inicio del búfer.
+fn is_export_envelope(br: &mut BufReader<impl Read>) -> AppResult<bool> {
+    let buf = br
+        .fill_buf()
+        .map_err(|e| super::file_error(format!("No se pudo leer: {e}")))?;
+    let head = String::from_utf8_lossy(&buf[..buf.len().min(4096)]);
+    Ok(head.contains(crate::domain::export::SCHEMA) && head.contains("\"records\""))
+}
+
 pub fn read_json(reader: impl Read, sink: &mut Sink) -> AppResult<()> {
     let mut br = BufReader::new(reader);
     let first = loop {
@@ -308,6 +342,15 @@ pub fn read_json(reader: impl Read, sink: &mut Sink) -> AppResult<()> {
                 draft: from_json(v),
             })
         }),
+        Some(b'{') if is_export_envelope(&mut br)? => {
+            json_stream::object_array(br, &["records"], &mut |i, v| {
+                sink(Row {
+                    row_ref: format!("#{i}"),
+                    draft: from_json(v),
+                })
+            })
+            .map(|_| ())
+        }
         Some(b'{') => {
             for (i, line) in br.lines().enumerate() {
                 let line = line.map_err(|e| super::file_error(format!("No se pudo leer: {e}")))?;

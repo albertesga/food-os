@@ -168,6 +168,12 @@ pub fn run() {
             commands::list_body_measurements,
             commands::set_whole_grain,
             commands::list_whole_grain,
+            commands::get_monthly_report,
+            commands::get_weekly_report,
+            commands::export_report,
+            commands::export_dataset,
+            commands::export_backup,
+            commands::get_export_info,
         ])
         .run(tauri::generate_context!())
         .expect("error al iniciar FOOD OS");

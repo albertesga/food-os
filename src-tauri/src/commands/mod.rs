@@ -9,6 +9,7 @@ pub mod meals;
 pub mod planner;
 pub mod preferences;
 pub mod prep;
+pub mod reports;
 pub mod shopping;
 pub mod tracking;
 
@@ -19,6 +20,7 @@ pub use meals::*;
 pub use planner::*;
 pub use preferences::*;
 pub use prep::*;
+pub use reports::*;
 pub use shopping::*;
 pub use tracking::*;
 

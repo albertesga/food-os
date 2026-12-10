@@ -1032,7 +1032,7 @@ pub fn load_intake(conn: &Connection, from: &str, to: &str) -> AppResult<Vec<Int
 // ── Objetivos ───────────────────────────────────────────────────────────────
 
 /// Versiones del objetivo diario (id, created_at, valores) en orden de id.
-fn target_versions(conn: &Connection) -> AppResult<Vec<(i64, String, NutrientValues)>> {
+pub(crate) fn target_versions(conn: &Connection) -> AppResult<Vec<(i64, String, NutrientValues)>> {
     Ok(conn
         .prepare_cached(
             "SELECT id, created_at, energy_kcal, protein_g, carbs_g, fat_g, fiber_g, vegetables_g, fruit_g
@@ -1212,6 +1212,22 @@ fn first_date(conn: &Connection) -> AppResult<Option<String>> {
 
 pub fn get_analytics(conn: &Connection, period: Period, today: &str) -> AppResult<Analytics> {
     let (from, to) = period_range(period, today, first_date(conn)?.as_deref())?;
+    let r = range_data(conn, &from, &to)?;
+    let tolerance = planner_repo::get_settings(conn)?.tolerance_pct;
+    Ok(analytics(period, &from, &to, r.days, &r.logs, tolerance))
+}
+
+/// Datos por día de un rango (Fases 9 y 10): puntos diarios, registros vigentes y omitidas.
+pub struct RangeData {
+    pub days: Vec<DayPoint>,
+    pub logs: Vec<LogPoint>,
+    pub intake: Vec<IntakeFacts>,
+    /// (fecha, posición de franja) omitidas en el plan.
+    pub skipped: Vec<(String, usize)>,
+}
+
+pub fn range_data(conn: &Connection, from: &str, to: &str) -> AppResult<RangeData> {
+    let (from, to) = (from.to_string(), to.to_string());
     let all = dates::range(&from, &to, MAX_DAYS)?;
     let n_slots = planner_repo::slots(conn)?.len();
     let mut by_day: BTreeMap<String, Vec<IntakeFacts>> = BTreeMap::new();
@@ -1286,8 +1302,17 @@ pub fn get_analytics(conn: &Connection, period: Period, today: &str) -> AppResul
             }
         })
         .collect();
-    let tolerance = planner_repo::get_settings(conn)?.tolerance_pct;
-    Ok(analytics(period, &from, &to, days, &logs, tolerance))
+    let mut skipped_list: Vec<(String, usize)> = skipped
+        .into_iter()
+        .flat_map(|(d, v)| v.into_iter().map(move |s| (d.clone(), s)))
+        .collect();
+    skipped_list.sort();
+    Ok(RangeData {
+        days,
+        logs,
+        intake: by_day.into_values().flatten().collect(),
+        skipped: skipped_list,
+    })
 }
 
 // ── Plan vs real ────────────────────────────────────────────────────────────
@@ -1495,13 +1520,25 @@ pub fn list_measurements(conn: &Connection, period: Period, today: &str) -> AppR
     let first: Option<String> =
         conn.query_row("SELECT MIN(date) FROM body_measurement", [], |r| r.get(0))?;
     let (from, to) = period_range(period, today, first.as_deref())?;
+    let ms = load_measurements(conn, &from, &to)?;
+    let mut asc = ms.clone();
+    asc.reverse();
+    Ok(BodyView {
+        series: body::series(&asc),
+        measurements: ms,
+        notice: body::FLUCTUATION_NOTICE.into(),
+    })
+}
+
+/// Medidas del rango (incluidas anuladas, marcadas), de la más reciente a la más antigua.
+pub fn load_measurements(conn: &Connection, from: &str, to: &str) -> AppResult<Vec<Measurement>> {
     let ms: Vec<Measurement> = conn
         .prepare_cached(
             "SELECT m.id, m.date, m.kind, m.label, m.value, m.unit, m.note, m.created_at,
                     EXISTS (SELECT 1 FROM body_measurement_void v WHERE v.measurement_id = m.id)
              FROM body_measurement m WHERE m.date BETWEEN ?1 AND ?2 ORDER BY m.date DESC, m.id DESC",
         )?
-        .query_map([&from, &to], |r| {
+        .query_map([from, to], |r| {
             let kind: String = r.get(2)?;
             Ok(Measurement {
                 id: r.get(0)?,
@@ -1516,13 +1553,7 @@ pub fn list_measurements(conn: &Connection, period: Period, today: &str) -> AppR
             })
         })?
         .collect::<Result<_, _>>()?;
-    let mut asc = ms.clone();
-    asc.reverse();
-    Ok(BodyView {
-        series: body::series(&asc),
-        measurements: ms,
-        notice: body::FLUCTUATION_NOTICE.into(),
-    })
+    Ok(ms)
 }
 
 // ── Cereal integral ─────────────────────────────────────────────────────────
