@@ -1,0 +1,39 @@
+# Spec Delta
+
+## Purpose
+
+Configura cuántas comidas hace el usuario al día, cuándo y con qué objetivos, repartiendo los objetivos diarios entre ellas.
+
+## ADDED Requirements
+
+### Requirement: Número de comidas
+El sistema SHALL permitir entre 2 y 6 comidas al día y MUST rechazar menos de 2 o más de 6.
+
+#### Scenario: Añadir la séptima
+- **WHEN** el usuario tiene 6 comidas e intenta añadir otra
+- **THEN** la acción está deshabilitada y se indica el máximo de 6
+
+### Requirement: Configuración por comida
+Cada comida SHALL tener nombre, hora preferida (HH:MM), tipo (desayuno, comida principal, cena, snack, pre-entreno, post-entreno, otra) y objetivos opcionales de energía, proteína, HC, grasa, fibra, verdura y fruta.
+
+#### Scenario: Comida principal a las 13:00
+- **WHEN** el usuario crea "Comida principal" a las 13:00 de tipo comida principal
+- **THEN** se guarda y aparece en el resumen con esa hora
+
+### Requirement: Orden por arrastre
+El sistema SHALL permitir reordenar las comidas arrastrándolas y también con teclado, y MUST persistir el orden.
+
+#### Scenario: Reordenar
+- **WHEN** el usuario arrastra "Snack" antes de "Comida principal"
+- **THEN** el nuevo orden se mantiene tras reiniciar la app
+
+### Requirement: Reparto desde el día con parte sin asignar
+El sistema SHALL repartir los objetivos diarios por porcentaje asignado a cada comida, permitir valores manuales por comida y MUST mostrar la cantidad sin asignar. La suma asignada MUST NOT superar el objetivo diario.
+
+#### Scenario: Reparto parcial
+- **WHEN** el día tiene 2000 kcal y las comidas reciben 40 % y 30 %
+- **THEN** reciben 800 y 600 kcal y se muestran 600 kcal sin asignar
+
+#### Scenario: Exceso
+- **WHEN** los porcentajes asignados suman 110 %
+- **THEN** el sistema no guarda y muestra que se excede en 10 %

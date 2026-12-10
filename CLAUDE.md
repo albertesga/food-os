@@ -2,11 +2,13 @@
 
 App de escritorio (Tauri 2) de fitness y nutrición: registro de comidas y entrenamientos, programación de entrenamiento, evaluaciones físicas y analítica de progreso. Datos locales, offline-first.
 
-> Estado: entorno de Claude Code preparado; la app aún no tiene código. El desarrollo empieza por fases a petición de Tito.
+> Estado: Fase 1 (onboarding nutricional) en curso. Implementa solo la fase que se pida; **no empieces la siguiente automáticamente**.
 
 ## Visión de producto
 
 Sistema operativo nutricional personal y constructor visual de platos (no es un recetario ni un contador de calorías). Flujo: definir requisitos → elegir alimentos que gustan → elegir comida y objetivos → montar el plato por ingredientes → cálculo automático → ajustar cantidades → guardar y reutilizar → plan diario/semanal → seguimiento de adherencia.
+
+Texto completo y obligatorio de las instrucciones permanentes (10 fases): [`docs/product/permanent-instructions.md`](docs/product/permanent-instructions.md).
 
 Principios permanentes (Tito, 2026-12-10):
 1. **Simplicidad**: comidas fáciles de construir, preparar y repetir.
@@ -27,9 +29,9 @@ Principios permanentes (Tito, 2026-12-10):
 | Frontend | React + TypeScript + Vite | Confirmado por Tito (2026-12-10) |
 | UI | Tailwind CSS + shadcn/ui + Lucide icons; gráficas con Recharts | Decidido (Tito) |
 | Estado y validación | Zustand, Zod; TanStack Query cuando aporte | Decidido (Tito) |
-| Persistencia | SQLite local, con migraciones versionadas | Confirmado por Tito (2026-12-10). Librería (`tauri-plugin-sql` o `rusqlite` en Rust): decidir en ADR al hacer el scaffold |
+| Persistencia | SQLite local con `rusqlite` en Rust (capa `db/`), migraciones versionadas | Confirmado por Tito (2026-12-10); librería en ADR 0002 |
 | Lógica de dominio | Rust puro, sin dependencias de Tauri; cálculos nutricionales deterministas | Decidido |
-| Tests | `cargo test` (dominio), Vitest + `@tauri-apps/api/mocks` (frontend) | Propuesta |
+| Tests | `cargo test` (dominio y db), Vitest + `@tauri-apps/api/mocks` (frontend) | Decidido |
 
 Si cambias una decisión de esta tabla, escribe un ADR en `docs/adr/NNNN-titulo.md`.
 

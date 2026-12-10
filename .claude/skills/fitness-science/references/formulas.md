@@ -39,6 +39,31 @@ Gasto de una actividad: `kcal ≈ MET × peso(kg) × horas` (1 MET ≈ 1 kcal·k
 | Personas que hacen ejercicio | 1,4–2,0 g/kg/día | [JAG2017] |
 | Atletas magros en déficit | 2,3–3,1 g/kg MLG/día | [HEL2014] |
 
+## Objetivos nutricionales de referencia (adultos, población general)
+
+| Magnitud | Valor | Fuente |
+|---|---|---|
+| Proteína (PRI adultos) | 0,83 g/kg peso/día | [EFSA2012] |
+| Hidratos de carbono (intervalo de referencia) | 45–60 % de la energía | [EFSA2010] |
+| Grasa total (intervalo de referencia) | 20–35 % de la energía | [EFSA2010] |
+| Grasa total (OMS) | ≤30 % de la energía; mínimo 15 % | [WHO2026] |
+| Fibra | 25 g/día (adecuada para función intestinal normal) | [EFSA2010] |
+| Fruta y verdura | ≥400 g/día combinadas (mayores de 10 años) | [WHO2026] |
+
+Son valores de referencia poblacionales, no prescripciones individuales. El reparto entre fruta y verdura dentro de los 400 g no tiene valor de referencia: lo decide el usuario.
+
+## Energía de los macronutrientes (factores de conversión)
+
+| Componente | kcal/g | Fuente |
+|---|---|---|
+| Hidratos de carbono (excepto polioles) | 4 | [EU1169-XIV] |
+| Proteína | 4 | [EU1169-XIV] |
+| Grasa | 9 | [EU1169-XIV] |
+| Fibra | 2 | [EU1169-XIV] |
+| Alcohol (etanol) | 7 | [EU1169-XIV] |
+
+`% energía de un macro = g × factor / Σ(g × factor)`. Si la suma de kcal de los macros no coincide con el objetivo calórico, se muestra la diferencia; no se ajusta en silencio.
+
 ## Composición corporal
 
 - IMC = peso / (altura_m)². Categorías OMS adultos: <18,5 bajo peso; 18,5–24,9 normal; 25–29,9 sobrepeso; ≥30 obesidad. No aplicar a menores ni interpretar como % grasa.
