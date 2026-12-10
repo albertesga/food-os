@@ -156,6 +156,7 @@ pub fn run() {
             commands::apply_week_preview,
             commands::get_tracking_day,
             commands::get_log_draft,
+            commands::get_intake_draft,
             commands::log_intake,
             commands::correct_intake,
             commands::void_intake,

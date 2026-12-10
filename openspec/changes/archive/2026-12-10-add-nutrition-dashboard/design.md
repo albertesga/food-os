@@ -26,7 +26,7 @@ Sin capabilities nuevas, sin dependencias nuevas, sin CSP.
 - `intake_item(entry_id, position, food_id, food_name, source_id, source_food_id, preparation_state, role, amount, unit, measured_as, edible_amount, change 'as_planned'|'quantity'|'substituted'|'added'|'removed', planned_food_id NULL, planned_edible_amount NULL)`. Solo INSERT. Las filas `removed` tienen cantidad 0 y no entran en el cálculo (registran el diff).
 - `intake_nutrient(entry_id, nutrient_code, unit, value NULL, status, missing_count, item_count)`: total del registro. Solo INSERT; sellado como en la Fase 4.
 - `intake_void(entry_id PK, voided_at, reason)`, `intake_note(id, entry_id NULL, date NULL, text ≤ 1000, created_at)`: solo INSERT.
-- `body_measurement(id, date, kind 'weight'|'waist'|'hip'|'chest'|'arm'|'thigh'|'neck'|'other', label NULL (solo other), value REAL > 0, unit 'kg'|'cm', note NULL, created_at)` + `body_measurement_void`. Solo INSERT. Rango: peso 20–400 kg, perímetros 10–300 cm.
+- `body_measurement(id, date, kind 'weight'|'waist'|'hip'|'chest'|'arm'|'thigh'|'neck'|'other', label NULL (solo other), value REAL > 0, unit 'kg'|'cm', note NULL, created_at)` + `body_measurement_void`. Solo INSERT. Rango de entrada: peso 30–300 kg y cintura 40–200 cm (formulas.md, criterio FOOD OS del perfil); resto de perímetros 10–300 cm.
 - `food_whole_grain(food_id PK → food, set_by 'catalog'|'user', created_at)`: editable (es clasificación, no histórico). Seed: `brown-rice`, `wholewheat-pasta`, `wholegrain-bread` con `catalog`. Un registro hereda la marca de su `concept_id`. En el registro de ingesta se copia la marca en el momento (columna `whole_grain` en `intake_item`, NULL = sin clasificar) para que el histórico no cambie.
 
 ## Flujos

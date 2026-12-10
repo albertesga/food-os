@@ -1,5 +1,6 @@
 //! Medidas corporales opcionales (datos de salud: solo en local). Separadas de la nutrición.
-//! Tendencia = media móvil simple de 7 valores (performance-analytics, references/metrics.md).
+//! Tendencia = media móvil simple de 7 valores.
+//! Fuente: performance-analytics/references/metrics.md «Media móvil simple 7 d» (estándar, sin ID).
 //! No se atribuye ninguna fluctuación de peso a la ingesta de un día.
 use std::collections::BTreeMap;
 
@@ -44,12 +45,15 @@ impl MeasurementKind {
             "cm"
         }
     }
-    /// Rango de validación (no clínico): descarta errores de tecleo.
+    /// Rango de validación de entrada (no clínico): descarta errores de tecleo.
+    /// Fuente: fitness-science/references/formulas.md, «Criterio FOOD OS» (peso 30–300 kg,
+    /// cintura 40–200 cm, los mismos que el perfil). El resto de perímetros no tienen rango en las
+    /// referencias: 10–300 cm, criterio FOOD OS solo para descartar errores de unidad.
     pub fn range(self) -> (f64, f64) {
-        if self == MeasurementKind::Weight {
-            (20.0, 400.0)
-        } else {
-            (10.0, 300.0)
+        match self {
+            MeasurementKind::Weight => (30.0, 300.0),
+            MeasurementKind::Waist => (40.0, 200.0),
+            _ => (10.0, 300.0),
         }
     }
 }
@@ -57,7 +61,7 @@ impl MeasurementKind {
 pub const MAX_LABEL: usize = 40;
 pub const MAX_NOTE: usize = 500;
 
-pub const FLUCTUATION_NOTICE: &str = "El peso varía de un día a otro por agua, contenido intestinal, sal o glucógeno. La ingesta de un día no explica por sí sola una fluctuación concreta: mira la tendencia.";
+pub const FLUCTUATION_NOTICE: &str = "El peso varía de un día a otro por causas que no dependen solo de la ingesta. La ingesta de un día no explica por sí sola una fluctuación concreta: mira la tendencia.";
 
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -200,7 +204,8 @@ mod tests {
     fn validacion() {
         assert!(validate(&input(MeasurementKind::Weight, 900.0, None)).is_err());
         assert!(validate(&input(MeasurementKind::Weight, 80.0, None)).is_ok());
-        assert!(validate(&input(MeasurementKind::Waist, 5.0, None)).is_err());
+        assert!(validate(&input(MeasurementKind::Waist, 30.0, None)).is_err());
+        assert!(validate(&input(MeasurementKind::Weight, 25.0, None)).is_err());
         assert!(validate(&input(MeasurementKind::Other, 40.0, None)).is_err());
         assert!(validate(&input(MeasurementKind::Other, 40.0, Some("Gemelo"))).is_ok());
         assert!(validate(&input(MeasurementKind::Waist, 80.0, Some("x"))).is_err());

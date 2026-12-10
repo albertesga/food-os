@@ -45,6 +45,7 @@ CREATE TABLE intake_item (
   -- Marca de cereal integral en el momento de registrar; NULL = sin clasificar.
   whole_grain           INTEGER CHECK (whole_grain IS NULL OR whole_grain IN (0, 1)),
   change                TEXT NOT NULL CHECK (change IN ('as_planned', 'quantity', 'substituted', 'added', 'removed', 'none')),
+  planned_position      INTEGER CHECK (planned_position IS NULL OR planned_position >= 0),
   planned_food_id       TEXT,
   planned_food_name     TEXT,
   planned_edible_amount REAL,
@@ -85,6 +86,12 @@ CREATE INDEX intake_note_entry ON intake_note (entry_id) WHERE entry_id IS NOT N
 -- Sellado: un registro no admite ítems ni totales nuevos una vez escritos sus totales.
 CREATE TRIGGER intake_item_sealed BEFORE INSERT ON intake_item
 WHEN EXISTS (SELECT 1 FROM intake_nutrient WHERE entry_id = NEW.entry_id)
+BEGIN SELECT RAISE(ABORT, 'intake entries are immutable'); END;
+-- Los totales solo se escriben en la misma transacción que crea el registro (el último creado) y
+-- nunca después de anularlo.
+CREATE TRIGGER intake_nutrient_sealed BEFORE INSERT ON intake_nutrient
+WHEN EXISTS (SELECT 1 FROM intake_entry WHERE id > NEW.entry_id)
+  OR EXISTS (SELECT 1 FROM intake_void WHERE entry_id = NEW.entry_id)
 BEGIN SELECT RAISE(ABORT, 'intake entries are immutable'); END;
 
 -- Datos de salud (RGPD art. 9): solo en local.

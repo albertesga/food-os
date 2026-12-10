@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Medidas opcionales separadas
-El usuario SHALL poder registrar, de forma opcional, peso (kg, 20–400), cintura, cadera, pecho, brazo, muslo, cuello y otra medida con etiqueta (cm, 10–300), con fecha y nota. Las medidas SHALL guardarse solo en local, separadas de los registros de nutrición, ser inmutables y anularse en lugar de borrarse.
+El usuario SHALL poder registrar, de forma opcional, peso (kg, 30–300), cintura (cm, 40–200), cadera, pecho, brazo, muslo, cuello y otra medida con etiqueta (cm, 10–300), con fecha y nota. Las medidas SHALL guardarse solo en local, separadas de los registros de nutrición, ser inmutables y anularse en lugar de borrarse.
 
 #### Scenario: Peso fuera de rango
 - **WHEN** se registra un peso de 900 kg

@@ -1,6 +1,7 @@
 //! Analítica histórica de lo registrado: periodos, medias semanales y mensuales, tendencia con media
 //! móvil simple de 7 valores (performance-analytics, references/metrics.md: «Media móvil simple
 //! 7 d»), frecuencia por franja, comidas más registradas, variedad y adherencia por objetivo.
+//! Fuente: metrics.md «Media móvil simple 7 d» (estándar, sin ID).
 //! La adherencia usa la tolerancia del planificador (Fase 7): criterio de FOOD OS, no científico.
 use std::collections::{BTreeMap, BTreeSet};
 

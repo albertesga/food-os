@@ -153,6 +153,8 @@ pub struct ItemFact {
     /// `None` = sin clasificar.
     pub whole_grain: Option<bool>,
     pub change: ItemChange,
+    /// Posición del ingrediente de referencia (plan o comida guardada).
+    pub planned_position: Option<usize>,
     pub planned_food_id: Option<String>,
     pub planned_food_name: Option<String>,
     pub planned_edible: Option<f64>,
@@ -244,6 +246,7 @@ pub fn item_facts(r: &MealResult, factor: f64, whole_grain: &[Option<bool>]) -> 
             per_100ml: i.food.basis == Basis::Per100ml,
             whole_grain: whole_grain.get(k).copied().flatten(),
             change: ItemChange::None,
+            planned_position: None,
             planned_food_id: None,
             planned_food_name: None,
             planned_edible: None,
@@ -284,6 +287,7 @@ pub fn diff_items(
                 } else {
                     ItemChange::AsPlanned
                 };
+                a.planned_position = Some(p);
                 a.planned_food_id = Some(pl.food_id.clone());
                 a.planned_food_name = Some(pl.food_name.clone());
                 a.planned_edible = Some(pl.edible);
@@ -301,6 +305,7 @@ pub fn diff_items(
                 per_100ml: false,
                 whole_grain: None,
                 change: ItemChange::Removed,
+                planned_position: Some(p),
                 planned_food_id: Some(pl.food_id.clone()),
                 planned_food_name: Some(pl.food_name.clone()),
                 planned_edible: Some(pl.edible),
@@ -376,6 +381,7 @@ mod tests {
             per_100ml: false,
             whole_grain: None,
             change: ItemChange::None,
+            planned_position: None,
             planned_food_id: None,
             planned_food_name: None,
             planned_edible: None,

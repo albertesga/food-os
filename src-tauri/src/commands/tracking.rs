@@ -28,6 +28,11 @@ pub async fn get_log_draft(
 }
 
 #[tauri::command]
+pub async fn get_intake_draft(state: State<'_, AppState>, id: i64) -> AppResult<LogDraft> {
+    tracking_repo::get_intake_draft(&lock(&state)?.db, id)
+}
+
+#[tauri::command]
 pub async fn log_intake(state: State<'_, AppState>, input: LogInput) -> AppResult<i64> {
     tracking_repo::log_intake(&mut lock(&state)?.db, input)
 }

@@ -59,7 +59,12 @@ pub struct LogDraft {
     pub time_hhmm: Option<String>,
     /// Ingredientes editables, con `plannedPosition` = su posición de referencia.
     pub items: Vec<LogItem>,
+    /// Nombre de cada ingrediente de `items` (misma posición).
+    pub item_names: Vec<String>,
     pub planned: Vec<PlannedItem>,
+    /// Solo al corregir: registro de origen y su tipo de valor.
+    pub intake_id: Option<i64>,
+    pub value_kind: Option<ValueKind>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -159,8 +164,11 @@ pub fn get_log_draft(conn: &Connection, req: DraftRequest) -> AppResult<LogDraft
             slot_position: Some(e.slot_position),
             slot_name: Some(e.slot_name),
             time_hhmm: Some(e.time_hhmm),
+            item_names: r.planned.iter().map(|p| p.food_name.clone()).collect(),
             items: r.items,
             planned: r.planned,
+            intake_id: None,
+            value_kind: None,
         });
     }
     let Some(meal_id) = req.meal_id else {
@@ -183,8 +191,92 @@ pub fn get_log_draft(conn: &Connection, req: DraftRequest) -> AppResult<LogDraft
         slot_position: None,
         slot_name: None,
         time_hhmm: None,
+        item_names: r.planned.iter().map(|p| p.food_name.clone()).collect(),
         items: r.items,
         planned: r.planned,
+        intake_id: None,
+        value_kind: None,
+    })
+}
+
+/// Borrador para corregir un registro: sus ingredientes tal como se introdujeron (resultado del
+/// motor guardado) enlazados a la referencia.
+pub fn get_intake_draft(conn: &Connection, id: i64) -> AppResult<LogDraft> {
+    type Row = (
+        String,
+        String,
+        Option<i64>,
+        Option<String>,
+        String,
+        String,
+        String,
+        Option<i64>,
+        Option<i64>,
+        Option<f64>,
+        Option<i64>,
+        String,
+    );
+    let row: Row = conn
+        .query_row(
+            "SELECT date, time_hhmm, slot_position, slot_name, source, value_kind, label, meal_id, meal_version_id,
+                    servings, plan_entry_id, engine_result_json FROM intake_entry WHERE id = ?1",
+            [id],
+            |r| {
+                Ok((
+                    r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?, r.get(6)?, r.get(7)?,
+                    r.get(8)?, r.get(9)?, r.get(10)?, r.get(11)?,
+                ))
+            },
+        )
+        .optional()?
+        .ok_or_else(|| AppError::validation("id", "Registro no encontrado."))?;
+    let (date, time, slot, slot_name, source, kind, label, meal_id, vid, servings, pe, json) = row;
+    let result: MealResult = serde_json::from_str(&json)?;
+    let links: Vec<Option<usize>> = conn
+        .prepare_cached(
+            "SELECT planned_position FROM intake_item WHERE entry_id = ?1 AND change <> 'removed' ORDER BY position",
+        )?
+        .query_map([id], |r| r.get::<_, Option<i64>>(0))?
+        .map(|x| x.map(|p| p.map(|p| p as usize)))
+        .collect::<Result<_, _>>()?;
+    let planned = match (meal_id, vid, servings) {
+        (Some(m), Some(v), Some(s)) => version_reference(conn, m, v, s)?.planned,
+        _ => vec![],
+    };
+    Ok(LogDraft {
+        source: IntakeSource::parse(&source).unwrap_or(IntakeSource::Built),
+        label,
+        meal_id,
+        version_id: vid,
+        servings,
+        plan_entry_id: pe,
+        date: Some(date),
+        slot_position: slot.map(|s| s as usize),
+        slot_name,
+        time_hhmm: Some(time),
+        item_names: result
+            .ingredients
+            .iter()
+            .map(|i| i.food.name.clone())
+            .collect(),
+        items: result
+            .ingredients
+            .into_iter()
+            .enumerate()
+            .map(|(k, i)| LogItem {
+                ingredient: crate::domain::builder::BuilderIngredient {
+                    food_id: i.food.id,
+                    quantity: i.quantity,
+                    role: i.role,
+                    allocation: i.allocation,
+                    locked: false,
+                },
+                planned_position: links.get(k).copied().flatten(),
+            })
+            .collect(),
+        planned,
+        intake_id: Some(id),
+        value_kind: ValueKind::parse(&kind),
     })
 }
 
@@ -208,6 +300,9 @@ pub struct LogInput {
     pub meal_id: Option<i64>,
     #[serde(default)]
     pub servings: Option<f64>,
+    /// Comida guardada: versión concreta (al corregir); por defecto, la última.
+    #[serde(default)]
+    pub meal_version_id: Option<i64>,
     /// Solo comidas construidas.
     #[serde(default)]
     pub label: Option<String>,
@@ -299,12 +394,24 @@ fn prepare(conn: &Connection, input: LogInput, replacing_log: Option<i64>) -> Ap
                     .ok_or_else(|| AppError::validation("mealId", "Falta la comida."))?;
                 let servings = input.servings.unwrap_or(1.0);
                 check_servings(servings)?;
-                reference = Some(version_reference(
-                    conn,
-                    meal_id,
-                    latest_version(conn, meal_id)?,
-                    servings,
-                )?);
+                let vid = match input.meal_version_id {
+                    Some(v) => {
+                        let ok: bool = conn.query_row(
+                            "SELECT EXISTS (SELECT 1 FROM meal_version WHERE id = ?1 AND meal_id = ?2)",
+                            params![v, meal_id],
+                            |r| r.get(0),
+                        )?;
+                        if !ok {
+                            return Err(AppError::validation(
+                                "mealVersionId",
+                                "La versión no pertenece a la comida.",
+                            ));
+                        }
+                        v
+                    }
+                    None => latest_version(conn, meal_id)?,
+                };
+                reference = Some(version_reference(conn, meal_id, vid, servings)?);
             }
             (date, input.slot_position)
         }
@@ -441,8 +548,8 @@ fn insert(tx: &Transaction, p: &Prepared, replaces: Option<i64>) -> AppResult<(i
         let mut st = tx.prepare_cached(
             "INSERT INTO intake_item (entry_id, position, food_id, food_name, source_id, source_food_id, preparation_state,
                                       role, amount, unit, measured_as, edible_amount, per_100ml, whole_grain, change,
-                                      planned_food_id, planned_food_name, planned_edible_amount)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18)",
+                                      planned_position, planned_food_id, planned_food_name, planned_edible_amount)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19)",
         )?;
         for (k, f) in p.items.iter().enumerate() {
             let ing = p
@@ -484,6 +591,7 @@ fn insert(tx: &Transaction, p: &Prepared, replaces: Option<i64>) -> AppResult<(i
                 f.per_100ml,
                 f.whole_grain,
                 f.change.as_str(),
+                f.planned_position.map(|p| p as i64),
                 f.planned_food_id,
                 f.planned_food_name,
                 f.planned_edible
@@ -561,6 +669,7 @@ pub fn log_plan_as_planned(conn: &mut Connection, plan_entry_id: i64) -> AppResu
             plan_entry_id: Some(plan_entry_id),
             meal_id: None,
             servings: None,
+            meal_version_id: None,
             label: None,
             items: None,
             note: None,
@@ -575,6 +684,7 @@ pub fn log_plan_as_planned(conn: &mut Connection, plan_entry_id: i64) -> AppResu
 }
 
 struct Existing {
+    source: String,
     plan_entry_id: Option<i64>,
     meal_log_id: Option<i64>,
     voided: bool,
@@ -582,7 +692,7 @@ struct Existing {
 
 fn existing(conn: &Connection, id: i64) -> AppResult<Existing> {
     conn.query_row(
-        "SELECT e.plan_entry_id, e.meal_log_id, EXISTS (SELECT 1 FROM intake_void v WHERE v.entry_id = e.id)
+        "SELECT e.plan_entry_id, e.meal_log_id, EXISTS (SELECT 1 FROM intake_void v WHERE v.entry_id = e.id), e.source
          FROM intake_entry e WHERE e.id = ?1",
         [id],
         |r| {
@@ -590,6 +700,7 @@ fn existing(conn: &Connection, id: i64) -> AppResult<Existing> {
                 plan_entry_id: r.get(0)?,
                 meal_log_id: r.get(1)?,
                 voided: r.get(2)?,
+                source: r.get(3)?,
             })
         },
     )
@@ -617,6 +728,12 @@ pub fn correct_intake(conn: &mut Connection, id: i64, input: LogInput) -> AppRes
     let ex = existing(conn, id)?;
     if ex.voided {
         return Err(AppError::validation("id", "El registro ya está anulado."));
+    }
+    if input.source.as_str() != ex.source {
+        return Err(AppError::validation(
+            "source",
+            "La corrección debe mantener el origen del registro.",
+        ));
     }
     if input.plan_entry_id != ex.plan_entry_id {
         return Err(AppError::validation(
@@ -793,7 +910,7 @@ pub fn load_intake(conn: &Connection, from: &str, to: &str) -> AppResult<Vec<Int
     {
         let mut st = conn.prepare_cached(
             "SELECT i.entry_id, i.food_id, i.food_name, i.role, i.edible_amount, i.per_100ml, i.whole_grain, i.change,
-                    i.planned_food_id, i.planned_food_name, i.planned_edible_amount
+                    i.planned_food_id, i.planned_food_name, i.planned_edible_amount, i.planned_position
              FROM intake_item i JOIN intake_entry e ON e.id = i.entry_id
              WHERE e.date BETWEEN ?1 AND ?2 ORDER BY i.entry_id, i.position",
         )?;
@@ -810,6 +927,7 @@ pub fn load_intake(conn: &Connection, from: &str, to: &str) -> AppResult<Vec<Int
                     per_100ml: r.get(5)?,
                     whole_grain: r.get(6)?,
                     change: ItemChange::parse(&change).unwrap_or(ItemChange::None),
+                    planned_position: r.get::<_, Option<i64>>(11)?.map(|p| p as usize),
                     planned_food_id: r.get(8)?,
                     planned_food_name: r.get(9)?,
                     planned_edible: r.get(10)?,
@@ -1479,6 +1597,7 @@ mod tests {
             plan_entry_id: None,
             meal_id: None,
             servings: None,
+            meal_version_id: None,
             label: None,
             items: Some(vec![item(id, g, None)]),
             note: None,
@@ -1569,6 +1688,7 @@ mod tests {
                 plan_entry_id: Some(e),
                 meal_id: None,
                 servings: None,
+                meal_version_id: None,
                 label: None,
                 items: Some(items),
                 note: Some("Sin pollo en casa".into()),
@@ -1595,6 +1715,7 @@ mod tests {
                 plan_entry_id: Some(e),
                 meal_id: None,
                 servings: None,
+                meal_version_id: None,
                 label: None,
                 items: None,
                 note: None,
@@ -1689,6 +1810,19 @@ mod tests {
             food_input(MON, POLLO, 50.0, ValueKind::Consumed, None)
         )
         .is_err());
+        let mut other = food_input(MON, POLLO, 50.0, ValueKind::Consumed, None);
+        other.source = IntakeSource::Built;
+        assert!(
+            correct_intake(&mut c, new_id, other).is_err(),
+            "no se cambia el origen"
+        );
+        // Los totales quedan sellados: no se añaden códigos a un registro anterior.
+        assert!(c
+            .execute(
+                "INSERT INTO intake_nutrient (entry_id, code, unit, value, status, items_with_data, items) VALUES (?1, 'zzz', 'g', 1, 'complete', 1, 1)",
+                [id]
+            )
+            .is_err());
         void_intake(&mut c, new_id, Some("duplicado".into())).unwrap();
         assert!(load_intake(&c, MON, MON).unwrap().is_empty());
     }
@@ -1816,5 +1950,57 @@ mod tests {
         assert_eq!(b.measurements.len(), 2);
         assert_eq!(b.series[0].points.len(), 1);
         assert!(!b.notice.is_empty());
+    }
+
+    #[test]
+    fn corregir_un_registro_del_plan_mantiene_las_diferencias() {
+        let mut c = setup();
+        let m = meal(
+            &mut c,
+            "Pollo con arroz",
+            1.0,
+            vec![ing(POLLO, 150.0, None), ing(ARROZ, 80.0, None)],
+        );
+        let e = plan(&mut c, MON, 1, m, None);
+        complete_entry(&mut c, e).unwrap();
+        let id = load_intake(&c, MON, MON).unwrap()[0].id;
+        let d = get_intake_draft(&c, id).unwrap();
+        assert_eq!(d.source, IntakeSource::Plan);
+        assert_eq!(d.items[1].planned_position, Some(1));
+        let mut items = d.items.clone();
+        items[1].ingredient.quantity.amount = 40.0;
+        items.remove(0);
+        let new_id = correct_intake(
+            &mut c,
+            id,
+            LogInput {
+                source: IntakeSource::Plan,
+                value_kind: ValueKind::Consumed,
+                date: None,
+                time_hhmm: None,
+                slot_position: None,
+                plan_entry_id: Some(e),
+                meal_id: None,
+                servings: None,
+                meal_version_id: None,
+                label: None,
+                items: Some(items),
+                note: None,
+                save_as_meal: None,
+            },
+        )
+        .unwrap();
+        let f = load_intake(&c, MON, MON).unwrap();
+        assert_eq!(f.len(), 1);
+        assert_eq!(f[0].id, new_id);
+        assert_eq!(f[0].items[0].change, ItemChange::Quantity);
+        assert_eq!(f[0].items[1].change, ItemChange::Removed);
+        // La entrada sigue completada con un meal_log nuevo; el anterior queda anulado.
+        let p = get_plan(&c, MON, MON).unwrap();
+        assert_eq!(p.days[0].entries[0].status, EntryStatus::Completed);
+        let voided: i64 = c
+            .query_row("SELECT COUNT(*) FROM meal_log_void", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(voided, 1);
     }
 }

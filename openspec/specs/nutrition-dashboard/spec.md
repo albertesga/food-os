@@ -1,10 +1,16 @@
-## ADDED Requirements
+# nutrition-dashboard Specification
+
+## Purpose
+
+TBD - created by archiving change add-nutrition-dashboard. Update Purpose after archive.
+
+## Requirements
 
 ### Requirement: Panel de hoy
-El panel SHALL mostrar para hoy el objetivo de energía vigente y, para energía, proteína, HC, grasa, fibra, fruta y verdura: objetivo (si existe), consumido, estimado, planificado pendiente y progreso (consumido / objetivo × 100, sin tope), cada uno por separado. SHALL mostrar las comidas completadas, omitidas y próximas. SHALL actualizarse al registrar sin recargar.
+El panel SHALL mostrar para hoy el objetivo de energía vigente y, para energía, proteína, HC, grasa, fibra, fruta y verdura: objetivo (si existe), consumido, estimado, importado, registrado (consumido + estimado + importado), planificado pendiente y progreso (registrado / objetivo × 100, sin tope), cada uno por separado. SHALL mostrar las comidas completadas, omitidas y próximas. SHALL actualizarse al registrar sin recargar.
 
 #### Scenario: Progreso
-- **GIVEN** objetivo de proteína 140 g y 70 g consumidos
+- **GIVEN** objetivo de proteína 140 g y 70 g registrados
 - **WHEN** se abre el panel
 - **THEN** la proteína muestra 50 % y el resto de objetivos se muestran por separado
 

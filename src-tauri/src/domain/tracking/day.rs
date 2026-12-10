@@ -406,6 +406,7 @@ pub fn day_report(d: DayInput) -> DayReport {
 }
 
 pub fn macro_split(intake: &[IntakeFacts]) -> MacroSplit {
+    // Fuente: [EU1169-XIV] (4 / 4 / 9 kcal/g), factores del motor de la Fase 3.
     let f = EnergyConvention::Eu1169Annex14.factors();
     let p = sum_stored("protein", "g", intake.iter());
     let c = sum_stored(super::intake::CARBOHYDRATE, "g", intake.iter());
@@ -698,6 +699,7 @@ pub(crate) mod tests {
             per_100ml: false,
             whole_grain: wg,
             change: ItemChange::None,
+            planned_position: None,
             planned_food_id: None,
             planned_food_name: None,
             planned_edible: None,
