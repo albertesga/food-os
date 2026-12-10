@@ -35,3 +35,10 @@ El motor SHALL informar la energía declarada (suma de la energía de los regist
 - **GIVEN** el registro FDC 173944 (89 kcal, 1,09 g proteína, 22,8 g HC totales, 0,33 g grasa por 100 g)
 - **WHEN** se calcula la distribución de 100 g
 - **THEN** la energía de los macros es 98,53 kcal, la declarada 89 kcal y la diferencia −9,53 kcal se muestra con la explicación de factores específicos de la fuente y HC totales
+
+### Requirement: Macros incompletos
+Si falta el dato de proteína, HC o grasa en algún ingrediente, o la energía declarada está incompleta, el motor MUST NOT calcular los % ni la diferencia con la energía declarada, y SHALL indicarlo; un macro ausente MUST NOT contar como 0.
+
+#### Scenario: Grasa sin dato
+- **WHEN** el registro del plátano no tiene dato de grasa
+- **THEN** los % de macros y la diferencia de energía quedan sin calcular y se avisa de que faltan datos

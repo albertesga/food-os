@@ -16,5 +16,5 @@
 - [x] 3.2 Comandos `calculate_meal`, `summarize_day`, `distribute_meal_targets`, `generate_targets` y tipos TS en `src/lib/` (sin UI)
 
 ## 4. Verificación
-- [ ] 4.1 Revisión con `science-reviewer` y `tauri-security-reviewer`
-- [ ] 4.2 Verificar con scripts/check.sh en verde
+- [x] 4.1 Revisión con `science-reviewer` y `tauri-security-reviewer`
+- [x] 4.2 Verificar con scripts/check.sh en verde

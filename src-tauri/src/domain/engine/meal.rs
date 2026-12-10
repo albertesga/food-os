@@ -41,7 +41,8 @@ pub struct MealResult {
 
 pub type FoodIndex = BTreeMap<String, CalcFood>;
 
-pub fn calculate_meal(input: &MealCalcInput, foods: &FoodIndex) -> AppResult<MealResult> {
+/// Límites de tamaño, comprobados también en `commands` antes de leer la BD.
+pub fn validate_shape(input: &MealCalcInput) -> AppResult<()> {
     if !input.servings.is_finite() || input.servings <= 0.0 || input.servings > MAX_SERVINGS {
         return Err(AppError::validation(
             "servings",
@@ -54,16 +55,30 @@ pub fn calculate_meal(input: &MealCalcInput, foods: &FoodIndex) -> AppResult<Mea
             format!("Máximo {MAX_INGREDIENTS} ingredientes."),
         ));
     }
+    if let Some(k) = input
+        .ingredients
+        .iter()
+        .position(|i| i.food_id.is_empty() || i.food_id.len() > MAX_ID_LEN)
+    {
+        return Err(AppError::validation(
+            format!("ingredients.{k}.foodId"),
+            "Identificador de alimento no válido.",
+        ));
+    }
+    Ok(())
+}
+
+pub const MAX_ID_LEN: usize = 200;
+
+pub fn calculate_meal(input: &MealCalcInput, foods: &FoodIndex) -> AppResult<MealResult> {
+    validate_shape(input)?;
     let ingredients = input
         .ingredients
         .iter()
         .enumerate()
         .map(|(k, i)| {
             let food = foods.get(&i.food_id).ok_or_else(|| {
-                AppError::validation(
-                    format!("ingredients.{k}.foodId"),
-                    format!("No existe el alimento {}.", i.food_id),
-                )
+                AppError::validation(format!("ingredients.{k}.foodId"), "No existe el alimento.")
             })?;
             calculate_ingredient(food, i, k)
         })
@@ -102,7 +117,12 @@ pub(crate) mod tests {
 
     /// Comida de referencia: arroz crudo 75 g, pollo asado 150 g, brócoli hervido 200 g, aceite 10 g.
     pub fn reference_meal(servings: f64) -> (MealCalcInput, FoodIndex) {
-        let (r, c, b, o) = (rice_raw(), chicken_roasted(), broccoli_boiled(), olive_oil());
+        let (r, c, b, o) = (
+            rice_raw(),
+            chicken_roasted(),
+            broccoli_boiled(),
+            olive_oil(),
+        );
         (
             MealCalcInput {
                 ingredients: vec![
@@ -135,7 +155,10 @@ pub(crate) mod tests {
             56.6075
         ));
         // Fibra: 0,975 + 0 + 6,6 + 0 = 7,575 g
-        assert!(close(find(&m.total, "fiber").unwrap().value.unwrap(), 7.575));
+        assert!(close(
+            find(&m.total, "fiber").unwrap().value.unwrap(),
+            7.575
+        ));
         // Vitamina C solo en brócoli → parcial, no 0
         let c = find(&m.total, "vitamin_c").unwrap();
         assert_eq!(c.status, TotalStatus::Partial);
@@ -152,7 +175,10 @@ pub(crate) mod tests {
         assert!(close(e.carbohydrate.kcal.unwrap(), 297.44));
         assert!(close(e.fat.kcal.unwrap(), 150.03));
         assert!(close(e.denominator_kcal, 673.9));
-        assert!(close(e.protein.pct_of_macro_energy.unwrap(), 226.43 / 673.9 * 100.0));
+        assert!(close(
+            e.protein.pct_of_macro_energy.unwrap(),
+            226.43 / 673.9 * 100.0
+        ));
         assert!(close(e.difference_kcal.unwrap(), 679.65 - 673.9));
     }
 
@@ -198,7 +224,10 @@ pub(crate) mod tests {
             &FoodIndex::new(),
         )
         .unwrap();
-        assert_eq!(find(&m.total, "energy_kcal").unwrap().status, TotalStatus::Empty);
+        assert_eq!(
+            find(&m.total, "energy_kcal").unwrap().status,
+            TotalStatus::Empty
+        );
         assert_eq!(m.energy.protein.pct_of_macro_energy, None);
     }
 }

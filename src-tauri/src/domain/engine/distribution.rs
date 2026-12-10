@@ -62,6 +62,7 @@ pub enum DiscrepancyKind {
 pub struct Discrepancy {
     pub field: String,
     pub daily: f64,
+    /// Suma asignada; 0 si ninguna comida tiene valor para ese campo.
     pub allocated: f64,
     /// asignado − diario.
     pub difference: f64,
@@ -112,7 +113,8 @@ pub fn distribute_targets(
                 ));
             }
         }
-        m.fixed.validate_non_negative(&format!("meals.{i}.fixed."))?;
+        m.fixed
+            .validate_non_negative(&format!("meals.{i}.fixed."))?;
         m.manual
             .validate_non_negative(&format!("meals.{i}.manual."))?;
     }
@@ -255,7 +257,10 @@ mod tests {
         assert!(close(e[0], 600.0) && close(e[1], 800.0) && close(e[2], 400.0));
         assert_eq!(d.pct_sum, Some(90.0));
         let x = &d.discrepancies[0];
-        assert_eq!((x.field.as_str(), x.kind), ("energyKcal", DiscrepancyKind::Under));
+        assert_eq!(
+            (x.field.as_str(), x.kind),
+            ("energyKcal", DiscrepancyKind::Under)
+        );
         assert!(close(x.difference, -200.0));
         // los valores no se reescalan
         assert!(close(d.allocated.energy_kcal.unwrap(), 1800.0));

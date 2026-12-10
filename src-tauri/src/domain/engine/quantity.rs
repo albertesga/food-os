@@ -94,7 +94,11 @@ pub struct Step {
 
 /// Conversión de estado elegida una sola vez. No hay camino que aplique el rendimiento dos veces.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case", rename_all_fields = "camelCase", tag = "kind")]
+#[serde(
+    rename_all = "snake_case",
+    rename_all_fields = "camelCase",
+    tag = "kind"
+)]
 pub enum Conversion {
     None,
     /// Registro crudo, pesado cocinado en `cooked_state`: g_crudo = g_cocinado × 100 / rendimiento.
@@ -105,7 +109,10 @@ pub enum Conversion {
         origin: String,
     },
     /// Registro cocinado, pesado crudo: g_cocinado = g_crudo × rendimiento / 100. Sin retención.
-    CookedRecordWeighedRaw { yield_pct: f64, origin: String },
+    CookedRecordWeighedRaw {
+        yield_pct: f64,
+        origin: String,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -121,6 +128,15 @@ pub struct Resolved {
     pub steps: Vec<Step>,
 }
 
+/// Tope de entrada: *criterio FOOD OS* para evitar desbordamientos (100 000 en la unidad elegida).
+pub const MAX_AMOUNT: f64 = 100_000.0;
+/// Rendimiento de cocción aceptado (%): *criterio FOOD OS* (1–1000 %).
+pub const YIELD_RANGE: (f64, f64) = (1.0, 1000.0);
+
+pub fn valid_yield(y: f64) -> bool {
+    y.is_finite() && (YIELD_RANGE.0..=YIELD_RANGE.1).contains(&y)
+}
+
 pub fn is_cooked(s: PreparationState) -> bool {
     matches!(
         s,
@@ -132,23 +148,23 @@ pub fn is_cooked(s: PreparationState) -> bool {
     )
 }
 
-fn positive(field: &str, v: f64, what: &str) -> AppResult<f64> {
-    if v.is_finite() && v > 0.0 {
+fn positive_max(field: &str, v: f64, what: &str) -> AppResult<f64> {
+    if v.is_finite() && v > 0.0 && v <= MAX_AMOUNT {
         Ok(v)
     } else {
         Err(AppError::validation(
             field,
-            format!("{what} debe ser un número mayor que 0."),
+            format!("{what} debe estar entre 0 y {MAX_AMOUNT} g."),
         ))
     }
 }
 
 pub fn resolve(food: &CalcFood, q: &QuantityInput, field: &str) -> AppResult<Resolved> {
     let f = |s: &str| format!("{field}.{s}");
-    if !q.amount.is_finite() || q.amount < 0.0 {
+    if !q.amount.is_finite() || q.amount < 0.0 || q.amount > MAX_AMOUNT {
         return Err(AppError::validation(
             f("amount"),
-            "La cantidad debe ser un número mayor o igual que 0.",
+            format!("La cantidad debe estar entre 0 y {MAX_AMOUNT}."),
         ));
     }
     let mut steps = Vec::new();
@@ -179,12 +195,9 @@ pub fn resolve(food: &CalcFood, q: &QuantityInput, field: &str) -> AppResult<Res
             let p = food
                 .portions
                 .iter()
-                .find(|p| p.label == label)
+                .find(|p| p.label == label && p.gram_weight.is_finite() && p.gram_weight > 0.0)
                 .ok_or_else(|| {
-                    AppError::validation(
-                        f("portionLabel"),
-                        format!("La ración «{label}» no existe en el registro {}.", food.id),
-                    )
+                    AppError::validation(f("portionLabel"), "La ración no existe en el registro.")
                 })?;
             let per = p.gram_weight / p.amount.filter(|a| *a > 0.0).unwrap_or(1.0);
             let v = q.amount * per;
@@ -215,12 +228,15 @@ pub fn resolve(food: &CalcFood, q: &QuantityInput, field: &str) -> AppResult<Res
     let edible = match q.measured_as {
         MeasuredAs::Edible => entered,
         MeasuredAs::AsPurchased => {
-            let pct = food.edible_portion_pct.ok_or_else(|| {
-                AppError::validation(
-                    f("measuredAs"),
-                    "El registro no tiene % de porción comestible: pesa solo la parte comestible.",
-                )
-            })?;
+            let pct = food
+                .edible_portion_pct
+                .filter(|p| p.is_finite() && *p > 0.0 && *p <= 100.0)
+                .ok_or_else(|| {
+                    AppError::validation(
+                        f("measuredAs"),
+                        "El registro no tiene un % de porción comestible válido: pesa solo la parte comestible.",
+                    )
+                })?;
             let v = entered * pct / 100.0;
             steps.push(Step {
                 kind: StepKind::EdiblePortion,
@@ -238,12 +254,12 @@ pub fn resolve(food: &CalcFood, q: &QuantityInput, field: &str) -> AppResult<Res
                     "El peso con líquido solo se usa con registros de producto escurrido.",
                 ));
             }
-            let net = positive(
+            let net = positive_max(
                 &f("labelNetG"),
                 q.label_net_g.unwrap_or(f64::NAN),
                 "El peso neto",
             )?;
-            let drained = positive(
+            let drained = positive_max(
                 &f("labelDrainedG"),
                 q.label_drained_g.unwrap_or(f64::NAN),
                 "El peso escurrido",
@@ -339,7 +355,15 @@ fn find_yield(
     field: &str,
 ) -> AppResult<(f64, String)> {
     if let Some(y) = q.user_yield_pct {
-        let y = positive(&format!("{field}.userYieldPct"), y, "El rendimiento")?;
+        if !valid_yield(y) {
+            return Err(AppError::validation(
+                format!("{field}.userYieldPct"),
+                format!(
+                    "El rendimiento debe estar entre {} y {} %.",
+                    YIELD_RANGE.0, YIELD_RANGE.1
+                ),
+            ));
+        }
         return Ok((y, "medido por el usuario".into()));
     }
     food.yields
@@ -350,7 +374,9 @@ fn find_yield(
             } else {
                 y.cooked_food_id.as_deref()
             };
-            side == Some(food.id.as_str()) && (y.method.is_none() || y.method == method)
+            side == Some(food.id.as_str())
+                && (y.method.is_none() || y.method == method)
+                && valid_yield(y.yield_pct)
         })
         .map(|y| (y.yield_pct, format!("{} · {}", y.source_id, y.source_ref)))
         .ok_or_else(|| {
@@ -409,6 +435,19 @@ mod tests {
         };
         let r = resolve(&olive_oil(), &q, "q").unwrap();
         assert!(close(r.record_amount, 27.0));
+        // 884 kcal/100 g × 27 g = 238,68 kcal
+        let i = crate::domain::engine::ingredient::calculate_ingredient(
+            &olive_oil(),
+            &crate::domain::engine::ingredient::IngredientInput {
+                food_id: olive_oil().id,
+                quantity: q.clone(),
+                role: None,
+                allocation: vec![],
+            },
+            0,
+        )
+        .unwrap();
+        assert!(close(i.value("energy_kcal").unwrap(), 238.68));
         let mut bad = q.clone();
         bad.portion_label = Some("cup".into());
         assert!(resolve(&olive_oil(), &bad, "q").is_err());
@@ -453,7 +492,10 @@ mod tests {
         assert!(close(r.record_amount, 50.0));
         assert!(close(r.edible_as_weighed, 150.0));
         assert_eq!(
-            r.steps.iter().filter(|s| s.kind == StepKind::CookingYield).count(),
+            r.steps
+                .iter()
+                .filter(|s| s.kind == StepKind::CookingYield)
+                .count(),
             1
         );
         assert_eq!(r.steps[0].origin, "medido por el usuario");
@@ -515,11 +557,27 @@ mod tests {
     fn cantidades_no_validas() {
         assert!(resolve(&rice_raw(), &QuantityInput::grams(-1.0), "q").is_err());
         assert!(resolve(&rice_raw(), &QuantityInput::grams(f64::NAN), "q").is_err());
+        assert!(resolve(&rice_raw(), &QuantityInput::grams(1e308), "q").is_err());
         let q = QuantityInput {
             weighed_state: Some(PreparationState::Cooked),
             user_yield_pct: Some(0.0),
             ..QuantityInput::grams(100.0)
         };
         assert!(resolve(&rice_raw(), &q, "q").is_err());
+        // rendimiento publicado no válido: se ignora → sin rendimiento → error
+        let mut r = rice_raw();
+        r.yields.push(CookingYield {
+            raw_food_id: Some(r.id.clone()),
+            cooked_food_id: None,
+            method: None,
+            yield_pct: 0.0,
+            source_id: "test".into(),
+            source_ref: "prueba".into(),
+        });
+        let q = QuantityInput {
+            weighed_state: Some(PreparationState::Cooked),
+            ..QuantityInput::grams(100.0)
+        };
+        assert!(resolve(&r, &q, "q").is_err());
     }
 }

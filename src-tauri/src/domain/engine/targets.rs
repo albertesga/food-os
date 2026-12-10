@@ -61,13 +61,18 @@ pub fn generate_targets(
     }
     let estimate = estimate_energy(profile, adjustment_pct)?;
     let mut notes = Vec::new();
-    let estimated_energy = (estimate.energy_kcal.low == estimate.energy_kcal.high)
-        .then_some(estimate.energy_kcal.low);
+    let estimated_energy =
+        (estimate.energy_kcal.low == estimate.energy_kcal.high).then_some(estimate.energy_kcal.low);
     if estimated_energy.is_none() && manual.energy_kcal.is_none() {
-        notes.push("Sin sexo indicado la estimación es un rango: elige la energía para proponer macros.".into());
+        notes.push(
+            "Sin sexo indicado la estimación es un rango: elige la energía para proponer macros."
+                .into(),
+        );
     }
     if estimate.limited_to_bmr {
-        notes.push("El déficit se limitó para no quedar por debajo del metabolismo basal estimado.".into());
+        notes.push(
+            "El déficit se limitó para no quedar por debajo del metabolismo basal estimado.".into(),
+        );
     }
     let energy = manual.energy_kcal.or(estimated_energy);
     let proposal = energy
@@ -124,7 +129,7 @@ pub fn generate_targets(
             "No se usa el IMC: peso y altura solo entran en la ecuación de metabolismo basal, y el IMC no describe la composición corporal ni la salud.".into(),
             "Valores de referencia poblacionales, no una prescripción.".into(),
         ],
-        uncertainty: "Estimación poblacional: el error individual de las ecuaciones de metabolismo basal es grande. Revisa la energía con la evolución real del peso en 2–4 semanas.".into(),
+        uncertainty: "Estimación poblacional: el error individual de las ecuaciones de metabolismo basal es grande. Revisa la energía con la evolución real del peso en 2–4 semanas (plazo: criterio FOOD OS).".into(),
         estimate,
         proposal,
         targets: NutrientValues::from_array(merged),

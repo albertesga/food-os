@@ -86,6 +86,7 @@ pub struct DaySummary {
 }
 
 pub const MAX_SLOTS: usize = 12;
+pub const MAX_TARGETS: usize = 60;
 
 fn unit_of(code: &str) -> AppResult<String> {
     if code == CARBOHYDRATE {
@@ -93,7 +94,7 @@ fn unit_of(code: &str) -> AppResult<String> {
     }
     nutrients::find(code)
         .map(|d| d.unit.as_str().to_string())
-        .ok_or_else(|| AppError::validation("targets", format!("Nutriente desconocido: {code}.")))
+        .ok_or_else(|| AppError::validation("targets", "Nutriente desconocido."))
 }
 
 /// Objetivos de la Fase 1 → filas del día. Los micronutrientes de texto libre que no son un código
@@ -141,14 +142,11 @@ fn carbs_by(slots: &[SlotSummary], status: SlotStatus) -> Total {
     sum_parts(
         CARBOHYDRATE,
         "g",
-        slots
-            .iter()
-            .filter(|s| s.status == status)
-            .filter_map(|s| {
-                s.meal
-                    .as_ref()
-                    .map(|m| (s.position, Part::from(&m.energy.carbohydrate.grams)))
-            }),
+        slots.iter().filter(|s| s.status == status).filter_map(|s| {
+            s.meal
+                .as_ref()
+                .map(|m| (s.position, Part::from(&m.energy.carbohydrate.grams)))
+        }),
     )
 }
 
@@ -161,6 +159,20 @@ pub fn summarize_day(
         return Err(AppError::validation(
             "slots",
             format!("Máximo {MAX_SLOTS} comidas al día."),
+        ));
+    }
+    for (k, s) in slots.iter().enumerate() {
+        if s.name.trim().is_empty() || s.name.trim().chars().count() > 40 {
+            return Err(AppError::validation(
+                format!("slots.{k}.name"),
+                "Pon un nombre (máx. 40 caracteres).",
+            ));
+        }
+    }
+    if targets.len() > MAX_TARGETS {
+        return Err(AppError::validation(
+            "targets",
+            format!("Máximo {MAX_TARGETS} objetivos."),
         ));
     }
     for (i, t) in targets.iter().enumerate() {
@@ -196,7 +208,7 @@ pub fn summarize_day(
             };
             Ok(SlotSummary {
                 position: k,
-                name: s.name.trim().chars().take(40).collect(),
+                name: s.name.trim().to_string(),
                 meal_type: s.meal_type,
                 status: s.status,
                 meal,
@@ -226,7 +238,8 @@ pub fn summarize_day(
                 }
             };
             let consumed = pick(&logged, SlotStatus::Logged);
-            let other = |list: &[Total], st: SlotStatus| has(st).then(|| pick(list, st).value).flatten();
+            let other =
+                |list: &[Total], st: SlotStatus| has(st).then(|| pick(list, st).value).flatten();
             let c = consumed.value;
             DayRow {
                 unit: unit_of(&t.code).unwrap_or_default(),
@@ -247,10 +260,16 @@ pub fn summarize_day(
 
     let mut notes = Vec::new();
     if !not_logged.is_empty() {
-        notes.push("Hay comidas sin registrar: no se cuentan como 0 kcal y el restante es provisional.".into());
+        notes.push(
+            "Hay comidas sin registrar: no se cuentan como 0 kcal y el restante es provisional."
+                .into(),
+        );
     }
     if has(SlotStatus::Estimated) || has(SlotStatus::Planned) {
-        notes.push("Lo estimado y lo planificado se muestran aparte; no forman parte del consumido.".into());
+        notes.push(
+            "Lo estimado y lo planificado se muestran aparte; no forman parte del consumido."
+                .into(),
+        );
     }
     Ok(DaySummary {
         slots: summaries,

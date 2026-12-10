@@ -59,10 +59,7 @@ pub fn load_calc_food(conn: &Connection, id: &str) -> AppResult<CalcFood> {
         kind,
     )) = row
     else {
-        return Err(AppError::validation(
-            "foodId",
-            format!("No existe el alimento {id}."),
-        ));
+        return Err(AppError::validation("foodId", "No existe el alimento."));
     };
     if kind == "concept" {
         return Err(AppError::validation(

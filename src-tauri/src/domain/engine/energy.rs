@@ -55,7 +55,8 @@ pub enum CarbBasis {
 pub struct MacroEnergy {
     pub grams: Total,
     pub kcal: Option<f64>,
-    /// % de `denominatorKcal`, no de la energía declarada ni del objetivo.
+    /// % de `denominatorKcal`, no de la energía declarada ni del objetivo. `None` si algún macro
+    /// está incompleto.
     pub pct_of_macro_energy: Option<f64>,
 }
 
@@ -77,12 +78,13 @@ pub struct EnergyDistribution {
     pub fat: MacroEnergy,
     /// Base de HC por ingrediente (misma posición que los ingredientes).
     pub carb_basis: Vec<CarbBasis>,
-    /// Energía de proteína + HC + grasa: denominador de los %.
+    /// Energía de proteína + HC + grasa: denominador de los %. Con macros incompletos es solo la
+    /// suma de lo conocido y no se usa para % ni diferencias.
     pub denominator_kcal: f64,
     pub denominator_label: String,
     /// Suma de la energía declarada por los registros (`energy_kcal`).
     pub declared_energy_kcal: Total,
-    /// Declarada − macros. Solo se muestra; nada se reescala.
+    /// Declarada − macros. Solo se muestra; nada se reescala. `None` si falta algún dato.
     pub difference_kcal: Option<f64>,
     /// Componentes conocidos que explican parte de la diferencia.
     pub explained: Vec<EnergyComponent>,
@@ -139,8 +141,15 @@ pub fn energy_distribution(
         kcal(&carb_g, f.carbohydrate),
         kcal(&fat_g, f.fat),
     );
+    let macros_complete = [&protein_g, &carb_g, &fat_g]
+        .iter()
+        .all(|t| t.is_complete());
+    // Con algún macro incompleto no hay denominador fiable: ni % ni diferencia (ausente ≠ 0).
     let denominator = pk.unwrap_or(0.0) + ck.unwrap_or(0.0) + fk.unwrap_or(0.0);
-    let pct = |k: Option<f64>| k.filter(|_| denominator > 0.0).map(|k| k / denominator * 100.0);
+    let pct = |k: Option<f64>| {
+        k.filter(|_| macros_complete && denominator > 0.0)
+            .map(|k| k / denominator * 100.0)
+    };
 
     let declared = sum_parts(
         "energy_kcal",
@@ -150,7 +159,10 @@ pub fn energy_distribution(
             .enumerate()
             .map(|(k, i)| (k, part(i, "energy_kcal"))),
     );
-    let difference = declared.value.map(|d| d - denominator);
+    let difference = declared
+        .value
+        .filter(|_| macros_complete && declared.is_complete())
+        .map(|d| d - denominator);
 
     // Componentes conocidos que aportan energía fuera de los tres macros.
     let mut explained = Vec::new();
@@ -186,7 +198,7 @@ pub fn energy_distribution(
         .iter()
         .any(|t| !matches!(t.status, TotalStatus::Complete | TotalStatus::Empty))
     {
-        notes.push("Faltan datos de algún macronutriente: los porcentajes se calculan solo con los valores conocidos.".into());
+        notes.push("Faltan datos de algún macronutriente: no se calculan porcentajes ni la diferencia con la energía declarada.".into());
     }
     if !declared.is_complete() && declared.status != TotalStatus::Empty {
         notes.push("La energía declarada está incompleta: falta en algún registro.".into());
@@ -290,6 +302,19 @@ mod tests {
         assert!(close(d.explained[0].kcal, 10.0));
         assert!(close(d.unexplained_kcal.unwrap(), 32.0));
         assert_eq!(d.carb_basis, vec![CarbBasis::Available]);
+    }
+
+    #[test]
+    fn macro_ausente_no_cuenta_como_cero() {
+        // Plátano sin dato de grasa: ni % ni diferencia con la energía declarada.
+        let mut f = banana();
+        f.nutrients.retain(|n| n.code != "fat_total");
+        let d = energy_distribution(&[ing(&f, 100.0, 0)], EnergyConvention::Eu1169Annex14);
+        assert_eq!(d.fat.grams.status, TotalStatus::Missing);
+        assert_eq!(d.protein.pct_of_macro_energy, None);
+        assert_eq!(d.difference_kcal, None);
+        assert_eq!(d.unexplained_kcal, None);
+        assert!(close(d.declared_energy_kcal.value.unwrap(), 89.0));
     }
 
     #[test]

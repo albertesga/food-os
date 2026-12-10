@@ -118,7 +118,12 @@ pub fn sum_parts(code: &str, unit: &str, parts: impl IntoIterator<Item = (usize,
             Part::Missing => missing_in.push(i),
         }
     }
-    let status = match (n, value.is_some(), missing_in.is_empty(), trace_in.is_empty()) {
+    let status = match (
+        n,
+        value.is_some(),
+        missing_in.is_empty(),
+        trace_in.is_empty(),
+    ) {
         (0, ..) => TotalStatus::Empty,
         (_, true, true, _) => TotalStatus::Complete,
         (_, true, false, _) => TotalStatus::Partial,
@@ -153,7 +158,9 @@ pub fn sum_amount_lists<'a>(lists: impl Iterator<Item = &'a [Amount]> + Clone) -
         .collect()
 }
 
-pub fn sum_total_lists<'a>(lists: impl Iterator<Item = (usize, &'a [Total])> + Clone) -> Vec<Total> {
+pub fn sum_total_lists<'a>(
+    lists: impl Iterator<Item = (usize, &'a [Total])> + Clone,
+) -> Vec<Total> {
     NUTRIENTS
         .iter()
         .map(|d| {
@@ -201,7 +208,11 @@ mod tests {
 
     #[test]
     fn parcial_se_propaga() {
-        let t = sum_parts("fiber", "g", [(0, Part::Partial(2.0)), (1, Part::Known(1.0))]);
+        let t = sum_parts(
+            "fiber",
+            "g",
+            [(0, Part::Partial(2.0)), (1, Part::Known(1.0))],
+        );
         assert_eq!((t.value, t.status), (Some(3.0), TotalStatus::Partial));
         assert_eq!(t.missing_in, vec![0]);
     }

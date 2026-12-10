@@ -1,10 +1,10 @@
-# daily-nutrition
+# daily-nutrition Specification
 
 ## Purpose
 
 Agregación diaria de comidas y comparación con los objetivos, distinguiendo registrado, estimado, planificado y no registrado.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Comparación con objetivos
 Para energía, proteína, HC, grasa, fibra y micronutrientes seleccionados, el día SHALL mostrar objetivo, consumido, restante (objetivo − consumido) y % alcanzado (consumido / objetivo × 100, sin tope).
@@ -24,5 +24,5 @@ Una franja sin registrar MUST NOT contar como 0 kcal: el día SHALL marcarse inc
 El consumido SHALL incluir solo comidas registradas; las estimadas y planificadas SHALL sumarse en totales separados.
 
 #### Scenario: Comida planificada
-- **WHEN** la cena está planificada con 700 kcal
-- **THEN** el consumido no cambia y el total planificado es 700 kcal
+- **WHEN** la cena está planificada con 500 kcal
+- **THEN** el consumido no cambia y el total planificado es 500 kcal

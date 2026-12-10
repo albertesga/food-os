@@ -120,9 +120,7 @@ pub fn calculate_ingredient(
                 Some(n) if n.status.needs_value() && n.value.is_some() => {
                     (AmountStatus::Known, n.value)
                 }
-                Some(n)
-                    if matches!(n.status, ValueStatus::Trace | ValueStatus::BelowDetection) =>
-                {
+                Some(n) if matches!(n.status, ValueStatus::Trace | ValueStatus::BelowDetection) => {
                     (AmountStatus::Trace, None)
                 }
                 _ => (AmountStatus::Missing, None),
@@ -137,11 +135,12 @@ pub fn calculate_ingredient(
                 retention_missing: false,
             };
             if let (Some(state), AmountStatus::Known) = (cooked_from_raw, status) {
-                match food
-                    .retention
-                    .iter()
-                    .find(|f| f.preparation_state == state && f.nutrient_code == d.code)
-                {
+                match food.retention.iter().find(|f| {
+                    f.preparation_state == state
+                        && f.nutrient_code == d.code
+                        && f.retention_pct.is_finite()
+                        && (0.0..=100.0).contains(&f.retention_pct)
+                }) {
                     Some(f) => {
                         a.value = a.value.map(|v| v * f.retention_pct / 100.0);
                         a.retention_pct = Some(f.retention_pct);
@@ -312,8 +311,8 @@ mod tests {
         // El registro hervido ya incluye la retención: no se aplica.
         let mut boiled = broccoli_boiled();
         boiled.retention = raw.retention.clone();
-        let r = calculate_ingredient(&boiled, &input(&boiled, QuantityInput::grams(100.0)), 0)
-            .unwrap();
+        let r =
+            calculate_ingredient(&boiled, &input(&boiled, QuantityInput::grams(100.0)), 0).unwrap();
         assert!(close(r.value("vitamin_c").unwrap(), 64.9));
         assert_eq!(r.amount("vitamin_c").unwrap().retention_pct, None);
     }

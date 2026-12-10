@@ -38,23 +38,21 @@ pub fn plate_composition(ingredients: &[IngredientResult]) -> PlateComposition {
     let mut groups: Vec<GroupShare> = Vec::new();
     let (mut unclassified_g, mut unclassified) = (0.0, Vec::new());
     let mut excluded = Vec::new();
-    let mut add = |role: CulinaryRole, g: f64, pos: usize| match groups
-        .iter_mut()
-        .find(|s| s.role == role)
-    {
-        Some(s) => {
-            s.grams += g;
-            if !s.ingredients.contains(&pos) {
-                s.ingredients.push(pos);
+    let mut add =
+        |role: CulinaryRole, g: f64, pos: usize| match groups.iter_mut().find(|s| s.role == role) {
+            Some(s) => {
+                s.grams += g;
+                if !s.ingredients.contains(&pos) {
+                    s.ingredients.push(pos);
+                }
             }
-        }
-        None => groups.push(GroupShare {
-            role,
-            grams: g,
-            pct: None,
-            ingredients: vec![pos],
-        }),
-    };
+            None => groups.push(GroupShare {
+                role,
+                grams: g,
+                pct: None,
+                ingredients: vec![pos],
+            }),
+        };
     for (k, i) in ingredients.iter().enumerate() {
         if i.food.basis == crate::domain::composition::Basis::Per100ml {
             excluded.push(k);

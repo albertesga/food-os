@@ -16,6 +16,7 @@ use crate::domain::meals::NutrientValues;
 use crate::error::{AppError, AppResult};
 
 pub fn calculate_meal_with(conn: &Connection, meal: &MealCalcInput) -> AppResult<MealResult> {
+    meal::validate_shape(meal)?;
     let foods = calc_repo::load_index(conn, meal.ingredients.iter().map(|i| i.food_id.as_str()))?;
     meal::calculate_meal(meal, &foods)
 }
@@ -40,8 +41,25 @@ pub fn summarize_day_with(
             .map(|v| daily::targets_from_daily(&v.targets))
             .unwrap_or_default(),
     };
+    if slots.len() > daily::MAX_SLOTS {
+        return Err(AppError::validation(
+            "slots",
+            format!("Máximo {} comidas al día.", daily::MAX_SLOTS),
+        ));
+    }
+    for (k, s) in slots.iter().enumerate() {
+        if let Some(m) = &s.meal {
+            meal::validate_shape(m).map_err(|e| match e {
+                AppError::Validation { field, message } => {
+                    AppError::validation(format!("slots.{k}.meal.{field}"), message)
+                }
+                e => e,
+            })?;
+        }
+    }
     let ids = slots
         .iter()
+        .filter(|s| s.status != daily::SlotStatus::NotLogged)
         .filter_map(|s| s.meal.as_ref())
         .flat_map(|m| m.ingredients.iter().map(|i| i.food_id.as_str()));
     let foods = calc_repo::load_index(conn, ids)?;
@@ -109,7 +127,11 @@ pub async fn generate_targets(
     adjustment_pct: Option<f64>,
     manual: Option<NutrientValues>,
 ) -> AppResult<TargetRecord> {
-    generate_targets_with(&lock(&state)?.db, adjustment_pct, &manual.unwrap_or_default())
+    generate_targets_with(
+        &lock(&state)?.db,
+        adjustment_pct,
+        &manual.unwrap_or_default(),
+    )
 }
 
 #[cfg(test)]

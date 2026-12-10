@@ -11,10 +11,11 @@
 | Día: agregación y comparación con objetivos | domain | `engine/daily.rs` |
 | Reparto de objetivos por comida | domain | `engine/distribution.rs` |
 | Registro de generación de objetivos | domain | `engine/targets.rs` (envuelve `nutrition::estimate_energy`) |
+| Validación de entrada (rangos, topes: cantidad ≤ 100 000, rendimiento 1–1000 %, retención 0–100 %; *criterio FOOD OS*) | domain + commands (antes de leer la BD) | `engine/{quantity,meal,daily}.rs`, `commands/engine.rs` |
 | Cargador de registros para el motor | db | `src-tauri/src/db/calc_repo.rs` |
 | Comandos IPC finos | commands | `src-tauri/src/commands/engine.rs` |
 
-Sin cambios en frontend, migraciones, capabilities, CSP ni dependencias. `domain/engine/` no importa `tauri` ni `rusqlite`.
+Frontend: solo tipos y cliente IPC en `src/lib/engine.ts` (sin pantallas). Sin cambios en migraciones, capabilities, CSP ni dependencias. `domain/engine/` no importa `tauri` ni `rusqlite`.
 
 ## Convenciones de cálculo
 
@@ -42,8 +43,8 @@ Sin cambios en frontend, migraciones, capabilities, CSP ni dependencias. `domain
 Factores [EU1169-XIV]: HC 4, proteína 4, grasa 9, fibra 2, alcohol 7 kcal/g.
 
 - HC por ingrediente: `carbohydrate_available` → `carbohydrate_label` → `carbohydrate_total` (USDA "by difference", incluye fibra). La base usada se informa por ingrediente; si alguna es `total`, el resultado lo avisa (sobreestima la energía de HC respecto a la convención UE). Nunca se resta la fibra para fabricar HC disponibles (regla de Fase 2).
-- `% macro = kcal_macro / (kcal_P + kcal_HC + kcal_G)`; el denominador se etiqueta `energy_from_three_macros`.
-- Se informa también la energía declarada (suma de `energy_kcal` de los registros, con su estado de completitud), la diferencia `declarada − macros` y los componentes conocidos que la explican (fibra × 2 si los HC son disponibles, alcohol × 7). El resto queda como "no explicado", con la nota de que la fuente puede usar factores específicos (p. ej., USDA SR Legacy para plátano: 3,36/8,37/3,6). Nada se reescala.
+- `% macro = kcal_macro / (kcal_P + kcal_HC + kcal_G)`; el denominador se etiqueta «Energía de proteína + hidratos de carbono + grasa» (`DENOMINATOR_LABEL`). Si algún macro o la energía declarada están incompletos, no se calculan % ni diferencia.
+- Se informa también la energía declarada (suma de `energy_kcal` de los registros, con su estado de completitud), la diferencia `declarada − macros` y los componentes conocidos que la explican (fibra × 2 si los HC son disponibles, alcohol × 7). El resto queda como "no explicado", con la nota de que la fuente puede usar factores específicos (p. ej., USDA SR Legacy para plátano: P/G/HC 3,36/8,37/3,6 kcal/g). Nada se reescala.
 
 ### Composición del plato
 
