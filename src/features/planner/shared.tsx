@@ -12,7 +12,7 @@ const STATE_CLASS: Record<AllocationState, string> = {
 };
 
 export function StateBadge({ state }: { state: AllocationState }) {
-  return <span className={cn('rounded-full px-2 py-0.5 text-[11px] font-medium', STATE_CLASS[state])}>{STATE_LABEL[state]}</span>;
+  return <span className={cn('whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium', STATE_CLASS[state])}>{STATE_LABEL[state]}</span>;
 }
 
 /** kcal · P · HC · G · fibra de una entrada (valores ya calculados por el backend). */
@@ -46,11 +46,11 @@ export function AllocationTable({ rows, compact = false }: { rows: AllocationRow
     <table className="w-full text-xs">
       <thead>
         <tr className="text-left text-muted">
-          <th className="py-1 font-medium">Nutriente</th>
-          <th className="py-1 text-right font-medium">Planificado</th>
-          <th className="py-1 text-right font-medium">Objetivo</th>
-          {!compact && <th className="py-1 text-right font-medium">Diferencia</th>}
-          <th className="py-1 text-right font-medium">Estado</th>
+          <th className="py-1 pr-3 font-medium">Nutriente</th>
+          <th className="py-1 pl-3 text-right font-medium">Planificado</th>
+          <th className="py-1 pl-3 text-right font-medium">Objetivo</th>
+          {!compact && <th className="py-1 pl-3 text-right font-medium">Diferencia</th>}
+          <th className="py-1 pl-3 text-right font-medium">Estado</th>
         </tr>
       </thead>
       <tbody>

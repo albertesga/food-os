@@ -37,3 +37,15 @@ El sistema SHALL repartir los objetivos diarios por porcentaje asignado a cada c
 #### Scenario: Exceso
 - **WHEN** los porcentajes asignados suman 110 %
 - **THEN** el sistema no guarda y muestra que se excede en 10 %
+
+### Requirement: Horario por defecto y reparto a partes iguales
+El horario por defecto de 3 comidas SHALL ser Desayuno (08:00), Comida principal (13:00) y Cena (19:00), sin reparto asignado. El sistema SHALL ofrecer «Repartir por igual», que asigna a cada comida el mismo porcentaje del día con un decimal (la última recibe el resto hasta 100 %), editable después.
+
+#### Scenario: Horario inicial
+- **WHEN** el usuario llega al paso de comidas sin horario guardado
+- **THEN** ve Desayuno 08:00, Comida principal 13:00 y Cena 19:00
+
+#### Scenario: Repartir por igual
+- **GIVEN** 3 comidas sin reparto
+- **WHEN** el usuario pulsa «Repartir por igual»
+- **THEN** reciben 33,3 %, 33,3 % y 33,4 % y no queda nada sin asignar

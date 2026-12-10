@@ -33,13 +33,17 @@ function parse(s: string): number | null {
 function AmountInput({ label, value, disabled, onCommit }: { label: string; value: number; disabled: boolean; onCommit: (n: number) => void }) {
   const shown = String(Math.round(value * 100) / 100).replace('.', ',');
   const [text, setText] = useState<string | null>(null);
+  // Si el valor cambió desde fuera (p. ej. «Aplicar» una optimización) con el campo aún enfocado,
+  // manda el valor nuevo y no el texto antiguo.
+  const typed = text != null ? parse(text) : null;
+  const display = text != null && typed != null && Math.abs(typed - value) < 1e-9 ? text : text != null && typed == null ? text : shown;
   return (
     <input
       aria-label={label}
       inputMode="decimal"
       disabled={disabled}
       className="h-9 w-20 rounded-lg border border-line bg-card px-2 text-right text-sm tabular-nums disabled:bg-transparent"
-      value={text ?? shown}
+      value={display}
       onFocus={() => setText(shown)}
       onBlur={() => setText(null)}
       onChange={(e) => {
@@ -102,7 +106,7 @@ export function IngredientCard({ item, result, error, verdict, draft, position }
           aria-expanded={subs}
           aria-label={`Sustituir ${item.food.name}`}
           title="Ver alternativas"
-          className={cn('flex size-8 items-center justify-center rounded-full disabled:opacity-30', blocked || unavailable ? 'bg-warn-soft text-warn' : 'text-muted hover:bg-brand-soft')}
+          className={cn('flex size-8 shrink-0 items-center justify-center rounded-full disabled:opacity-30', blocked || unavailable ? 'bg-warn-soft text-warn' : 'text-muted hover:bg-brand-soft')}
         >
           <ArrowLeftRight className="size-4" />
         </button>
@@ -112,7 +116,7 @@ export function IngredientCard({ item, result, error, verdict, draft, position }
           aria-pressed={locked}
           aria-label={locked ? `Desbloquear ${item.food.name}` : `Bloquear ${item.food.name}`}
           title={locked ? 'Bloqueado: la cantidad no cambia' : 'Bloquear ingrediente y cantidad'}
-          className={cn('flex size-8 items-center justify-center rounded-full', locked ? 'bg-brand text-white' : 'text-muted hover:bg-brand-soft')}
+          className={cn('flex size-8 shrink-0 items-center justify-center rounded-full', locked ? 'bg-brand text-white' : 'text-muted hover:bg-brand-soft')}
         >
           {locked ? <Lock className="size-4" /> : <LockOpen className="size-4" />}
         </button>
@@ -125,7 +129,7 @@ export function IngredientCard({ item, result, error, verdict, draft, position }
             void prefApi.recordEvent('food_removed', item.food.id).catch(() => {});
           }}
           aria-label={`Quitar ${item.food.name}`}
-          className="flex size-8 items-center justify-center rounded-full text-muted hover:bg-danger-soft hover:text-danger disabled:opacity-30"
+          className="flex size-8 shrink-0 items-center justify-center rounded-full text-muted hover:bg-danger-soft hover:text-danger disabled:opacity-30"
         >
           <X className="size-4" />
         </button>

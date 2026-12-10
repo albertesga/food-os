@@ -55,6 +55,7 @@ pub fn run() {
             commands::correct_food,
             commands::set_food_favorite,
             commands::link_food_to_concept,
+            commands::apply_catalog_links,
             commands::list_bundled_datasets,
             commands::get_import_job,
             commands::list_import_jobs,

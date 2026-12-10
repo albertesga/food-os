@@ -61,7 +61,7 @@ describe('asistente', () => {
     });
     const user = userEvent.setup();
     // Con el onboarding completo la app abre en «Platos» (Fase 4).
-    await user.click(await screen.findByRole('button', { name: 'Perfil y preferencias' }));
+    await user.click(await screen.findByRole('button', { name: 'Perfil' }));
     await user.click(await screen.findByRole('button', { name: 'Editar Comidas (2)' }));
     expect(await screen.findByRole('heading', { name: '¿Cuántas comidas haces al día?' })).toBeInTheDocument();
     const time = screen.getByLabelText('Hora de Cena');
@@ -102,6 +102,15 @@ describe('comidas', () => {
     expect(screen.getByText('Máximo 6 comidas.')).toBeInTheDocument();
     expect(await screen.findByText('Sin asignar')).toBeInTheDocument();
     expect(screen.getAllByText('600 kcal').length).toBeGreaterThan(0);
+  });
+
+  it('horario por defecto con desayuno y reparto a partes iguales', async () => {
+    setup(<MealsStep initial={null} hasTargets next={noop} editing={false} />, () => mealPlan);
+    const names = screen.getAllByRole('textbox').map((e) => (e as HTMLInputElement).value);
+    expect(names).toEqual(['Desayuno', 'Comida principal', 'Cena']);
+    await userEvent.click(screen.getByRole('button', { name: 'Repartir por igual' }));
+    expect(screen.getAllByText('33,3 %')).toHaveLength(2);
+    expect(screen.getByText('33,4 %')).toBeInTheDocument();
   });
 
   it('no permite menos de 2', () => {

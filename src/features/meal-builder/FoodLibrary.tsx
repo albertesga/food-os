@@ -5,7 +5,7 @@ import { Clock, GripVertical, Loader2, Plus, Search, SlidersHorizontal, Star } f
 import { pk, prefApi, type PreferenceFoodView, type PreferenceSearch } from '@/lib/preferences';
 import { VerdictBadges } from '@/features/preferences/shared';
 import { Input } from '@/components/ui/input';
-import { fmt, foodApi, PREP_STATES, type FoodSummary, type PreparationState } from '@/lib/foodDb';
+import { fmt, foodApi, groupOptions, PREP_STATES, type FoodSummary, type PreparationState } from '@/lib/foodDb';
 import { errorMessage } from '@/lib/ipc';
 import { mealApi, mk } from '@/lib/meals';
 import { cn } from '@/lib/utils';
@@ -33,7 +33,8 @@ function FoodRow({ food, onAdd }: { food: LibraryFood; onAdd: (f: LibraryFood) =
         <GripVertical className="size-4" />
       </button>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium" title={food.name}>{food.name}</p>
+        <p className="truncate text-sm font-medium" title={food.name}>{food.conceptName ?? food.name}</p>
+        {food.conceptName && <p className="truncate text-xs text-muted/80" title={food.name}>{food.name}</p>}
         <p className="truncate text-xs text-muted">
           {PREP_STATES[food.preparationState]} · {fmt(food.energyKcal, 0)} kcal · P {fmt(food.protein)} g
           <span className="text-muted/70"> /100 {food.basis === 'per_100ml' ? 'ml' : 'g'}</span>
@@ -135,7 +136,7 @@ export function FoodLibrary({ onAdd }: { onAdd: (f: LibraryFood) => void }) {
           <div className="flex gap-2">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
-              <Input aria-label="Buscar alimento" placeholder="Buscar: arroz, chicken…" className="h-10 pl-9" value={text} onChange={(e) => setText(e.target.value)} />
+              <Input aria-label="Buscar alimento" placeholder="Buscar: arroz, pollo, broccoli…" className="h-10 pl-9" value={text} onChange={(e) => setText(e.target.value)} />
             </div>
             <button
               type="button"
@@ -152,7 +153,7 @@ export function FoodLibrary({ onAdd }: { onAdd: (f: LibraryFood) => void }) {
             Categoría
             <select className="h-9 rounded-lg border border-line bg-card px-2 text-sm text-ink" value={group} onChange={(e) => setGroup(e.target.value)}>
               <option value="">Todas</option>
-              {groups.data?.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+              {groupOptions(groups.data).map((g) => <option key={g.id} value={g.id}>{g.label}</option>)}
             </select>
           </label>
           {showFilters && (

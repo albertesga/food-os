@@ -196,7 +196,7 @@ export function PantryTab({ ov }: { ov: PreferenceOverview }) {
   const byId = new Map(ov.pantry.map((p) => [p.foodId, p]));
   return (
     <div className="space-y-5">
-      <Notice>Los alimentos de la despensa y los marcados «siempre en casa» se priorizan al proponer alternativas (y en el futuro generador). Añádelos desde «Alimentos».</Notice>
+      <Notice>Los alimentos de la despensa y los marcados «siempre en casa» se priorizan al proponer alternativas y en el generador. Añádelos desde «Alimentos».</Notice>
       <section aria-label="Despensa" className="space-y-2">
         <h3 className="text-sm font-semibold">En la despensa ({ov.pantry.length})</h3>
         <ul className="grid gap-2">
@@ -259,7 +259,7 @@ export function PrepTab({ ov }: { ov: PreferenceOverview }) {
     <div className="space-y-5">
       <section aria-label="Estilos de preparación" className="space-y-2">
         <h3 className="text-sm font-semibold">Estilos de preparación</h3>
-        <p className="text-xs text-muted">Crudo, cocinado, plancha, hervido y asado se aplican a los registros en ese estado. Horneado, vapor, frío y templado no figuran en los registros: se guardan para el futuro generador.</p>
+        <p className="text-xs text-muted">Crudo, cocinado, plancha, hervido y asado se aplican a los registros en ese estado. Horneado, vapor, frío y templado no figuran como estado en los registros: se guardan como preferencia, sin filtrar registros.</p>
         <ul className="grid gap-2 md:grid-cols-2">
           {(Object.keys(PREP_STYLES) as PrepStyle[]).map((s) => (
             <li key={s} className="flex items-center gap-2 rounded-xl border border-line bg-card px-3 py-2 text-sm">

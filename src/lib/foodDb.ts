@@ -57,6 +57,8 @@ export interface FoodSummary {
   fatTotal: number | null;
   favorite: boolean;
   superseded: boolean;
+  /** Alimento del catálogo vinculado (nombre en español). */
+  conceptName?: string | null;
 }
 
 export interface SearchPage { items: FoodSummary[]; hasMore: boolean }
@@ -167,9 +169,25 @@ export interface BundledDataset {
 
 export interface FoodGroup { id: string; name: string; sourceId: string }
 
+const SOURCE_SHORT: Record<string, string> = {
+  'usda-fdc-foundation': 'Foundation', 'usda-fdc-sr-legacy': 'SR Legacy', 'usda-fdc-fndds': 'FNDDS',
+  'usda-fdc-branded': 'Branded', off: 'Open Food Facts', bedca: 'BEDCA', user: 'propio',
+};
+/** Opciones de grupo para selectores: si dos fuentes comparten nombre, se distingue por la fuente. */
+export function groupOptions(groups: FoodGroup[] | undefined): { id: string; label: string }[] {
+  const list = groups ?? [];
+  const count = new Map<string, number>();
+  for (const g of list) count.set(g.name, (count.get(g.name) ?? 0) + 1);
+  return list.map((g) => ({
+    id: g.id,
+    label: (count.get(g.name) ?? 0) > 1 ? `${g.name} · ${SOURCE_SHORT[g.sourceId] ?? g.sourceId}` : g.name,
+  }));
+}
+
 export const foodApi = {
   sources: () => invoke<FoodSource[]>('list_food_sources'),
   groups: () => invoke<FoodGroup[]>('list_food_groups'),
+  applyCatalogLinks: () => invoke<number>('apply_catalog_links'),
   search: (query: SearchQuery) => invoke<SearchPage>('search_foods', { query }),
   get: (id: string) => invoke<FoodDetail>('get_food', { id }),
   createCustom: (input: CustomFoodInput) => invoke<FoodDetail>('create_custom_food', { input }),

@@ -86,7 +86,7 @@ export function PlannerPage({ onOpenGenerator }: { onOpenGenerator?: () => void 
       <div className="grid h-full grid-cols-[minmax(0,1fr)_22rem] gap-4 p-4">
         <main className="flex min-w-0 flex-col gap-3">
           <header className="flex flex-wrap items-center gap-2">
-            <h1 className="mr-auto text-lg font-semibold capitalize">{title}</h1>
+            <h1 className="mr-auto text-lg font-semibold first-letter:uppercase">{title}</h1>
             <div role="tablist" aria-label="Vista" className="flex rounded-full border border-line p-0.5 text-sm">
               {VIEWS.map(([v, l]) => (
                 <button key={v} role="tab" aria-selected={p.view === v} onClick={() => p.set({ view: v })} className={cn('rounded-full px-3 py-1', p.view === v && 'bg-brand text-white')}>{l}</button>

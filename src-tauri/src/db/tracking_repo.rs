@@ -631,6 +631,9 @@ pub fn log_intake(conn: &mut Connection, input: LogInput) -> AppResult<i64> {
         meals_repo::MAX_NAME,
     )?;
     let p = prepare(conn, input, None)?;
+    // Comida guardada y registro en una sola transacción: o se guardan los dos o ninguno.
+    let tx = conn.transaction()?;
+    let mut saved = None;
     if let Some(name) = save_as {
         if !matches!(p.source, IntakeSource::Built | IntakeSource::Food) {
             return Err(AppError::validation(
@@ -638,8 +641,8 @@ pub fn log_intake(conn: &mut Connection, input: LogInput) -> AppResult<i64> {
                 "Solo se guardan como comida las construidas o los alimentos sueltos.",
             ));
         }
-        meals_repo::save_meal(
-            conn,
+        saved = Some(meals_repo::write_meal(
+            &tx,
             meals_repo::SaveMealInput {
                 meal_id: None,
                 name,
@@ -648,11 +651,13 @@ pub fn log_intake(conn: &mut Connection, input: LogInput) -> AppResult<i64> {
                 instructions: None,
                 tags: vec![],
             },
-        )?;
+        )?);
     }
-    let tx = conn.transaction()?;
     let (id, _) = insert(&tx, &p, None)?;
     tx.commit()?;
+    if let Some(meal) = saved {
+        let _ = meals_repo::after_meal_saved(conn, meal);
+    }
     Ok(id)
 }
 
@@ -1934,6 +1939,25 @@ mod tests {
         let mut bad = food_input(MON, POLLO, 100.0, ValueKind::Consumed, None);
         bad.items = Some(vec![item(POLLO, 1.0, None), item(ARROZ, 1.0, None)]);
         assert!(log_intake(&mut c, bad).is_err());
+    }
+
+    #[test]
+    fn guardar_como_comida_es_atomico() {
+        let mut c = setup();
+        // Fuerza un fallo al escribir el registro, después de validar.
+        c.execute_batch(
+            "CREATE TEMP TRIGGER falla BEFORE INSERT ON intake_entry BEGIN SELECT RAISE(ABORT, 'fallo'); END;",
+        )
+        .unwrap();
+        let mut input = food_input(MON, POLLO, 100.0, ValueKind::Consumed, None);
+        input.source = IntakeSource::Built;
+        input.items = Some(vec![item(POLLO, 100.0, None), item(BROCOLI, 100.0, None)]);
+        input.save_as_meal = Some("Pollo y brócoli".into());
+        assert!(log_intake(&mut c, input).is_err());
+        let n: i64 = c
+            .query_row("SELECT COUNT(*) FROM meal", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(n, 0, "la comida no se guarda si falla el registro");
     }
 
     #[test]

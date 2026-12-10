@@ -153,7 +153,7 @@ function Targets({ ev }: { ev?: MealEvaluation }) {
               setTargets(
                 ALL.flatMap((metric) => {
                   const v = m.targets[PLAN_FIELD[metric]];
-                  return v != null && v > 0 ? [{ metric, value: v, priority: targets.find((t) => t.metric === metric)?.priority ?? 'preference' }] : [];
+                  return v != null && v > 0 ? [{ metric, value: Math.round(v), priority: targets.find((t) => t.metric === metric)?.priority ?? 'preference' }] : [];
                 }),
               );
             }}

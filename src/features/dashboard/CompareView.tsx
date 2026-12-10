@@ -54,7 +54,7 @@ export function CompareView() {
               <tbody>
                 {q.data.days.map((d) => (
                   <tr key={d.date} className="border-t border-line/60">
-                    <td className="py-1 capitalize">{dayLabel(d.date)}</td>
+                    <td className="py-1 first-letter:uppercase">{dayLabel(d.date)}</td>
                     {d.metrics.slice(0, 4).map((m: CompareMetric) => <td key={m.metric} className="text-right tabular-nums">{cell(m.planned, m.plannedPartial)} / {cell(m.registered, m.registeredPartial)}</td>)}
                     <td className="text-right text-xs text-muted">{d.meals.consumed}/{d.meals.planned} registradas · {d.meals.skipped} omitidas · {d.meals.pending} pendientes · {d.meals.unplanned} sin plan</td>
                   </tr>

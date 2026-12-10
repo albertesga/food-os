@@ -669,6 +669,8 @@ pub fn run_import(
             )?;
         }
     }
+    // Mapeo curado del catálogo por ID de fuente (no por nombre) para lo importado en este trabajo.
+    super::catalog_links::apply(conn, Some(&[job]))?;
     get_job(conn, job)
 }
 
@@ -795,10 +797,13 @@ pub fn preview_import(
 }
 
 /// Marca como fallidos los trabajos que quedaron "en curso" (la app se cerró a mitad).
+/// Motivo con el que se marca un trabajo que seguía en curso cuando la app se cerró.
+pub const INTERRUPTED: &str = "La app se cerró durante la importación.";
+
 pub fn fail_stale_jobs(conn: &Connection) -> AppResult<()> {
     conn.execute(
-        "UPDATE food_import_job SET status = 'failed', failure = 'La app se cerró durante la importación.' WHERE status = 'running'",
-        [],
+        "UPDATE food_import_job SET status = 'failed', failure = ?1 WHERE status = 'running'",
+        [INTERRUPTED],
     )?;
     Ok(())
 }
@@ -930,6 +935,8 @@ pub struct FoodSummary {
     pub fat_total: Option<f64>,
     pub favorite: bool,
     pub superseded: bool,
+    /// Nombre del alimento del catálogo al que está vinculado (en español), si lo hay.
+    pub concept_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -1056,7 +1063,12 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchPage> {
         w.push("f.superseded_by_food_id IS NULL".into());
     }
     if q.favorites_only {
-        w.push("fav.food_id IS NOT NULL".into());
+        // Favorito propio o de su concepto del catálogo (p. ej. marcado en el onboarding).
+        w.push(
+            "EXISTS (SELECT 1 FROM food_preference fp WHERE fp.level = 'love'
+                     AND (fp.food_id = f.id OR fp.food_id = f.concept_id))"
+                .into(),
+        );
     }
     for (col, val) in [
         ("f.category", q.category.clone()),
@@ -1080,16 +1092,11 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchPage> {
     }
     nutrition_sql(&q.nutrition, &mut w, &mut p);
     let joins = format!(
-        "JOIN food_source s ON s.id = f.source_id {} {}",
+        "JOIN food_source s ON s.id = f.source_id {}",
         if q.nutrition.is_empty() {
             ""
         } else {
             FILTER_JOINS
-        },
-        if q.favorites_only {
-            "LEFT JOIN food_preference fav ON fav.food_id = f.id AND fav.level = 'love'"
-        } else {
-            ""
         }
     );
     // Fase 1: ids de la página (solo las uniones que exigen los filtros). Fase 2: resúmenes.
@@ -1134,6 +1141,7 @@ fn summary_from_row(r: &rusqlite::Row) -> rusqlite::Result<FoodSummary> {
         fat_total: r.get(15)?,
         favorite: r.get(16)?,
         superseded: r.get(17)?,
+        concept_name: r.get(18)?,
     })
 }
 
@@ -1141,7 +1149,8 @@ pub(crate) fn summary(conn: &Connection, id: &str) -> AppResult<FoodSummary> {
     conn.prepare_cached(&format!(
         "SELECT f.id, f.name_es, f.kind, f.preparation_state, f.basis, f.brand, f.category, g.name, f.source_id,
                 s.name, s.source_type, f.verification_status, ne.value, np.value, {CARB}, nfa.value,
-                fav.food_id IS NOT NULL, f.superseded_by_food_id IS NOT NULL
+                fav.food_id IS NOT NULL, f.superseded_by_food_id IS NOT NULL,
+                (SELECT c.name_es FROM food c WHERE c.id = f.concept_id)
          FROM food f {SUMMARY_JOINS} WHERE f.id = ?1"
     ))?
     .query_row([id], summary_from_row)
@@ -1607,6 +1616,7 @@ pub fn link_concept(
         "UPDATE food SET concept_id = ?1 WHERE id = ?2",
         params![concept_id, id],
     )?;
+    super::catalog_links::refresh_search_aliases(conn, id)?;
     get_food(conn, id)
 }
 

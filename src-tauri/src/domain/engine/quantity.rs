@@ -199,7 +199,9 @@ pub fn resolve(food: &CalcFood, q: &QuantityInput, field: &str) -> AppResult<Res
                 .ok_or_else(|| {
                     AppError::validation(f("portionLabel"), "La ración no existe en el registro.")
                 })?;
-            let per = p.gram_weight / p.amount.filter(|a| *a > 0.0).unwrap_or(1.0);
+            // nº de raciones × gramaje de la ración completa, aunque la fuente la defina para una
+            // cantidad distinta de 1 (p. ej. «100 milliliter» = 90,7 g en FDC 748608).
+            let per = p.gram_weight;
             let v = q.amount * per;
             steps.push(Step {
                 kind: StepKind::Portion,
@@ -424,6 +426,24 @@ mod tests {
             ..QuantityInput::grams(100.0)
         };
         assert!(resolve(&olive_oil(), &q, "q").is_err());
+    }
+
+    #[test]
+    fn racion_con_cantidad_distinta_de_uno() {
+        let mut food = olive_oil();
+        food.portions.push(crate::domain::composition::Portion {
+            label: "100 milliliter".into(),
+            amount: Some(100.0),
+            unit: Some("milliliter".into()),
+            gram_weight: 90.7,
+        });
+        let q = QuantityInput {
+            unit: QuantityUnit::Portion,
+            portion_label: Some("100 milliliter".into()),
+            ..QuantityInput::grams(1.0)
+        };
+        let r = resolve(&food, &q, "q").unwrap();
+        assert!(close(r.record_amount, 90.7), "{}", r.record_amount);
     }
 
     #[test]
