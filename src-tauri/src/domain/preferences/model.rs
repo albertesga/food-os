@@ -175,7 +175,7 @@ impl ExclusionRule {
 
     /// ¿Aplica hoy? Las temporales vencidas se conservan pero no bloquean.
     pub fn active_on(&self, today: &str) -> bool {
-        self.ends_on.as_deref().map_or(true, |end| today <= end)
+        self.ends_on.as_deref().is_none_or(|end| today <= end)
     }
 }
 

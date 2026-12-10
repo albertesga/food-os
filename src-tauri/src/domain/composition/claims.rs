@@ -103,11 +103,11 @@ pub fn matches(f: &NutritionFilter, v: &FilterValues) -> bool {
         && (!f.low_saturated_fat || low_saturated_fat(v))
         && (!f.low_sugars || low_sugars(v))
         && f.energy_min_kcal
-            .map_or(true, |m| v.energy_kcal.is_some_and(|e| e >= m))
+            .is_none_or(|m| v.energy_kcal.is_some_and(|e| e >= m))
         && f.energy_max_kcal
-            .map_or(true, |m| v.energy_kcal.is_some_and(|e| e <= m))
+            .is_none_or(|m| v.energy_kcal.is_some_and(|e| e <= m))
         && f.carbohydrate_min_g
-            .map_or(true, |m| v.carbohydrate.is_some_and(|c| c >= m))
+            .is_none_or(|m| v.carbohydrate.is_some_and(|c| c >= m))
 }
 
 #[cfg(test)]

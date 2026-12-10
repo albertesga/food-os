@@ -62,6 +62,7 @@ Maintain two separate nutritional visualizations.
 | 3 | Motor de cálculo nutricional | Implementada ([detalle](phase-3-nutrition-engine.md)) |
 | 4 | Constructor interactivo de platos | Implementada ([detalle](phase-4-meal-builder.md)) |
 | 5 | Preferencias alimentarias y filtros | Implementada ([detalle](phase-5-food-preferences.md)) |
-| 6–10 | Según los prompts maestros de Tito | No empezar sin petición explícita |
+| 6 | Generador automático de comidas | Implementada ([detalle](phase-6-meal-generator.md)) |
+| 7–10 | Según los prompts maestros de Tito | No empezar sin petición explícita |
 
 Regla: al terminar una fase, **no empezar la siguiente automáticamente**.

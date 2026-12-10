@@ -13,7 +13,8 @@ Estado: implementada. Especificación en `openspec/specs/` (food-preferences, st
 - **Constructor**: biblioteca ordenada por preferencia y disponibilidad, bloqueados ocultos (o visibles y deshabilitados), insignias, «Sustituir» por ingrediente, aviso en ingredientes hoy excluidos (las versiones guardadas no cambian), «No me gustó» en Mis comidas.
 - **Migración 0005**: `food_exclusion` → `exclusion_rule` (personal), `food_favorite` → `food_preference = love` sin pisar valoraciones; tablas nuevas de reglas, revisión, atributos, disponibilidad, despensa, preparación y aprendizaje.
 
-## Generador de comidas (pendiente, otra fase)
+## Generador de comidas (Fase 6)
+Implementado en la Fase 6 (`phase-6-meal-generator.md`). Nota original:
 El módulo `domain::preferences` (`evaluate`, `filter_candidates`, `rank_candidates`, `rank_substitutes`) y `db::preferences_repo::load_context` están listos para que el generador los use. Falta: el propio generador (elección de ingredientes por rol/comida), el ajuste de cantidades hacia objetivos y su UI. Los estilos sin dato (horneado, vapor, frío, templado), la complejidad y las texturas solo podrán aplicarse cuando el generador tenga recetas o métodos asociados.
 
 ## Limitaciones
