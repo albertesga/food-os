@@ -24,7 +24,7 @@ type FoodRow = (
 pub fn load_calc_food(conn: &Connection, id: &str) -> AppResult<CalcFood> {
     let row: Option<FoodRow> = conn
         .prepare_cached(
-            "SELECT f.id, f.name_es, f.source_id, f.source_food_id, f.preparation_state, f.basis,
+            "SELECT f.id, COALESCE(f.display_name_es, f.name_es), f.source_id, f.source_food_id, f.preparation_state, f.basis,
                     f.edible_portion_pct, f.culinary_role, c.culinary_role, f.food_group_id, f.kind
              FROM food f LEFT JOIN food c ON c.id = f.concept_id
              WHERE f.id = ?1",

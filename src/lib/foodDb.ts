@@ -59,6 +59,8 @@ export interface FoodSummary {
   superseded: boolean;
   /** Alimento del catálogo vinculado (nombre en español). */
   conceptName?: string | null;
+  /** Nombre original de la fuente cuando `name` es una traducción. */
+  nameOriginal?: string | null;
 }
 
 export interface SearchPage { items: FoodSummary[]; hasMore: boolean }

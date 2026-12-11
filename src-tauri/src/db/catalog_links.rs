@@ -48,12 +48,17 @@ pub fn apply(conn: &Connection, jobs: Option<&[i64]>) -> AppResult<usize> {
     Ok(n)
 }
 
-/// La búsqueda encuentra un registro también por el nombre (en español) de su concepto vinculado.
+/// La búsqueda encuentra un registro también por el nombre (en español) de su concepto vinculado y,
+/// si tiene nombre traducido para mostrar, por su nombre original de la fuente.
 pub fn refresh_search_aliases(conn: &Connection, id: &str) -> AppResult<()> {
     conn.execute(
-        "UPDATE food_fts SET aliases = trim(
+        "UPDATE food_fts SET
+            name = COALESCE((SELECT COALESCE(display_name_es, name_es) FROM food WHERE id = ?1), name),
+            aliases = trim(
             COALESCE((SELECT group_concat(alias, ' ') FROM food_alias WHERE food_id = ?1), '') || ' ' ||
-            COALESCE((SELECT c.name_es FROM food f JOIN food c ON c.id = f.concept_id WHERE f.id = ?1), ''))
+            COALESCE((SELECT c.name_es FROM food f JOIN food c ON c.id = f.concept_id WHERE f.id = ?1), '') || ' ' ||
+            COALESCE((SELECT name_es FROM food WHERE id = ?1 AND display_name_es IS NOT NULL
+                        AND display_name_es <> name_es), ''))
          WHERE food_id = ?1",
         [id],
     )?;

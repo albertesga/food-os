@@ -15,6 +15,7 @@ import {
 } from '@/lib/tracking';
 import { fmt } from '@/lib/utils';
 import { FoodSearch } from './FoodSearch';
+import { portionLabelEs } from '@/lib/portionLabel';
 
 export type EditorMode =
   | { mode: 'plan'; planEntryId: number }
@@ -182,7 +183,7 @@ export function LogEditor({ target, date, slots, defaultTime, onClose }: { targe
                 </span>
                 <span className="flex items-center gap-1">
                   <Input aria-label={`Cantidad de ${r.name}`} className="w-24" type="number" min={0.1} step={1} value={r.item.quantity.amount} onChange={(e) => setAmount(k, Number(e.target.value))} />
-                  <span className="text-xs text-muted">{r.item.quantity.unit === 'portion' ? r.item.quantity.portionLabel ?? 'ración' : r.item.quantity.unit}</span>
+                  <span className="text-xs text-muted">{r.item.quantity.unit === 'portion' ? (r.item.quantity.portionLabel ? portionLabelEs(r.item.quantity.portionLabel) : 'ración') : r.item.quantity.unit}</span>
                 </span>
                 <Button variant="ghost" size="sm" onClick={() => setReplacing(replacing === k ? null : k)}><Replace /> Sustituir</Button>
                 {!onlyOne && <Button variant="ghost" size="sm" aria-label={`Quitar ${r.name}`} onClick={() => setRows((rs) => rs.filter((_, i) => i !== k))}><Trash2 /></Button>}

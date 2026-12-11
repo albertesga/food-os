@@ -158,7 +158,7 @@ pub fn food_facts(conn: &Connection, id: &str) -> AppResult<FoodFacts> {
     );
     let row: Row = conn
         .prepare_cached(
-            "SELECT f.name_es, f.kind, f.concept_id, f.category, f.food_group_id, f.brand, f.preparation_state,
+            "SELECT COALESCE(f.display_name_es, f.name_es), f.kind, f.concept_id, f.category, f.food_group_id, f.brand, f.preparation_state,
                     f.origin, c.origin, rv.origin, rv.allergens_json
              FROM food f LEFT JOIN food c ON c.id = f.concept_id
              LEFT JOIN food_restriction_review rv ON rv.food_id = f.id WHERE f.id = ?1",
