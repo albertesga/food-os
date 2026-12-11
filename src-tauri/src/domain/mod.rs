@@ -13,6 +13,7 @@ pub mod planner;
 pub mod preferences;
 pub mod prep;
 pub mod profile;
+pub mod recipes;
 pub mod reports;
 pub mod shopping;
 pub mod tracking;

@@ -1,0 +1,1522 @@
+{
+ "catalogVersion": "2026-12-11",
+ "ingredients": [
+  {
+   "key": "white-rice-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168878",
+   "conceptId": "white-rice",
+   "role": "carbohydrate",
+   "nameEs": "Arroz blanco cocido"
+  },
+  {
+   "key": "brown-rice-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169704",
+   "conceptId": "brown-rice",
+   "role": "carbohydrate",
+   "nameEs": "Arroz integral cocido"
+  },
+  {
+   "key": "wild-rice-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168897",
+   "role": "carbohydrate",
+   "nameEs": "Arroz salvaje cocido"
+  },
+  {
+   "key": "quinoa-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168917",
+   "conceptId": "quinoa",
+   "role": "carbohydrate",
+   "nameEs": "Quinoa cocida"
+  },
+  {
+   "key": "couscous-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169700",
+   "conceptId": "couscous",
+   "role": "carbohydrate",
+   "nameEs": "Cuscús cocido"
+  },
+  {
+   "key": "bulgur-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170287",
+   "conceptId": "bulgur",
+   "role": "carbohydrate",
+   "nameEs": "Bulgur cocido"
+  },
+  {
+   "key": "buckwheat-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170686",
+   "conceptId": "buckwheat",
+   "role": "carbohydrate",
+   "nameEs": "Trigo sarraceno cocido"
+  },
+  {
+   "key": "millet-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168871",
+   "conceptId": "millet",
+   "role": "carbohydrate",
+   "nameEs": "Mijo cocido"
+  },
+  {
+   "key": "barley-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170285",
+   "role": "carbohydrate",
+   "nameEs": "Cebada perlada cocida"
+  },
+  {
+   "key": "spelt-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169746",
+   "role": "carbohydrate",
+   "nameEs": "Espelta cocida"
+  },
+  {
+   "key": "pasta-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169737",
+   "conceptId": "wheat-pasta",
+   "role": "carbohydrate",
+   "nameEs": "Pasta cocida"
+  },
+  {
+   "key": "wholewheat-pasta-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168910",
+   "conceptId": "wholewheat-pasta",
+   "role": "carbohydrate",
+   "nameEs": "Pasta integral cocida"
+  },
+  {
+   "key": "soba-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168907",
+   "role": "carbohydrate",
+   "nameEs": "Fideos soba cocidos"
+  },
+  {
+   "key": "rice-noodles-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168914",
+   "role": "carbohydrate",
+   "nameEs": "Fideos de arroz cocidos"
+  },
+  {
+   "key": "rolled-oats",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "173904",
+   "conceptId": "rolled-oats",
+   "role": "carbohydrate",
+   "nameEs": "Copos de avena"
+  },
+  {
+   "key": "wholegrain-bread",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172688",
+   "conceptId": "wholegrain-bread",
+   "role": "carbohydrate",
+   "nameEs": "Pan integral"
+  },
+  {
+   "key": "sourdough-bread",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172675",
+   "conceptId": "wheat-bread",
+   "role": "carbohydrate",
+   "nameEs": "Pan de masa madre"
+  },
+  {
+   "key": "rye-bread",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172684",
+   "conceptId": "rye-bread",
+   "role": "carbohydrate",
+   "nameEs": "Pan de centeno"
+  },
+  {
+   "key": "pita-wholewheat",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "174916",
+   "role": "carbohydrate",
+   "nameEs": "Pan de pita integral"
+  },
+  {
+   "key": "wheat-tortilla",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "175037",
+   "conceptId": "wheat-tortilla",
+   "role": "carbohydrate",
+   "nameEs": "Tortilla de trigo"
+  },
+  {
+   "key": "corn-tortilla",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "175036",
+   "conceptId": "corn-tortilla",
+   "role": "carbohydrate",
+   "nameEs": "Tortilla de maíz"
+  },
+  {
+   "key": "rice-cakes",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170250",
+   "conceptId": "rice-cakes",
+   "role": "carbohydrate",
+   "nameEs": "Tortitas de arroz"
+  },
+  {
+   "key": "potato-boiled",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170440",
+   "conceptId": "potato",
+   "role": "carbohydrate",
+   "nameEs": "Patata cocida"
+  },
+  {
+   "key": "potato-baked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170093",
+   "conceptId": "potato",
+   "role": "carbohydrate",
+   "nameEs": "Patata asada con piel"
+  },
+  {
+   "key": "sweet-potato-baked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168483",
+   "conceptId": "sweet-potato",
+   "role": "carbohydrate",
+   "nameEs": "Boniato asado"
+  },
+  {
+   "key": "sweet-potato-boiled",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168484",
+   "conceptId": "sweet-potato",
+   "role": "carbohydrate",
+   "nameEs": "Boniato cocido"
+  },
+  {
+   "key": "sweet-corn",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169214",
+   "conceptId": "sweet-corn",
+   "role": "carbohydrate",
+   "nameEs": "Maíz dulce"
+  },
+  {
+   "key": "granola",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "171646",
+   "role": "carbohydrate",
+   "nameEs": "Granola casera"
+  },
+  {
+   "key": "croutons",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172751",
+   "role": "carbohydrate",
+   "nameEs": "Picatostes"
+  },
+  {
+   "key": "breadcrumbs",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "174928",
+   "role": "carbohydrate",
+   "nameEs": "Pan rallado"
+  },
+  {
+   "key": "lentils-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172421",
+   "conceptId": "lentils",
+   "role": "legume_mixed",
+   "nameEs": "Lentejas cocidas"
+  },
+  {
+   "key": "chickpeas-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "173757",
+   "conceptId": "chickpeas",
+   "role": "legume_mixed",
+   "nameEs": "Garbanzos cocidos"
+  },
+  {
+   "key": "black-beans-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "173735",
+   "conceptId": "black-beans",
+   "role": "legume_mixed",
+   "nameEs": "Alubias negras cocidas"
+  },
+  {
+   "key": "white-beans-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "175203",
+   "conceptId": "white-beans",
+   "role": "legume_mixed",
+   "nameEs": "Alubias blancas cocidas"
+  },
+  {
+   "key": "kidney-beans-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "175194",
+   "conceptId": "kidney-beans",
+   "role": "legume_mixed",
+   "nameEs": "Alubias rojas cocidas"
+  },
+  {
+   "key": "pinto-beans-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "175200",
+   "role": "legume_mixed",
+   "nameEs": "Alubias pintas cocidas"
+  },
+  {
+   "key": "green-peas-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170017",
+   "conceptId": "green-peas",
+   "role": "legume_mixed",
+   "nameEs": "Guisantes cocidos"
+  },
+  {
+   "key": "broad-beans-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170378",
+   "conceptId": "broad-beans",
+   "role": "legume_mixed",
+   "nameEs": "Habas cocidas"
+  },
+  {
+   "key": "edamame",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168410",
+   "conceptId": "edamame",
+   "role": "legume_mixed",
+   "nameEs": "Edamame"
+  },
+  {
+   "key": "hummus",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "321358",
+   "conceptId": "hummus",
+   "role": "legume_mixed",
+   "nameEs": "Hummus"
+  },
+  {
+   "key": "chicken-breast-roasted",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "171477",
+   "conceptId": "chicken-breast",
+   "role": "protein",
+   "nameEs": "Pechuga de pollo asada"
+  },
+  {
+   "key": "chicken-thigh-roasted",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172388",
+   "conceptId": "chicken-thigh",
+   "role": "protein",
+   "nameEs": "Muslo de pollo asado"
+  },
+  {
+   "key": "chicken-ground-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "171117",
+   "role": "protein",
+   "nameEs": "Pollo picado cocinado"
+  },
+  {
+   "key": "turkey-breast",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "171098",
+   "conceptId": "turkey-breast",
+   "role": "protein",
+   "nameEs": "Pechuga de pavo"
+  },
+  {
+   "key": "lean-beef-roasted",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170633",
+   "conceptId": "lean-beef",
+   "role": "protein",
+   "nameEs": "Ternera magra asada"
+  },
+  {
+   "key": "beef-mince-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "171794",
+   "conceptId": "beef-mince",
+   "role": "protein",
+   "nameEs": "Carne picada de vacuno cocinada"
+  },
+  {
+   "key": "pork-tenderloin-roasted",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168250",
+   "conceptId": "pork-loin",
+   "role": "protein",
+   "nameEs": "Solomillo de cerdo asado"
+  },
+  {
+   "key": "lamb-roasted",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "174314",
+   "conceptId": "lamb",
+   "role": "protein",
+   "nameEs": "Pierna de cordero asada"
+  },
+  {
+   "key": "rabbit-roasted",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172522",
+   "conceptId": "rabbit",
+   "role": "protein",
+   "nameEs": "Conejo asado"
+  },
+  {
+   "key": "chorizo",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "746781",
+   "role": "protein",
+   "nameEs": "Chorizo cocinado"
+  },
+  {
+   "key": "salmon-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "175168",
+   "conceptId": "salmon",
+   "role": "protein",
+   "nameEs": "Salmón cocinado"
+  },
+  {
+   "key": "tuna-fresh-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172006",
+   "conceptId": "fresh-tuna",
+   "role": "protein",
+   "nameEs": "Atún fresco a la plancha"
+  },
+  {
+   "key": "canned-tuna",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "334194",
+   "conceptId": "canned-tuna",
+   "role": "protein",
+   "nameEs": "Atún al natural escurrido"
+  },
+  {
+   "key": "cod-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "171956",
+   "conceptId": "cod",
+   "role": "protein",
+   "nameEs": "Bacalao cocinado"
+  },
+  {
+   "key": "sardines-canned",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "175139",
+   "conceptId": "sardines",
+   "role": "protein",
+   "nameEs": "Sardinas en aceite escurridas"
+  },
+  {
+   "key": "mackerel-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "175120",
+   "conceptId": "mackerel",
+   "role": "protein",
+   "nameEs": "Caballa cocinada"
+  },
+  {
+   "key": "sea-bass-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "173694",
+   "conceptId": "sea-bass",
+   "role": "protein",
+   "nameEs": "Lubina cocinada"
+  },
+  {
+   "key": "trout-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "173718",
+   "role": "protein",
+   "nameEs": "Trucha cocinada"
+  },
+  {
+   "key": "prawns-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "175180",
+   "conceptId": "prawns",
+   "role": "protein",
+   "nameEs": "Gambas cocidas"
+  },
+  {
+   "key": "mussels-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "174217",
+   "conceptId": "mussels",
+   "role": "protein",
+   "nameEs": "Mejillones cocidos"
+  },
+  {
+   "key": "octopus-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "174249",
+   "conceptId": "octopus",
+   "role": "protein",
+   "nameEs": "Pulpo cocido"
+  },
+  {
+   "key": "squid-raw",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "174223",
+   "conceptId": "squid",
+   "role": "protein",
+   "nameEs": "Calamar"
+  },
+  {
+   "key": "clams-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "171975",
+   "conceptId": "clams",
+   "role": "protein",
+   "nameEs": "Almejas cocidas"
+  },
+  {
+   "key": "egg-boiled",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "173424",
+   "conceptId": "egg",
+   "role": "protein",
+   "nameEs": "Huevo cocido"
+  },
+  {
+   "key": "egg-poached",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172186",
+   "conceptId": "egg",
+   "role": "protein",
+   "nameEs": "Huevo poché"
+  },
+  {
+   "key": "egg-scrambled",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172187",
+   "conceptId": "egg",
+   "role": "protein",
+   "nameEs": "Huevo revuelto"
+  },
+  {
+   "key": "egg-raw",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "748967",
+   "conceptId": "egg",
+   "role": "protein",
+   "nameEs": "Huevo"
+  },
+  {
+   "key": "egg-white",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "747997",
+   "conceptId": "egg-white",
+   "role": "protein",
+   "nameEs": "Clara de huevo"
+  },
+  {
+   "key": "tofu-firm",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172475",
+   "conceptId": "tofu",
+   "role": "protein",
+   "nameEs": "Tofu firme"
+  },
+  {
+   "key": "tempeh",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "174272",
+   "conceptId": "tempeh",
+   "role": "protein",
+   "nameEs": "Tempeh"
+  },
+  {
+   "key": "greek-yogurt",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "330137",
+   "conceptId": "greek-yogurt",
+   "role": "protein",
+   "nameEs": "Yogur griego natural 0 %"
+  },
+  {
+   "key": "plain-yogurt",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2259793",
+   "conceptId": "plain-yogurt",
+   "role": "protein",
+   "nameEs": "Yogur natural"
+  },
+  {
+   "key": "cottage-cheese",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "328841",
+   "conceptId": "cottage-cheese",
+   "role": "protein",
+   "nameEs": "Queso cottage"
+  },
+  {
+   "key": "ricotta",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170851",
+   "conceptId": "cottage-cheese",
+   "role": "protein",
+   "nameEs": "Ricotta"
+  },
+  {
+   "key": "feta",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "173420",
+   "role": "protein",
+   "nameEs": "Queso feta"
+  },
+  {
+   "key": "goat-cheese",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "173435",
+   "role": "protein",
+   "nameEs": "Queso de cabra"
+  },
+  {
+   "key": "fresh-cheese",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2647442",
+   "conceptId": "fresh-cheese",
+   "role": "protein",
+   "nameEs": "Queso fresco"
+  },
+  {
+   "key": "mozzarella",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170845",
+   "conceptId": "mozzarella",
+   "role": "protein",
+   "nameEs": "Mozzarella"
+  },
+  {
+   "key": "parmesan",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170848",
+   "conceptId": "cured-cheese",
+   "role": "protein",
+   "nameEs": "Parmesano"
+  },
+  {
+   "key": "cheddar",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "328637",
+   "role": "protein",
+   "nameEs": "Queso cheddar"
+  },
+  {
+   "key": "milk",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "746778",
+   "conceptId": "milk",
+   "role": "legume_mixed",
+   "nameEs": "Leche semidesnatada"
+  },
+  {
+   "key": "soy-drink",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "1999630",
+   "conceptId": "soy-drink",
+   "role": "legume_mixed",
+   "nameEs": "Bebida de soja sin azúcar"
+  },
+  {
+   "key": "broccoli-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169967",
+   "conceptId": "broccoli",
+   "role": "vegetable",
+   "nameEs": "Brócoli cocido"
+  },
+  {
+   "key": "broccoli-raw",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "747447",
+   "conceptId": "broccoli",
+   "role": "vegetable",
+   "nameEs": "Brócoli"
+  },
+  {
+   "key": "spinach-raw",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "1999633",
+   "conceptId": "spinach",
+   "role": "vegetable",
+   "nameEs": "Espinacas"
+  },
+  {
+   "key": "spinach-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168463",
+   "conceptId": "spinach",
+   "role": "vegetable",
+   "nameEs": "Espinacas cocidas"
+  },
+  {
+   "key": "romaine",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169247",
+   "conceptId": "lettuce",
+   "role": "vegetable",
+   "nameEs": "Lechuga romana"
+  },
+  {
+   "key": "green-leaf-lettuce",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169249",
+   "conceptId": "lettuce",
+   "role": "vegetable",
+   "nameEs": "Lechuga hoja verde"
+  },
+  {
+   "key": "tomato",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170457",
+   "conceptId": "tomato",
+   "role": "vegetable",
+   "nameEs": "Tomate"
+  },
+  {
+   "key": "cherry-tomato",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "321360",
+   "conceptId": "tomato",
+   "role": "vegetable",
+   "nameEs": "Tomate cherry"
+  },
+  {
+   "key": "crushed-tomato",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170501",
+   "role": "vegetable",
+   "nameEs": "Tomate triturado"
+  },
+  {
+   "key": "sun-dried-tomato",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168567",
+   "role": "vegetable",
+   "nameEs": "Tomate seco"
+  },
+  {
+   "key": "cucumber",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168409",
+   "conceptId": "cucumber",
+   "role": "vegetable",
+   "nameEs": "Pepino"
+  },
+  {
+   "key": "carrot-raw",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2258586",
+   "conceptId": "carrot",
+   "role": "vegetable",
+   "nameEs": "Zanahoria"
+  },
+  {
+   "key": "carrot-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170394",
+   "conceptId": "carrot",
+   "role": "vegetable",
+   "nameEs": "Zanahoria cocida"
+  },
+  {
+   "key": "zucchini-raw",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169291",
+   "conceptId": "zucchini",
+   "role": "vegetable",
+   "nameEs": "Calabacín"
+  },
+  {
+   "key": "zucchini-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169292",
+   "conceptId": "zucchini",
+   "role": "vegetable",
+   "nameEs": "Calabacín cocinado"
+  },
+  {
+   "key": "eggplant-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169229",
+   "conceptId": "eggplant",
+   "role": "vegetable",
+   "nameEs": "Berenjena cocinada"
+  },
+  {
+   "key": "red-pepper",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2258590",
+   "conceptId": "bell-pepper",
+   "role": "vegetable",
+   "nameEs": "Pimiento rojo"
+  },
+  {
+   "key": "green-pepper",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2258588",
+   "conceptId": "bell-pepper",
+   "role": "vegetable",
+   "nameEs": "Pimiento verde"
+  },
+  {
+   "key": "roasted-red-pepper",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168546",
+   "conceptId": "bell-pepper",
+   "role": "vegetable",
+   "nameEs": "Pimiento rojo asado en conserva"
+  },
+  {
+   "key": "onion",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "790646",
+   "conceptId": "onion",
+   "role": "vegetable",
+   "nameEs": "Cebolla"
+  },
+  {
+   "key": "red-onion",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "790577",
+   "conceptId": "onion",
+   "role": "vegetable",
+   "nameEs": "Cebolla morada"
+  },
+  {
+   "key": "spring-onion",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170005",
+   "role": "vegetable",
+   "nameEs": "Cebolleta"
+  },
+  {
+   "key": "garlic",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "1104647",
+   "conceptId": "garlic",
+   "role": "vegetable",
+   "nameEs": "Ajo"
+  },
+  {
+   "key": "mushrooms-raw",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "1999629",
+   "conceptId": "mushrooms",
+   "role": "vegetable",
+   "nameEs": "Champiñones"
+  },
+  {
+   "key": "mushrooms-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169252",
+   "conceptId": "mushrooms",
+   "role": "vegetable",
+   "nameEs": "Champiñones cocinados"
+  },
+  {
+   "key": "shiitake-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168437",
+   "role": "vegetable",
+   "nameEs": "Shiitake cocinado"
+  },
+  {
+   "key": "portobello-grilled",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169243",
+   "role": "vegetable",
+   "nameEs": "Portobello a la plancha"
+  },
+  {
+   "key": "green-beans-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169141",
+   "conceptId": "green-beans",
+   "role": "vegetable",
+   "nameEs": "Judías verdes cocidas"
+  },
+  {
+   "key": "cauliflower-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170397",
+   "conceptId": "cauliflower",
+   "role": "vegetable",
+   "nameEs": "Coliflor cocida"
+  },
+  {
+   "key": "cauliflower-raw",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2685573",
+   "conceptId": "cauliflower",
+   "role": "vegetable",
+   "nameEs": "Coliflor"
+  },
+  {
+   "key": "cabbage",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2346407",
+   "conceptId": "cabbage",
+   "role": "vegetable",
+   "nameEs": "Col"
+  },
+  {
+   "key": "red-cabbage",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169977",
+   "role": "vegetable",
+   "nameEs": "Lombarda"
+  },
+  {
+   "key": "asparagus-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168390",
+   "conceptId": "asparagus",
+   "role": "vegetable",
+   "nameEs": "Espárragos cocinados"
+  },
+  {
+   "key": "artichoke-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168386",
+   "conceptId": "artichoke",
+   "role": "vegetable",
+   "nameEs": "Alcachofa cocida"
+  },
+  {
+   "key": "pumpkin-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168449",
+   "conceptId": "pumpkin",
+   "role": "vegetable",
+   "nameEs": "Calabaza cocida"
+  },
+  {
+   "key": "butternut-baked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169296",
+   "conceptId": "pumpkin",
+   "role": "vegetable",
+   "nameEs": "Calabaza butternut asada"
+  },
+  {
+   "key": "leek-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168426",
+   "conceptId": "leek",
+   "role": "vegetable",
+   "nameEs": "Puerro cocinado"
+  },
+  {
+   "key": "celery",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169988",
+   "conceptId": "celery",
+   "role": "vegetable",
+   "nameEs": "Apio"
+  },
+  {
+   "key": "beetroot-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169146",
+   "conceptId": "beetroot",
+   "role": "vegetable",
+   "nameEs": "Remolacha cocida"
+  },
+  {
+   "key": "kale",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "323505",
+   "conceptId": "kale",
+   "role": "vegetable",
+   "nameEs": "Kale"
+  },
+  {
+   "key": "arugula",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169387",
+   "conceptId": "arugula",
+   "role": "vegetable",
+   "nameEs": "Rúcula"
+  },
+  {
+   "key": "watercress",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170068",
+   "role": "vegetable",
+   "nameEs": "Berros"
+  },
+  {
+   "key": "endive",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168412",
+   "role": "vegetable",
+   "nameEs": "Endivia"
+  },
+  {
+   "key": "radish",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169276",
+   "role": "vegetable",
+   "nameEs": "Rábano"
+  },
+  {
+   "key": "fennel",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169385",
+   "role": "vegetable",
+   "nameEs": "Hinojo"
+  },
+  {
+   "key": "brussels-sprouts-cooked",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169971",
+   "role": "vegetable",
+   "nameEs": "Coles de Bruselas"
+  },
+  {
+   "key": "jalapeno",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168576",
+   "role": "vegetable",
+   "nameEs": "Jalapeño"
+  },
+  {
+   "key": "pickles",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168558",
+   "role": "vegetable",
+   "nameEs": "Pepinillos"
+  },
+  {
+   "key": "sauerkraut",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169279",
+   "role": "vegetable",
+   "nameEs": "Chucrut"
+  },
+  {
+   "key": "wakame",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170496",
+   "role": "vegetable",
+   "nameEs": "Alga wakame"
+  },
+  {
+   "key": "cilantro",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169997",
+   "role": "condiment",
+   "nameEs": "Cilantro fresco"
+  },
+  {
+   "key": "parsley",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170416",
+   "role": "condiment",
+   "nameEs": "Perejil fresco"
+  },
+  {
+   "key": "mint",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "173475",
+   "role": "condiment",
+   "nameEs": "Hierbabuena"
+  },
+  {
+   "key": "basil",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172232",
+   "role": "condiment",
+   "nameEs": "Albahaca fresca"
+  },
+  {
+   "key": "ginger",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169231",
+   "role": "condiment",
+   "nameEs": "Jengibre fresco"
+  },
+  {
+   "key": "vegetable-broth",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "171583",
+   "role": "other",
+   "nameEs": "Caldo de verduras"
+  },
+  {
+   "key": "chicken-broth",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "174536",
+   "role": "other",
+   "nameEs": "Caldo de pollo"
+  },
+  {
+   "key": "fish-stock",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172885",
+   "role": "other",
+   "nameEs": "Fumet de pescado"
+  },
+  {
+   "key": "apple",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "1750341",
+   "conceptId": "apple",
+   "role": "fruit",
+   "nameEs": "Manzana"
+  },
+  {
+   "key": "banana",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "1105314",
+   "conceptId": "banana",
+   "role": "fruit",
+   "nameEs": "Plátano"
+  },
+  {
+   "key": "orange",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169097",
+   "conceptId": "orange",
+   "role": "fruit",
+   "nameEs": "Naranja"
+  },
+  {
+   "key": "mandarin",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2710832",
+   "conceptId": "mandarin",
+   "role": "fruit",
+   "nameEs": "Mandarina"
+  },
+  {
+   "key": "pear",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "746773",
+   "conceptId": "pear",
+   "role": "fruit",
+   "nameEs": "Pera"
+  },
+  {
+   "key": "strawberries",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2346409",
+   "conceptId": "strawberries",
+   "role": "fruit",
+   "nameEs": "Fresas"
+  },
+  {
+   "key": "blueberries",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2346411",
+   "conceptId": "blueberries",
+   "role": "fruit",
+   "nameEs": "Arándanos"
+  },
+  {
+   "key": "raspberries",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "167755",
+   "role": "fruit",
+   "nameEs": "Frambuesas"
+  },
+  {
+   "key": "grapes",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2346412",
+   "conceptId": "grapes",
+   "role": "fruit",
+   "nameEs": "Uvas"
+  },
+  {
+   "key": "kiwi",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2710831",
+   "conceptId": "kiwi",
+   "role": "fruit",
+   "nameEs": "Kiwi"
+  },
+  {
+   "key": "pineapple",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2346398",
+   "conceptId": "pineapple",
+   "role": "fruit",
+   "nameEs": "Piña"
+  },
+  {
+   "key": "mango",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169910",
+   "conceptId": "mango",
+   "role": "fruit",
+   "nameEs": "Mango"
+  },
+  {
+   "key": "watermelon",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2747675",
+   "conceptId": "watermelon",
+   "role": "fruit",
+   "nameEs": "Sandía"
+  },
+  {
+   "key": "peach",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "325430",
+   "conceptId": "peach",
+   "role": "fruit",
+   "nameEs": "Melocotón"
+  },
+  {
+   "key": "pomegranate",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169134",
+   "role": "fruit",
+   "nameEs": "Granada"
+  },
+  {
+   "key": "dates",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168191",
+   "conceptId": "dates",
+   "role": "fruit",
+   "nameEs": "Dátiles"
+  },
+  {
+   "key": "raisins",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2758980",
+   "conceptId": "raisins",
+   "role": "fruit",
+   "nameEs": "Pasas"
+  },
+  {
+   "key": "dried-cranberries",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "171723",
+   "role": "fruit",
+   "nameEs": "Arándanos rojos deshidratados"
+  },
+  {
+   "key": "dried-apricots",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "173941",
+   "role": "fruit",
+   "nameEs": "Orejones"
+  },
+  {
+   "key": "lemon-juice",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "167747",
+   "conceptId": "lemon",
+   "role": "condiment",
+   "nameEs": "Zumo de limón"
+  },
+  {
+   "key": "lime-juice",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168156",
+   "role": "condiment",
+   "nameEs": "Zumo de lima"
+  },
+  {
+   "key": "avocado",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "171705",
+   "conceptId": "avocado",
+   "role": "added_fat",
+   "nameEs": "Aguacate"
+  },
+  {
+   "key": "almonds",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170158",
+   "conceptId": "almonds",
+   "role": "added_fat",
+   "nameEs": "Almendras tostadas"
+  },
+  {
+   "key": "walnuts",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2346394",
+   "conceptId": "walnuts",
+   "role": "added_fat",
+   "nameEs": "Nueces"
+  },
+  {
+   "key": "hazelnuts",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2515375",
+   "conceptId": "hazelnuts",
+   "role": "added_fat",
+   "nameEs": "Avellanas"
+  },
+  {
+   "key": "cashews",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2515374",
+   "conceptId": "cashews",
+   "role": "added_fat",
+   "nameEs": "Anacardos"
+  },
+  {
+   "key": "pistachios",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2515379",
+   "conceptId": "pistachios",
+   "role": "added_fat",
+   "nameEs": "Pistachos"
+  },
+  {
+   "key": "peanuts",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2515376",
+   "conceptId": "peanuts",
+   "role": "added_fat",
+   "nameEs": "Cacahuetes"
+  },
+  {
+   "key": "peanut-butter",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172470",
+   "conceptId": "peanut-butter",
+   "role": "added_fat",
+   "nameEs": "Crema de cacahuete"
+  },
+  {
+   "key": "chia-seeds",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2710819",
+   "conceptId": "chia-seeds",
+   "role": "added_fat",
+   "nameEs": "Semillas de chía"
+  },
+  {
+   "key": "flax-seeds",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169414",
+   "conceptId": "flax-seeds",
+   "role": "added_fat",
+   "nameEs": "Semillas de lino"
+  },
+  {
+   "key": "sesame-seeds",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170150",
+   "conceptId": "sesame-seeds",
+   "role": "added_fat",
+   "nameEs": "Semillas de sésamo"
+  },
+  {
+   "key": "sunflower-seeds",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170562",
+   "conceptId": "sunflower-seeds",
+   "role": "added_fat",
+   "nameEs": "Pipas de girasol"
+  },
+  {
+   "key": "pumpkin-seeds",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2515380",
+   "conceptId": "pumpkin-seeds",
+   "role": "added_fat",
+   "nameEs": "Pipas de calabaza"
+  },
+  {
+   "key": "olive-oil",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "171413",
+   "conceptId": "olive-oil",
+   "role": "added_fat",
+   "nameEs": "Aceite de oliva virgen extra"
+  },
+  {
+   "key": "sesame-oil",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "171016",
+   "role": "added_fat",
+   "nameEs": "Aceite de sésamo"
+  },
+  {
+   "key": "coconut-milk",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170173",
+   "role": "added_fat",
+   "nameEs": "Leche de coco"
+  },
+  {
+   "key": "butter",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "789828",
+   "conceptId": "butter",
+   "role": "added_fat",
+   "nameEs": "Mantequilla"
+  },
+  {
+   "key": "olives",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169096",
+   "conceptId": "olives",
+   "role": "added_fat",
+   "nameEs": "Aceitunas"
+  },
+  {
+   "key": "tahini",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "168604",
+   "conceptId": "tahini",
+   "role": "added_fat",
+   "nameEs": "Tahini"
+  },
+  {
+   "key": "mayonnaise",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "2758986",
+   "conceptId": "mayonnaise",
+   "role": "added_fat",
+   "nameEs": "Mayonesa"
+  },
+  {
+   "key": "soy-sauce",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "174277",
+   "conceptId": "soy-sauce",
+   "role": "condiment",
+   "nameEs": "Salsa de soja"
+  },
+  {
+   "key": "miso",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172442",
+   "role": "condiment",
+   "nameEs": "Miso"
+  },
+  {
+   "key": "mustard",
+   "sourceId": "usda-fdc-foundation",
+   "fdcId": "326698",
+   "conceptId": "mustard",
+   "role": "condiment",
+   "nameEs": "Mostaza"
+  },
+  {
+   "key": "balsamic",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172241",
+   "role": "condiment",
+   "nameEs": "Vinagre balsámico"
+  },
+  {
+   "key": "cider-vinegar",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "173469",
+   "role": "condiment",
+   "nameEs": "Vinagre de manzana"
+  },
+  {
+   "key": "red-wine-vinegar",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172240",
+   "role": "condiment",
+   "nameEs": "Vinagre de vino tinto"
+  },
+  {
+   "key": "honey",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169640",
+   "conceptId": "honey",
+   "role": "condiment",
+   "nameEs": "Miel"
+  },
+  {
+   "key": "maple-syrup",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169661",
+   "role": "condiment",
+   "nameEs": "Sirope de arce"
+  },
+  {
+   "key": "sriracha",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "171186",
+   "role": "condiment",
+   "nameEs": "Salsa sriracha"
+  },
+  {
+   "key": "salsa",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "174524",
+   "role": "condiment",
+   "nameEs": "Salsa de tomate picante (salsa)"
+  },
+  {
+   "key": "paprika",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "171329",
+   "role": "condiment",
+   "nameEs": "Pimentón"
+  },
+  {
+   "key": "cumin",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170923",
+   "role": "condiment",
+   "nameEs": "Comino"
+  },
+  {
+   "key": "curry-powder",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170924",
+   "role": "condiment",
+   "nameEs": "Curry en polvo"
+  },
+  {
+   "key": "turmeric",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "172231",
+   "role": "condiment",
+   "nameEs": "Cúrcuma"
+  },
+  {
+   "key": "cocoa",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "169593",
+   "role": "condiment",
+   "nameEs": "Cacao puro en polvo"
+  },
+  {
+   "key": "tomato-sauce",
+   "sourceId": "usda-fdc-sr-legacy",
+   "fdcId": "170054",
+   "role": "condiment",
+   "nameEs": "Salsa de tomate natural"
+  }
+ ]
+}
