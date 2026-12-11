@@ -1,0 +1,7219 @@
+{
+ "catalogVersion": "2026-12-11",
+ "recipes": [
+  {
+   "id": "harvest-chicken-bowl",
+   "name": "Bowl otoñal de pollo, boniato y manzana",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína",
+    "otoño"
+   ],
+   "ingredients": [
+    {
+     "key": "wild-rice-cooked",
+     "grams": 120
+    },
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 120
+    },
+    {
+     "key": "sweet-potato-baked",
+     "grams": 100
+    },
+    {
+     "key": "kale",
+     "grams": 40
+    },
+    {
+     "key": "apple",
+     "grams": 60
+    },
+    {
+     "key": "goat-cheese",
+     "grams": 25
+    },
+    {
+     "key": "almonds",
+     "grams": 15
+    },
+    {
+     "key": "balsamic",
+     "grams": 10
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Asa el boniato en dados a 200 °C unos 25 min.",
+    "Masajea el kale con unas gotas de aceite y sal hasta que se ablande.",
+    "Lamina la manzana y corta el pollo asado en tiras.",
+    "Monta el bowl sobre el arroz salvaje: kale, boniato, pollo, manzana, queso de cabra y almendras.",
+    "Aliña con balsámico y el resto del aceite."
+   ]
+  },
+  {
+   "id": "miso-salmon-bowl",
+   "name": "Bowl de salmón glaseado con miso y aguacate",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "medium",
+   "tags": [
+    "omega-3",
+    "asiático"
+   ],
+   "ingredients": [
+    {
+     "key": "brown-rice-cooked",
+     "grams": 150
+    },
+    {
+     "key": "salmon-cooked",
+     "grams": 120
+    },
+    {
+     "key": "avocado",
+     "grams": 50
+    },
+    {
+     "key": "cabbage",
+     "grams": 60
+    },
+    {
+     "key": "cucumber",
+     "grams": 60
+    },
+    {
+     "key": "miso",
+     "grams": 10
+    },
+    {
+     "key": "honey",
+     "grams": 5
+    },
+    {
+     "key": "cashews",
+     "grams": 10
+    },
+    {
+     "key": "lime-juice",
+     "grams": 10
+    },
+    {
+     "key": "sesame-seeds",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Mezcla el miso con la miel y una cucharada de agua.",
+    "Pinta el salmón con el glaseado y hornéalo a 200 °C 10-12 min.",
+    "Corta la col en juliana fina y el pepino en medias lunas.",
+    "Machaca el aguacate con zumo de lima.",
+    "Monta sobre el arroz y termina con anacardos y sésamo."
+   ]
+  },
+  {
+   "id": "chicken-pesto-quinoa-bowl",
+   "name": "Bowl de pollo, brócoli picante y pesto de albahaca",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína",
+    "mediterráneo"
+   ],
+   "ingredients": [
+    {
+     "key": "quinoa-cooked",
+     "grams": 140
+    },
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 120
+    },
+    {
+     "key": "broccoli-cooked",
+     "grams": 100
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 60
+    },
+    {
+     "key": "spinach-raw",
+     "grams": 30
+    },
+    {
+     "key": "parmesan",
+     "grams": 10
+    },
+    {
+     "key": "basil",
+     "grams": 5
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 10
+    },
+    {
+     "key": "breadcrumbs",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Saltea el brócoli con un poco de aceite y una pizca de guindilla.",
+    "Tritura la albahaca con aceite, limón y la mitad del parmesano para un pesto ligero.",
+    "Tuesta el pan rallado en sartén seca.",
+    "Monta quinoa, espinacas, pollo, brócoli y tomates.",
+    "Aliña con el pesto y espolvorea pan tostado y parmesano."
+   ]
+  },
+  {
+   "id": "tofu-teriyaki-bowl",
+   "name": "Bowl de tofu crujiente al estilo teriyaki",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "medium",
+   "tags": [
+    "vegano",
+    "asiático"
+   ],
+   "ingredients": [
+    {
+     "key": "brown-rice-cooked",
+     "grams": 150
+    },
+    {
+     "key": "tofu-firm",
+     "grams": 150
+    },
+    {
+     "key": "broccoli-cooked",
+     "grams": 80
+    },
+    {
+     "key": "carrot-raw",
+     "grams": 50
+    },
+    {
+     "key": "edamame",
+     "grams": 40
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 12
+    },
+    {
+     "key": "maple-syrup",
+     "grams": 8
+    },
+    {
+     "key": "ginger",
+     "grams": 4
+    },
+    {
+     "key": "sesame-oil",
+     "grams": 5
+    },
+    {
+     "key": "sesame-seeds",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Prensa el tofu 10 min, córtalo en dados y dóralo en sartén con el aceite de sésamo.",
+    "Mezcla soja, sirope y jengibre rallado; reduce en la sartén con el tofu hasta glasear.",
+    "Cuece el brócoli al vapor 4 min y ralla la zanahoria.",
+    "Sirve sobre el arroz con edamame y sésamo."
+   ]
+  },
+  {
+   "id": "falafel-style-chickpea-bowl",
+   "name": "Bowl mediterráneo de garbanzos especiados y hummus",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "mediterráneo"
+   ],
+   "ingredients": [
+    {
+     "key": "bulgur-cooked",
+     "grams": 120
+    },
+    {
+     "key": "chickpeas-cooked",
+     "grams": 130
+    },
+    {
+     "key": "hummus",
+     "grams": 50
+    },
+    {
+     "key": "cucumber",
+     "grams": 60
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 60
+    },
+    {
+     "key": "red-onion",
+     "grams": 20
+    },
+    {
+     "key": "parsley",
+     "grams": 8
+    },
+    {
+     "key": "cumin",
+     "grams": 2
+    },
+    {
+     "key": "paprika",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 10
+    }
+   ],
+   "steps": [
+    "Seca los garbanzos, mézclalos con comino, pimentón y la mitad del aceite.",
+    "Hornéalos a 200 °C 20 min hasta que estén crujientes.",
+    "Pica pepino, tomate, cebolla y perejil; aliña con limón y aceite.",
+    "Monta bulgur, ensalada picada, garbanzos y una cucharada generosa de hummus."
+   ]
+  },
+  {
+   "id": "steak-chimichurri-bowl",
+   "name": "Bowl de ternera con chimichurri y patata asada",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "medium",
+   "tags": [
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "lean-beef-roasted",
+     "grams": 120
+    },
+    {
+     "key": "potato-baked",
+     "grams": 150
+    },
+    {
+     "key": "arugula",
+     "grams": 30
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 60
+    },
+    {
+     "key": "red-onion",
+     "grams": 20
+    },
+    {
+     "key": "parsley",
+     "grams": 8
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "red-wine-vinegar",
+     "grams": 8
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    }
+   ],
+   "steps": [
+    "Asa las patatas en gajos a 210 °C 25 min.",
+    "Marca la ternera a fuego fuerte 2-3 min por lado; reposa 5 min y lamina.",
+    "Pica perejil y ajo; mézclalos con vinagre y aceite (chimichurri).",
+    "Monta rúcula, patata, tomates y cebolla; coloca la ternera y riega con chimichurri."
+   ]
+  },
+  {
+   "id": "shrimp-mango-bowl",
+   "name": "Bowl de gambas, mango y arroz con lima",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "tropical"
+   ],
+   "ingredients": [
+    {
+     "key": "white-rice-cooked",
+     "grams": 150
+    },
+    {
+     "key": "prawns-cooked",
+     "grams": 120
+    },
+    {
+     "key": "mango",
+     "grams": 80
+    },
+    {
+     "key": "avocado",
+     "grams": 40
+    },
+    {
+     "key": "red-cabbage",
+     "grams": 50
+    },
+    {
+     "key": "cilantro",
+     "grams": 5
+    },
+    {
+     "key": "lime-juice",
+     "grams": 12
+    },
+    {
+     "key": "jalapeno",
+     "grams": 8
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Saltea las gambas 2 min con el aceite y una pizca de sal.",
+    "Mezcla el arroz con la mitad de la lima y el cilantro picado.",
+    "Corta mango y aguacate en dados, la lombarda en juliana y el jalapeño en aros finos.",
+    "Monta y termina con el resto de la lima."
+   ]
+  },
+  {
+   "id": "chicken-tikka-bowl",
+   "name": "Bowl de pollo especiado al yogur con arroz y espinacas",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 35,
+   "difficulty": "medium",
+   "tags": [
+    "alto-en-proteína",
+    "especiado"
+   ],
+   "ingredients": [
+    {
+     "key": "white-rice-cooked",
+     "grams": 140
+    },
+    {
+     "key": "chicken-thigh-roasted",
+     "grams": 120
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 60
+    },
+    {
+     "key": "spinach-cooked",
+     "grams": 80
+    },
+    {
+     "key": "cauliflower-cooked",
+     "grams": 80
+    },
+    {
+     "key": "curry-powder",
+     "grams": 3
+    },
+    {
+     "key": "turmeric",
+     "grams": 1
+    },
+    {
+     "key": "ginger",
+     "grams": 3
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Marina el pollo con la mitad del yogur, curry, cúrcuma, ajo y jengibre (mín. 15 min).",
+    "Ásalo a 220 °C 20 min.",
+    "Saltea la coliflor y las espinacas con una pizca de curry.",
+    "Mezcla el resto del yogur con limón como salsa y monta sobre el arroz."
+   ]
+  },
+  {
+   "id": "lentil-roasted-veg-bowl",
+   "name": "Bowl templado de lentejas y verduras asadas",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 35,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "alto-en-fibra"
+   ],
+   "ingredients": [
+    {
+     "key": "lentils-cooked",
+     "grams": 150
+    },
+    {
+     "key": "butternut-baked",
+     "grams": 120
+    },
+    {
+     "key": "red-pepper",
+     "grams": 60
+    },
+    {
+     "key": "red-onion",
+     "grams": 30
+    },
+    {
+     "key": "arugula",
+     "grams": 30
+    },
+    {
+     "key": "tahini",
+     "grams": 12
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 10
+    },
+    {
+     "key": "cumin",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Asa calabaza, pimiento y cebolla en trozos con aceite y comino a 210 °C 25 min.",
+    "Diluye el tahini con limón y agua hasta salsa.",
+    "Templa las lentejas y mézclalas con la rúcula.",
+    "Añade las verduras asadas y la salsa de tahini."
+   ]
+  },
+  {
+   "id": "pork-pineapple-bowl",
+   "name": "Bowl de solomillo de cerdo con piña asada",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "medium",
+   "tags": [
+    "alto-en-proteína",
+    "tropical"
+   ],
+   "ingredients": [
+    {
+     "key": "brown-rice-cooked",
+     "grams": 140
+    },
+    {
+     "key": "pork-tenderloin-roasted",
+     "grams": 120
+    },
+    {
+     "key": "pineapple",
+     "grams": 80
+    },
+    {
+     "key": "red-pepper",
+     "grams": 60
+    },
+    {
+     "key": "spring-onion",
+     "grams": 15
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 10
+    },
+    {
+     "key": "lime-juice",
+     "grams": 8
+    },
+    {
+     "key": "cilantro",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Dora el solomillo entero y termínalo en el horno a 200 °C 12-15 min; reposa y lamina.",
+    "Marca la piña y el pimiento en plancha bien caliente.",
+    "Mezcla soja y lima para aliñar.",
+    "Monta sobre el arroz y termina con cebolleta y cilantro."
+   ]
+  },
+  {
+   "id": "sweet-potato-black-bean-bowl",
+   "name": "Bowl mexicano de boniato y alubias negras",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "alto-en-fibra"
+   ],
+   "ingredients": [
+    {
+     "key": "brown-rice-cooked",
+     "grams": 120
+    },
+    {
+     "key": "black-beans-cooked",
+     "grams": 120
+    },
+    {
+     "key": "sweet-potato-baked",
+     "grams": 120
+    },
+    {
+     "key": "sweet-corn",
+     "grams": 50
+    },
+    {
+     "key": "avocado",
+     "grams": 40
+    },
+    {
+     "key": "salsa",
+     "grams": 40
+    },
+    {
+     "key": "lime-juice",
+     "grams": 8
+    },
+    {
+     "key": "cilantro",
+     "grams": 4
+    },
+    {
+     "key": "cumin",
+     "grams": 1
+    }
+   ],
+   "steps": [
+    "Asa el boniato en dados con comino a 200 °C 25 min.",
+    "Calienta las alubias con una pizca de sal y comino.",
+    "Monta arroz, alubias, boniato, maíz y aguacate.",
+    "Termina con salsa, lima y cilantro."
+   ]
+  },
+  {
+   "id": "salmon-soba-bowl",
+   "name": "Bowl de soba con salmón, edamame y sésamo",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "omega-3",
+    "asiático"
+   ],
+   "ingredients": [
+    {
+     "key": "soba-cooked",
+     "grams": 150
+    },
+    {
+     "key": "salmon-cooked",
+     "grams": 110
+    },
+    {
+     "key": "edamame",
+     "grams": 50
+    },
+    {
+     "key": "cucumber",
+     "grams": 60
+    },
+    {
+     "key": "carrot-raw",
+     "grams": 40
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 10
+    },
+    {
+     "key": "sesame-oil",
+     "grams": 5
+    },
+    {
+     "key": "lime-juice",
+     "grams": 8
+    },
+    {
+     "key": "sesame-seeds",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Cuece la soba según el paquete y enfríala bajo el grifo.",
+    "Cocina el salmón a la plancha 3-4 min por lado y desmígalo.",
+    "Corta pepino y zanahoria en bastones finos.",
+    "Aliña con soja, aceite de sésamo y lima; termina con sésamo."
+   ]
+  },
+  {
+   "id": "turkey-meatball-bowl",
+   "name": "Bowl de albóndigas de pavo con tomate y cuscús",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 35,
+   "difficulty": "medium",
+   "tags": [
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "couscous-cooked",
+     "grams": 140
+    },
+    {
+     "key": "turkey-breast",
+     "grams": 130
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 120
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "zucchini-cooked",
+     "grams": 80
+    },
+    {
+     "key": "parsley",
+     "grams": 5
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "breadcrumbs",
+     "grams": 10
+    }
+   ],
+   "steps": [
+    "Pica el pavo con ajo, perejil y pan rallado; forma albóndigas pequeñas.",
+    "Dóralas en la sartén con el aceite.",
+    "Sofríe la cebolla, añade el tomate y cuece las albóndigas en la salsa 15 min.",
+    "Saltea el calabacín y sirve todo sobre el cuscús."
+   ]
+  },
+  {
+   "id": "tempeh-peanut-bowl",
+   "name": "Bowl de tempeh con salsa de cacahuete",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "medium",
+   "tags": [
+    "vegano",
+    "asiático"
+   ],
+   "ingredients": [
+    {
+     "key": "brown-rice-cooked",
+     "grams": 130
+    },
+    {
+     "key": "tempeh",
+     "grams": 110
+    },
+    {
+     "key": "broccoli-cooked",
+     "grams": 80
+    },
+    {
+     "key": "red-cabbage",
+     "grams": 50
+    },
+    {
+     "key": "carrot-raw",
+     "grams": 40
+    },
+    {
+     "key": "peanut-butter",
+     "grams": 15
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 8
+    },
+    {
+     "key": "lime-juice",
+     "grams": 8
+    },
+    {
+     "key": "ginger",
+     "grams": 3
+    },
+    {
+     "key": "cilantro",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Corta el tempeh en láminas y dóralo con unas gotas de soja.",
+    "Bate crema de cacahuete, soja, lima, jengibre y agua caliente hasta salsa.",
+    "Cuece el brócoli al vapor; ralla la zanahoria y corta la lombarda.",
+    "Monta y riega con la salsa; termina con cilantro."
+   ]
+  },
+  {
+   "id": "mediterranean-cod-bowl",
+   "name": "Bowl de bacalao con garbanzos, tomate y espinacas",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "mediterráneo",
+    "omega-3"
+   ],
+   "ingredients": [
+    {
+     "key": "chickpeas-cooked",
+     "grams": 100
+    },
+    {
+     "key": "cod-cooked",
+     "grams": 130
+    },
+    {
+     "key": "spinach-cooked",
+     "grams": 80
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 80
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "paprika",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Sofríe el ajo laminado en el aceite, añade los tomates y el pimentón.",
+    "Incorpora garbanzos y espinacas 3 min.",
+    "Cocina el bacalao al horno a 200 °C 10 min o a la plancha.",
+    "Sirve el bacalao sobre los garbanzos con unas gotas de limón."
+   ]
+  },
+  {
+   "id": "chicken-burrito-bowl",
+   "name": "Burrito bowl de pollo con arroz, alubias y pico de gallo",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína",
+    "mexicano"
+   ],
+   "ingredients": [
+    {
+     "key": "white-rice-cooked",
+     "grams": 130
+    },
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 110
+    },
+    {
+     "key": "pinto-beans-cooked",
+     "grams": 80
+    },
+    {
+     "key": "tomato",
+     "grams": 60
+    },
+    {
+     "key": "red-onion",
+     "grams": 20
+    },
+    {
+     "key": "romaine",
+     "grams": 30
+    },
+    {
+     "key": "avocado",
+     "grams": 40
+    },
+    {
+     "key": "lime-juice",
+     "grams": 10
+    },
+    {
+     "key": "cilantro",
+     "grams": 4
+    },
+    {
+     "key": "cumin",
+     "grams": 1
+    },
+    {
+     "key": "paprika",
+     "grams": 1
+    }
+   ],
+   "steps": [
+    "Sazona el pollo con comino y pimentón; ásalo o hazlo a la plancha y córtalo en dados.",
+    "Pica tomate, cebolla y cilantro con lima (pico de gallo).",
+    "Calienta las alubias.",
+    "Monta arroz, lechuga, alubias, pollo, pico de gallo y aguacate."
+   ]
+  },
+  {
+   "id": "beef-bulgogi-style-bowl",
+   "name": "Bowl de ternera marinada estilo coreano con kimchi casero exprés",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "medium",
+   "tags": [
+    "alto-en-proteína",
+    "asiático"
+   ],
+   "ingredients": [
+    {
+     "key": "white-rice-cooked",
+     "grams": 140
+    },
+    {
+     "key": "lean-beef-roasted",
+     "grams": 110
+    },
+    {
+     "key": "cabbage",
+     "grams": 60
+    },
+    {
+     "key": "carrot-raw",
+     "grams": 40
+    },
+    {
+     "key": "spring-onion",
+     "grams": 15
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 12
+    },
+    {
+     "key": "honey",
+     "grams": 6
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "sesame-oil",
+     "grams": 5
+    },
+    {
+     "key": "sriracha",
+     "grams": 5
+    },
+    {
+     "key": "cider-vinegar",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Lamina la ternera fina y marínala con soja, miel, ajo y aceite de sésamo 15 min.",
+    "Saltéala a fuego muy fuerte 2 min.",
+    "Mezcla la col en juliana con vinagre, sriracha y una pizca de sal (encurtido rápido).",
+    "Monta sobre el arroz con zanahoria rallada y cebolleta."
+   ]
+  },
+  {
+   "id": "mushroom-barley-bowl",
+   "name": "Bowl de cebada, setas y huevo poché",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "medium",
+   "tags": [
+    "vegetariano"
+   ],
+   "ingredients": [
+    {
+     "key": "barley-cooked",
+     "grams": 150
+    },
+    {
+     "key": "mushrooms-cooked",
+     "grams": 100
+    },
+    {
+     "key": "shiitake-cooked",
+     "grams": 50
+    },
+    {
+     "key": "spinach-raw",
+     "grams": 40
+    },
+    {
+     "key": "egg-poached",
+     "grams": 50
+    },
+    {
+     "key": "parmesan",
+     "grams": 8
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 5
+    }
+   ],
+   "steps": [
+    "Saltea champiñones y shiitake con ajo y aceite hasta dorar; añade la soja.",
+    "Escalda las espinacas 30 s.",
+    "Escalfa el huevo 3 min en agua con vinagre.",
+    "Monta sobre la cebada y termina con parmesano."
+   ]
+  },
+  {
+   "id": "chicken-shawarma-bowl",
+   "name": "Bowl de pollo especiado con salsa de yogur y pepino",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína",
+    "mediterráneo"
+   ],
+   "ingredients": [
+    {
+     "key": "couscous-cooked",
+     "grams": 120
+    },
+    {
+     "key": "chicken-thigh-roasted",
+     "grams": 120
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 50
+    },
+    {
+     "key": "cucumber",
+     "grams": 60
+    },
+    {
+     "key": "tomato",
+     "grams": 60
+    },
+    {
+     "key": "red-onion",
+     "grams": 20
+    },
+    {
+     "key": "romaine",
+     "grams": 30
+    },
+    {
+     "key": "cumin",
+     "grams": 2
+    },
+    {
+     "key": "paprika",
+     "grams": 2
+    },
+    {
+     "key": "garlic",
+     "grams": 2
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Marina el pollo con comino, pimentón, ajo y limón; ásalo a 220 °C 20 min.",
+    "Ralla la mitad del pepino y mézclalo con el yogur (salsa).",
+    "Pica el resto de verduras.",
+    "Monta cuscús, verduras, pollo y salsa."
+   ]
+  },
+  {
+   "id": "cauliflower-curry-bowl",
+   "name": "Bowl de curry de coliflor y garbanzos con leche de coco",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 35,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "especiado"
+   ],
+   "ingredients": [
+    {
+     "key": "white-rice-cooked",
+     "grams": 130
+    },
+    {
+     "key": "cauliflower-cooked",
+     "grams": 130
+    },
+    {
+     "key": "chickpeas-cooked",
+     "grams": 80
+    },
+    {
+     "key": "coconut-milk",
+     "grams": 50
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 80
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "curry-powder",
+     "grams": 4
+    },
+    {
+     "key": "spinach-raw",
+     "grams": 30
+    },
+    {
+     "key": "cilantro",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Pocha la cebolla, añade el curry y el tomate 5 min.",
+    "Incorpora coliflor, garbanzos y leche de coco; cuece 15 min.",
+    "Añade las espinacas al final para que se ablanden.",
+    "Sirve con arroz y cilantro."
+   ]
+  },
+  {
+   "id": "tuna-poke-bowl",
+   "name": "Poke bowl de atún, aguacate y edamame",
+   "kind": "bowl",
+   "format": "bowl",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "omega-3",
+    "asiático",
+    "sin-cocinar"
+   ],
+   "ingredients": [
+    {
+     "key": "white-rice-cooked",
+     "grams": 150
+    },
+    {
+     "key": "tuna-fresh-cooked",
+     "grams": 110
+    },
+    {
+     "key": "avocado",
+     "grams": 50
+    },
+    {
+     "key": "edamame",
+     "grams": 40
+    },
+    {
+     "key": "cucumber",
+     "grams": 50
+    },
+    {
+     "key": "wakame",
+     "grams": 20
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 10
+    },
+    {
+     "key": "sesame-oil",
+     "grams": 4
+    },
+    {
+     "key": "sesame-seeds",
+     "grams": 4
+    },
+    {
+     "key": "spring-onion",
+     "grams": 10
+    }
+   ],
+   "steps": [
+    "Marca el atún 30 s por lado (o usa atún apto para crudo) y córtalo en dados.",
+    "Alíñalo con soja y aceite de sésamo.",
+    "Corta aguacate y pepino; hidrata la wakame si es seca.",
+    "Monta sobre el arroz con edamame, cebolleta y sésamo."
+   ]
+  },
+  {
+   "id": "salmon-poke-bowl",
+   "name": "Poke bowl de salmón, mango y rábano",
+   "kind": "bowl",
+   "format": "bowl",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "omega-3",
+    "asiático"
+   ],
+   "ingredients": [
+    {
+     "key": "white-rice-cooked",
+     "grams": 150
+    },
+    {
+     "key": "salmon-cooked",
+     "grams": 110
+    },
+    {
+     "key": "mango",
+     "grams": 60
+    },
+    {
+     "key": "radish",
+     "grams": 30
+    },
+    {
+     "key": "cucumber",
+     "grams": 50
+    },
+    {
+     "key": "edamame",
+     "grams": 30
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 10
+    },
+    {
+     "key": "lime-juice",
+     "grams": 8
+    },
+    {
+     "key": "sesame-seeds",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Cocina el salmón a la plancha y desmígalo (o usa salmón apto para crudo).",
+    "Corta mango, pepino y rábano.",
+    "Aliña con soja y lima.",
+    "Monta sobre el arroz y termina con sésamo."
+   ]
+  },
+  {
+   "id": "tofu-poke-bowl",
+   "name": "Poke bowl vegano de tofu marinado",
+   "kind": "bowl",
+   "format": "bowl",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "asiático"
+   ],
+   "ingredients": [
+    {
+     "key": "brown-rice-cooked",
+     "grams": 150
+    },
+    {
+     "key": "tofu-firm",
+     "grams": 130
+    },
+    {
+     "key": "avocado",
+     "grams": 40
+    },
+    {
+     "key": "edamame",
+     "grams": 40
+    },
+    {
+     "key": "carrot-raw",
+     "grams": 40
+    },
+    {
+     "key": "red-cabbage",
+     "grams": 40
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 12
+    },
+    {
+     "key": "sesame-oil",
+     "grams": 5
+    },
+    {
+     "key": "lime-juice",
+     "grams": 8
+    },
+    {
+     "key": "sesame-seeds",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Corta el tofu en dados y marínalo 10 min en soja, aceite de sésamo y lima.",
+    "Ralla la zanahoria y corta la lombarda.",
+    "Monta todos los ingredientes sobre el arroz."
+   ]
+  },
+  {
+   "id": "chicken-sweet-potato-power-bowl",
+   "name": "Power bowl de pollo, quinoa, boniato y aguacate",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "quinoa-cooked",
+     "grams": 130
+    },
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 130
+    },
+    {
+     "key": "sweet-potato-baked",
+     "grams": 100
+    },
+    {
+     "key": "avocado",
+     "grams": 40
+    },
+    {
+     "key": "spinach-raw",
+     "grams": 40
+    },
+    {
+     "key": "pumpkin-seeds",
+     "grams": 10
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 10
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Asa el boniato en dados a 200 °C 25 min.",
+    "Corta el pollo y el aguacate.",
+    "Aliña las espinacas con limón y aceite.",
+    "Monta y termina con pipas de calabaza."
+   ]
+  },
+  {
+   "id": "prawn-noodle-bowl",
+   "name": "Bowl de fideos de arroz con gambas y verduras crujientes",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "asiático"
+   ],
+   "ingredients": [
+    {
+     "key": "rice-noodles-cooked",
+     "grams": 160
+    },
+    {
+     "key": "prawns-cooked",
+     "grams": 110
+    },
+    {
+     "key": "carrot-raw",
+     "grams": 40
+    },
+    {
+     "key": "cucumber",
+     "grams": 50
+    },
+    {
+     "key": "red-pepper",
+     "grams": 40
+    },
+    {
+     "key": "mint",
+     "grams": 4
+    },
+    {
+     "key": "cilantro",
+     "grams": 4
+    },
+    {
+     "key": "lime-juice",
+     "grams": 12
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 8
+    },
+    {
+     "key": "peanuts",
+     "grams": 12
+    }
+   ],
+   "steps": [
+    "Hidrata los fideos en agua caliente y escúrrelos.",
+    "Corta zanahoria, pepino y pimiento en juliana.",
+    "Mezcla lima y soja como aliño.",
+    "Monta con las gambas, hierbas y cacahuetes picados."
+   ]
+  },
+  {
+   "id": "greek-lamb-bowl",
+   "name": "Bowl de cordero con tzatziki y bulgur",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 35,
+   "difficulty": "medium",
+   "tags": [
+    "mediterráneo",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "bulgur-cooked",
+     "grams": 130
+    },
+    {
+     "key": "lamb-roasted",
+     "grams": 100
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 50
+    },
+    {
+     "key": "cucumber",
+     "grams": 60
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 60
+    },
+    {
+     "key": "red-onion",
+     "grams": 20
+    },
+    {
+     "key": "mint",
+     "grams": 4
+    },
+    {
+     "key": "garlic",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Asa la pierna de cordero o márcala en filetes; lamina.",
+    "Ralla el pepino y mézclalo con yogur, ajo y hierbabuena (tzatziki).",
+    "Pica tomate y cebolla.",
+    "Monta sobre el bulgur con aceite y limón."
+   ]
+  },
+  {
+   "id": "green-goddess-chicken-bowl",
+   "name": "Bowl verde de pollo con salsa de hierbas y aguacate",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "brown-rice-cooked",
+     "grams": 120
+    },
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 120
+    },
+    {
+     "key": "broccoli-cooked",
+     "grams": 80
+    },
+    {
+     "key": "green-peas-cooked",
+     "grams": 50
+    },
+    {
+     "key": "kale",
+     "grams": 30
+    },
+    {
+     "key": "avocado",
+     "grams": 40
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 40
+    },
+    {
+     "key": "basil",
+     "grams": 4
+    },
+    {
+     "key": "parsley",
+     "grams": 4
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 10
+    }
+   ],
+   "steps": [
+    "Tritura yogur, aguacate, albahaca, perejil y limón hasta salsa verde.",
+    "Cuece brócoli y guisantes 4 min.",
+    "Masajea el kale con unas gotas de limón.",
+    "Monta sobre el arroz con el pollo y la salsa."
+   ]
+  },
+  {
+   "id": "egg-fried-rice-bowl",
+   "name": "Arroz salteado con huevo, guisantes y verduras",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "rápido"
+   ],
+   "ingredients": [
+    {
+     "key": "brown-rice-cooked",
+     "grams": 180
+    },
+    {
+     "key": "egg-scrambled",
+     "grams": 100
+    },
+    {
+     "key": "green-peas-cooked",
+     "grams": 60
+    },
+    {
+     "key": "carrot-cooked",
+     "grams": 50
+    },
+    {
+     "key": "spring-onion",
+     "grams": 15
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 12
+    },
+    {
+     "key": "sesame-oil",
+     "grams": 6
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    }
+   ],
+   "steps": [
+    "Usa arroz cocido del día anterior y bien frío.",
+    "Saltea ajo, zanahoria y guisantes en el aceite de sésamo.",
+    "Añade el arroz y la soja a fuego fuerte 3 min.",
+    "Incorpora el huevo revuelto y la cebolleta."
+   ]
+  },
+  {
+   "id": "chorizo-chickpea-bowl",
+   "name": "Bowl de garbanzos con chorizo, pimiento y espinacas",
+   "kind": "bowl",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "español"
+   ],
+   "ingredients": [
+    {
+     "key": "chickpeas-cooked",
+     "grams": 150
+    },
+    {
+     "key": "chorizo",
+     "grams": 30
+    },
+    {
+     "key": "red-pepper",
+     "grams": 60
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "spinach-raw",
+     "grams": 50
+    },
+    {
+     "key": "paprika",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 5
+    },
+    {
+     "key": "egg-poached",
+     "grams": 50
+    }
+   ],
+   "steps": [
+    "Dora el chorizo en dados con el aceite.",
+    "Añade cebolla y pimiento y pocha 8 min.",
+    "Incorpora garbanzos, pimentón y espinacas 3 min.",
+    "Sirve con un huevo poché encima."
+   ]
+  },
+  {
+   "id": "trout-beet-bowl",
+   "name": "Bowl nórdico de trucha, remolacha y centeno",
+   "kind": "bowl",
+   "format": "cold_plate",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "omega-3"
+   ],
+   "ingredients": [
+    {
+     "key": "trout-cooked",
+     "grams": 110
+    },
+    {
+     "key": "beetroot-cooked",
+     "grams": 80
+    },
+    {
+     "key": "potato-boiled",
+     "grams": 120
+    },
+    {
+     "key": "cucumber",
+     "grams": 50
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 40
+    },
+    {
+     "key": "mustard",
+     "grams": 8
+    },
+    {
+     "key": "arugula",
+     "grams": 30
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Cocina la trucha a la plancha y desmígala.",
+    "Corta patata y remolacha cocidas en dados.",
+    "Mezcla yogur, mostaza y limón como salsa.",
+    "Monta sobre la rúcula con pepino."
+   ]
+  },
+  {
+   "id": "kale-caesar-chicken",
+   "name": "Ensalada césar de kale con pollo y parmesano",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína",
+    "clásico"
+   ],
+   "ingredients": [
+    {
+     "key": "kale",
+     "grams": 50
+    },
+    {
+     "key": "romaine",
+     "grams": 60
+    },
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 110
+    },
+    {
+     "key": "parmesan",
+     "grams": 12
+    },
+    {
+     "key": "croutons",
+     "grams": 15
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 30
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 8
+    },
+    {
+     "key": "mustard",
+     "grams": 5
+    },
+    {
+     "key": "garlic",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Bate yogur, limón, mostaza, ajo rallado, aceite y la mitad del parmesano (aliño césar ligero).",
+    "Masajea el kale con una parte del aliño.",
+    "Añade la romana troceada y el pollo en tiras.",
+    "Termina con picatostes y lascas de parmesano."
+   ]
+  },
+  {
+   "id": "guacamole-greens",
+   "name": "Ensalada de pollo, guacamole y maíz con lima",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "mexicano"
+   ],
+   "ingredients": [
+    {
+     "key": "green-leaf-lettuce",
+     "grams": 50
+    },
+    {
+     "key": "romaine",
+     "grams": 50
+    },
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 100
+    },
+    {
+     "key": "avocado",
+     "grams": 60
+    },
+    {
+     "key": "sweet-corn",
+     "grams": 50
+    },
+    {
+     "key": "red-onion",
+     "grams": 20
+    },
+    {
+     "key": "red-cabbage",
+     "grams": 40
+    },
+    {
+     "key": "tomato",
+     "grams": 50
+    },
+    {
+     "key": "lime-juice",
+     "grams": 12
+    },
+    {
+     "key": "cilantro",
+     "grams": 5
+    },
+    {
+     "key": "jalapeno",
+     "grams": 5
+    }
+   ],
+   "steps": [
+    "Machaca el aguacate con lima, cebolla picada, cilantro y jalapeño.",
+    "Mezcla las lechugas con la lombarda.",
+    "Coloca pollo, maíz y tomate.",
+    "Corona con el guacamole y el resto de la lima."
+   ]
+  },
+  {
+   "id": "buffalo-chicken-salad",
+   "name": "Ensalada de pollo picante con feta y zanahoria",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "picante",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "kale",
+     "grams": 40
+    },
+    {
+     "key": "romaine",
+     "grams": 60
+    },
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 110
+    },
+    {
+     "key": "carrot-raw",
+     "grams": 40
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 50
+    },
+    {
+     "key": "red-onion",
+     "grams": 15
+    },
+    {
+     "key": "feta",
+     "grams": 25
+    },
+    {
+     "key": "sriracha",
+     "grams": 10
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 30
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Mezcla el pollo caliente con la sriracha.",
+    "Bate yogur y limón como salsa fresca.",
+    "Monta las hojas con zanahoria rallada, tomate y cebolla.",
+    "Añade el pollo y desmenuza el feta por encima."
+   ]
+  },
+  {
+   "id": "greek-salad-chickpeas",
+   "name": "Ensalada griega con garbanzos",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "mediterráneo",
+    "sin-cocinar"
+   ],
+   "ingredients": [
+    {
+     "key": "tomato",
+     "grams": 120
+    },
+    {
+     "key": "cucumber",
+     "grams": 100
+    },
+    {
+     "key": "red-onion",
+     "grams": 25
+    },
+    {
+     "key": "green-pepper",
+     "grams": 40
+    },
+    {
+     "key": "olives",
+     "grams": 20
+    },
+    {
+     "key": "feta",
+     "grams": 40
+    },
+    {
+     "key": "chickpeas-cooked",
+     "grams": 100
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "red-wine-vinegar",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Corta tomate, pepino y pimiento en trozos grandes y la cebolla en pluma.",
+    "Añade garbanzos escurridos y aceitunas.",
+    "Coloca el feta en bloque o desmenuzado.",
+    "Aliña con aceite, vinagre y orégano."
+   ]
+  },
+  {
+   "id": "nicoise-salad",
+   "name": "Ensalada de atún, judías verdes, patata y huevo",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "clásico",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "green-leaf-lettuce",
+     "grams": 60
+    },
+    {
+     "key": "canned-tuna",
+     "grams": 90
+    },
+    {
+     "key": "green-beans-cooked",
+     "grams": 80
+    },
+    {
+     "key": "potato-boiled",
+     "grams": 120
+    },
+    {
+     "key": "egg-boiled",
+     "grams": 50
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 60
+    },
+    {
+     "key": "olives",
+     "grams": 15
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "mustard",
+     "grams": 5
+    },
+    {
+     "key": "red-wine-vinegar",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Cuece la patata 15 min y las judías 6 min; enfría.",
+    "Cuece el huevo 10 min y córtalo en cuartos.",
+    "Emulsiona aceite, mostaza y vinagre.",
+    "Monta todo sobre la lechuga y aliña."
+   ]
+  },
+  {
+   "id": "quinoa-tabbouleh",
+   "name": "Tabulé de quinoa con perejil, menta y limón",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "mediterráneo"
+   ],
+   "ingredients": [
+    {
+     "key": "quinoa-cooked",
+     "grams": 150
+    },
+    {
+     "key": "parsley",
+     "grams": 25
+    },
+    {
+     "key": "mint",
+     "grams": 8
+    },
+    {
+     "key": "tomato",
+     "grams": 100
+    },
+    {
+     "key": "cucumber",
+     "grams": 80
+    },
+    {
+     "key": "spring-onion",
+     "grams": 15
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 15
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "chickpeas-cooked",
+     "grams": 60
+    }
+   ],
+   "steps": [
+    "Pica muy fino perejil y hierbabuena.",
+    "Corta tomate y pepino en dados pequeños y la cebolleta fina.",
+    "Mezcla con la quinoa fría y los garbanzos.",
+    "Aliña con limón y aceite; reposa 10 min."
+   ]
+  },
+  {
+   "id": "caprese-farro-salad",
+   "name": "Ensalada caprese con espelta y rúcula",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "italiano"
+   ],
+   "ingredients": [
+    {
+     "key": "spelt-cooked",
+     "grams": 120
+    },
+    {
+     "key": "mozzarella",
+     "grams": 60
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 120
+    },
+    {
+     "key": "arugula",
+     "grams": 30
+    },
+    {
+     "key": "basil",
+     "grams": 6
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "balsamic",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Deja enfriar la espelta cocida.",
+    "Corta los tomates por la mitad y trocea la mozzarella.",
+    "Mezcla con rúcula y albahaca.",
+    "Aliña con aceite y balsámico."
+   ]
+  },
+  {
+   "id": "salmon-avocado-salad",
+   "name": "Ensalada de salmón, aguacate y pomelo-cítricos",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "omega-3"
+   ],
+   "ingredients": [
+    {
+     "key": "salmon-cooked",
+     "grams": 110
+    },
+    {
+     "key": "avocado",
+     "grams": 60
+    },
+    {
+     "key": "orange",
+     "grams": 80
+    },
+    {
+     "key": "arugula",
+     "grams": 40
+    },
+    {
+     "key": "spinach-raw",
+     "grams": 30
+    },
+    {
+     "key": "red-onion",
+     "grams": 15
+    },
+    {
+     "key": "pumpkin-seeds",
+     "grams": 10
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Cocina el salmón a la plancha y desmígalo en lascas.",
+    "Pela la naranja a vivo y córtala en gajos.",
+    "Mezcla hojas, cebolla, aguacate y naranja.",
+    "Coloca el salmón y termina con pipas y aliño."
+   ]
+  },
+  {
+   "id": "asian-chicken-crunch-salad",
+   "name": "Ensalada crujiente de pollo, col y cacahuete",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "asiático",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "cabbage",
+     "grams": 80
+    },
+    {
+     "key": "red-cabbage",
+     "grams": 60
+    },
+    {
+     "key": "carrot-raw",
+     "grams": 50
+    },
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 100
+    },
+    {
+     "key": "edamame",
+     "grams": 40
+    },
+    {
+     "key": "mandarin",
+     "grams": 70
+    },
+    {
+     "key": "peanuts",
+     "grams": 15
+    },
+    {
+     "key": "cilantro",
+     "grams": 5
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 8
+    },
+    {
+     "key": "lime-juice",
+     "grams": 10
+    },
+    {
+     "key": "sesame-oil",
+     "grams": 5
+    }
+   ],
+   "steps": [
+    "Corta ambas coles en juliana fina y ralla la zanahoria.",
+    "Desmenuza el pollo y pela la mandarina en gajos.",
+    "Mezcla soja, lima y aceite de sésamo.",
+    "Une todo y termina con cacahuetes y cilantro."
+   ]
+  },
+  {
+   "id": "lentil-feta-salad",
+   "name": "Ensalada de lentejas, pimiento asado y feta",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "alto-en-fibra"
+   ],
+   "ingredients": [
+    {
+     "key": "lentils-cooked",
+     "grams": 160
+    },
+    {
+     "key": "roasted-red-pepper",
+     "grams": 60
+    },
+    {
+     "key": "red-onion",
+     "grams": 20
+    },
+    {
+     "key": "cucumber",
+     "grams": 60
+    },
+    {
+     "key": "feta",
+     "grams": 30
+    },
+    {
+     "key": "parsley",
+     "grams": 6
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "red-wine-vinegar",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Escurre y aclara las lentejas.",
+    "Corta pimiento, cebolla y pepino.",
+    "Mezcla con perejil y aliña.",
+    "Desmenuza el feta por encima."
+   ]
+  },
+  {
+   "id": "beet-goat-cheese-salad",
+   "name": "Ensalada de remolacha, queso de cabra y nueces",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano"
+   ],
+   "ingredients": [
+    {
+     "key": "beetroot-cooked",
+     "grams": 120
+    },
+    {
+     "key": "goat-cheese",
+     "grams": 35
+    },
+    {
+     "key": "walnuts",
+     "grams": 15
+    },
+    {
+     "key": "arugula",
+     "grams": 40
+    },
+    {
+     "key": "green-leaf-lettuce",
+     "grams": 40
+    },
+    {
+     "key": "apple",
+     "grams": 60
+    },
+    {
+     "key": "balsamic",
+     "grams": 8
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Corta la remolacha en gajos y la manzana en láminas.",
+    "Mezcla las hojas.",
+    "Añade remolacha, manzana y el queso desmigado.",
+    "Termina con nueces y aliño balsámico."
+   ]
+  },
+  {
+   "id": "shrimp-avocado-salad",
+   "name": "Ensalada de gambas, aguacate y mango",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "tropical"
+   ],
+   "ingredients": [
+    {
+     "key": "prawns-cooked",
+     "grams": 110
+    },
+    {
+     "key": "avocado",
+     "grams": 60
+    },
+    {
+     "key": "mango",
+     "grams": 70
+    },
+    {
+     "key": "romaine",
+     "grams": 60
+    },
+    {
+     "key": "red-onion",
+     "grams": 15
+    },
+    {
+     "key": "cilantro",
+     "grams": 4
+    },
+    {
+     "key": "lime-juice",
+     "grams": 12
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Pela las gambas cocidas.",
+    "Corta mango y aguacate en dados.",
+    "Mezcla con la lechuga y la cebolla.",
+    "Aliña con lima, aceite y cilantro."
+   ]
+  },
+  {
+   "id": "cobb-salad",
+   "name": "Ensalada cobb de pavo, huevo y aguacate",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína",
+    "clásico"
+   ],
+   "ingredients": [
+    {
+     "key": "romaine",
+     "grams": 80
+    },
+    {
+     "key": "turkey-breast",
+     "grams": 90
+    },
+    {
+     "key": "egg-boiled",
+     "grams": 50
+    },
+    {
+     "key": "avocado",
+     "grams": 50
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 60
+    },
+    {
+     "key": "cheddar",
+     "grams": 15
+    },
+    {
+     "key": "red-onion",
+     "grams": 10
+    },
+    {
+     "key": "red-wine-vinegar",
+     "grams": 8
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "mustard",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Cocina el pavo a la plancha y córtalo en dados.",
+    "Cuece el huevo 10 min y pícalo.",
+    "Coloca todos los ingredientes en franjas sobre la lechuga.",
+    "Aliña con vinagreta de mostaza."
+   ]
+  },
+  {
+   "id": "spinach-strawberry-salad",
+   "name": "Ensalada de espinacas, fresas, queso fresco y almendras",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "primavera"
+   ],
+   "ingredients": [
+    {
+     "key": "spinach-raw",
+     "grams": 70
+    },
+    {
+     "key": "strawberries",
+     "grams": 100
+    },
+    {
+     "key": "fresh-cheese",
+     "grams": 60
+    },
+    {
+     "key": "almonds",
+     "grams": 15
+    },
+    {
+     "key": "red-onion",
+     "grams": 10
+    },
+    {
+     "key": "balsamic",
+     "grams": 8
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Lava y seca las espinacas.",
+    "Lamina las fresas y la cebolla.",
+    "Desmenuza el queso fresco.",
+    "Monta y termina con almendras y balsámico."
+   ]
+  },
+  {
+   "id": "white-bean-tuna-salad",
+   "name": "Ensalada de alubias blancas, atún y cebolla morada",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "español",
+    "sin-cocinar"
+   ],
+   "ingredients": [
+    {
+     "key": "white-beans-cooked",
+     "grams": 150
+    },
+    {
+     "key": "canned-tuna",
+     "grams": 80
+    },
+    {
+     "key": "red-onion",
+     "grams": 25
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 80
+    },
+    {
+     "key": "parsley",
+     "grams": 6
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "red-wine-vinegar",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Escurre y aclara las alubias.",
+    "Corta los tomates y pica la cebolla y el perejil.",
+    "Mezcla con el atún escurrido.",
+    "Aliña con aceite y vinagre."
+   ]
+  },
+  {
+   "id": "thai-beef-salad",
+   "name": "Ensalada tailandesa de ternera, pepino y hierbas",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "medium",
+   "tags": [
+    "asiático",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "lean-beef-roasted",
+     "grams": 100
+    },
+    {
+     "key": "cucumber",
+     "grams": 80
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 60
+    },
+    {
+     "key": "red-onion",
+     "grams": 20
+    },
+    {
+     "key": "mint",
+     "grams": 5
+    },
+    {
+     "key": "cilantro",
+     "grams": 5
+    },
+    {
+     "key": "green-leaf-lettuce",
+     "grams": 50
+    },
+    {
+     "key": "lime-juice",
+     "grams": 12
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 8
+    },
+    {
+     "key": "honey",
+     "grams": 4
+    },
+    {
+     "key": "peanuts",
+     "grams": 10
+    }
+   ],
+   "steps": [
+    "Marca la ternera y lamínala fina.",
+    "Mezcla lima, soja y miel como aliño.",
+    "Une pepino, tomate, cebolla y hierbas con la lechuga.",
+    "Añade la ternera, aliña y termina con cacahuete."
+   ]
+  },
+  {
+   "id": "roasted-veg-couscous-salad",
+   "name": "Ensalada de cuscús con verduras asadas y menta",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "mediterráneo"
+   ],
+   "ingredients": [
+    {
+     "key": "couscous-cooked",
+     "grams": 140
+    },
+    {
+     "key": "zucchini-cooked",
+     "grams": 80
+    },
+    {
+     "key": "red-pepper",
+     "grams": 60
+    },
+    {
+     "key": "eggplant-cooked",
+     "grams": 60
+    },
+    {
+     "key": "red-onion",
+     "grams": 20
+    },
+    {
+     "key": "mint",
+     "grams": 5
+    },
+    {
+     "key": "chickpeas-cooked",
+     "grams": 60
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 10
+    }
+   ],
+   "steps": [
+    "Asa calabacín, berenjena, pimiento y cebolla con aceite a 210 °C 20 min.",
+    "Hidrata el cuscús con agua hirviendo 5 min.",
+    "Mezcla con las verduras, garbanzos y menta.",
+    "Aliña con limón."
+   ]
+  },
+  {
+   "id": "pear-walnut-endive-salad",
+   "name": "Ensalada de endivias, pera, nueces y queso de cabra",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "otoño"
+   ],
+   "ingredients": [
+    {
+     "key": "endive",
+     "grams": 100
+    },
+    {
+     "key": "pear",
+     "grams": 100
+    },
+    {
+     "key": "walnuts",
+     "grams": 15
+    },
+    {
+     "key": "goat-cheese",
+     "grams": 30
+    },
+    {
+     "key": "arugula",
+     "grams": 30
+    },
+    {
+     "key": "honey",
+     "grams": 5
+    },
+    {
+     "key": "mustard",
+     "grams": 4
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "cider-vinegar",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Separa las hojas de endivia.",
+    "Lamina la pera.",
+    "Emulsiona aceite, vinagre, mostaza y miel.",
+    "Monta con queso y nueces."
+   ]
+  },
+  {
+   "id": "watermelon-feta-salad",
+   "name": "Ensalada de sandía, feta y menta",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "verano",
+    "sin-cocinar"
+   ],
+   "ingredients": [
+    {
+     "key": "watermelon",
+     "grams": 200
+    },
+    {
+     "key": "feta",
+     "grams": 40
+    },
+    {
+     "key": "cucumber",
+     "grams": 80
+    },
+    {
+     "key": "mint",
+     "grams": 5
+    },
+    {
+     "key": "red-onion",
+     "grams": 10
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    },
+    {
+     "key": "lime-juice",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Corta sandía y pepino en dados.",
+    "Desmenuza el feta.",
+    "Mezcla con menta y cebolla fina.",
+    "Aliña con lima y aceite justo antes de servir."
+   ]
+  },
+  {
+   "id": "chicken-pasta-salad",
+   "name": "Ensalada de pasta integral con pollo y verduras",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína",
+    "para-llevar"
+   ],
+   "ingredients": [
+    {
+     "key": "wholewheat-pasta-cooked",
+     "grams": 150
+    },
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 90
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 70
+    },
+    {
+     "key": "cucumber",
+     "grams": 60
+    },
+    {
+     "key": "olives",
+     "grams": 15
+    },
+    {
+     "key": "spinach-raw",
+     "grams": 30
+    },
+    {
+     "key": "basil",
+     "grams": 4
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Cuece la pasta, escúrrela y enfríala.",
+    "Corta pollo, tomate y pepino.",
+    "Mezcla todo con espinacas y albahaca.",
+    "Aliña con aceite y limón."
+   ]
+  },
+  {
+   "id": "broccoli-crunch-salad",
+   "name": "Ensalada crujiente de brócoli, arándanos y pipas",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "sin-cocinar"
+   ],
+   "ingredients": [
+    {
+     "key": "broccoli-raw",
+     "grams": 150
+    },
+    {
+     "key": "red-onion",
+     "grams": 20
+    },
+    {
+     "key": "dried-cranberries",
+     "grams": 20
+    },
+    {
+     "key": "sunflower-seeds",
+     "grams": 15
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 50
+    },
+    {
+     "key": "cider-vinegar",
+     "grams": 6
+    },
+    {
+     "key": "honey",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Corta el brócoli crudo en arbolitos muy pequeños.",
+    "Bate yogur, vinagre y miel.",
+    "Mezcla con cebolla, arándanos y pipas.",
+    "Reposa 10 min antes de servir."
+   ]
+  },
+  {
+   "id": "octopus-potato-salad",
+   "name": "Ensalada templada de pulpo, patata y pimentón",
+   "kind": "salad",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "español"
+   ],
+   "ingredients": [
+    {
+     "key": "octopus-cooked",
+     "grams": 110
+    },
+    {
+     "key": "potato-boiled",
+     "grams": 150
+    },
+    {
+     "key": "paprika",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "parsley",
+     "grams": 4
+    },
+    {
+     "key": "green-leaf-lettuce",
+     "grams": 30
+    }
+   ],
+   "steps": [
+    "Cuece o templa la patata y córtala en rodajas.",
+    "Corta el pulpo cocido en rodajas.",
+    "Coloca sobre la patata y riega con aceite.",
+    "Espolvorea pimentón y perejil."
+   ]
+  },
+  {
+   "id": "tempeh-kale-salad",
+   "name": "Ensalada de kale, tempeh y boniato con tahini",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "vegano"
+   ],
+   "ingredients": [
+    {
+     "key": "kale",
+     "grams": 70
+    },
+    {
+     "key": "tempeh",
+     "grams": 90
+    },
+    {
+     "key": "sweet-potato-baked",
+     "grams": 100
+    },
+    {
+     "key": "pomegranate",
+     "grams": 30
+    },
+    {
+     "key": "tahini",
+     "grams": 12
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 12
+    },
+    {
+     "key": "pumpkin-seeds",
+     "grams": 10
+    }
+   ],
+   "steps": [
+    "Asa el boniato en dados 25 min a 200 °C.",
+    "Dora el tempeh en dados.",
+    "Masajea el kale con limón y tahini.",
+    "Monta y termina con granada y pipas."
+   ]
+  },
+  {
+   "id": "egg-asparagus-salad",
+   "name": "Ensalada de espárragos, huevo y vinagreta de mostaza",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "primavera"
+   ],
+   "ingredients": [
+    {
+     "key": "asparagus-cooked",
+     "grams": 120
+    },
+    {
+     "key": "egg-boiled",
+     "grams": 100
+    },
+    {
+     "key": "arugula",
+     "grams": 30
+    },
+    {
+     "key": "radish",
+     "grams": 30
+    },
+    {
+     "key": "rye-bread",
+     "grams": 30
+    },
+    {
+     "key": "mustard",
+     "grams": 5
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "cider-vinegar",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Cuece los espárragos 3 min y enfría en agua con hielo.",
+    "Cuece los huevos 9 min.",
+    "Lamina los rábanos y tuesta el pan en dados.",
+    "Monta y aliña con la vinagreta."
+   ]
+  },
+  {
+   "id": "mackerel-potato-salad",
+   "name": "Ensalada de caballa, patata y pepinillo",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "omega-3"
+   ],
+   "ingredients": [
+    {
+     "key": "mackerel-cooked",
+     "grams": 100
+    },
+    {
+     "key": "potato-boiled",
+     "grams": 150
+    },
+    {
+     "key": "pickles",
+     "grams": 30
+    },
+    {
+     "key": "red-onion",
+     "grams": 15
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 40
+    },
+    {
+     "key": "mustard",
+     "grams": 5
+    },
+    {
+     "key": "parsley",
+     "grams": 4
+    },
+    {
+     "key": "green-leaf-lettuce",
+     "grams": 30
+    }
+   ],
+   "steps": [
+    "Cuece la patata y córtala en dados.",
+    "Pica pepinillo, cebolla y perejil.",
+    "Mezcla con yogur y mostaza.",
+    "Añade la caballa en lascas."
+   ]
+  },
+  {
+   "id": "summer-peach-burrata-salad",
+   "name": "Ensalada de melocotón, mozzarella y albahaca",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "verano"
+   ],
+   "ingredients": [
+    {
+     "key": "peach",
+     "grams": 150
+    },
+    {
+     "key": "mozzarella",
+     "grams": 60
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 80
+    },
+    {
+     "key": "arugula",
+     "grams": 30
+    },
+    {
+     "key": "basil",
+     "grams": 4
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "balsamic",
+     "grams": 5
+    },
+    {
+     "key": "pistachios",
+     "grams": 10
+    }
+   ],
+   "steps": [
+    "Corta el melocotón en gajos y los tomates por la mitad.",
+    "Rompe la mozzarella con las manos.",
+    "Monta sobre rúcula con albahaca.",
+    "Termina con pistachos, aceite y balsámico."
+   ]
+  },
+  {
+   "id": "fennel-orange-salad",
+   "name": "Ensalada de hinojo, naranja y aceitunas con sardinas",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "mediterráneo",
+    "omega-3"
+   ],
+   "ingredients": [
+    {
+     "key": "fennel",
+     "grams": 100
+    },
+    {
+     "key": "orange",
+     "grams": 120
+    },
+    {
+     "key": "olives",
+     "grams": 15
+    },
+    {
+     "key": "red-onion",
+     "grams": 10
+    },
+    {
+     "key": "sardines-canned",
+     "grams": 70
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    },
+    {
+     "key": "parsley",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Lamina el hinojo muy fino.",
+    "Pela la naranja a vivo y córtala en rodajas.",
+    "Mezcla con cebolla y aceitunas.",
+    "Añade las sardinas y aliña con aceite."
+   ]
+  },
+  {
+   "id": "mexican-bean-salad",
+   "name": "Ensalada de tres alubias con maíz y lima",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "alto-en-fibra",
+    "sin-cocinar"
+   ],
+   "ingredients": [
+    {
+     "key": "black-beans-cooked",
+     "grams": 70
+    },
+    {
+     "key": "kidney-beans-cooked",
+     "grams": 70
+    },
+    {
+     "key": "pinto-beans-cooked",
+     "grams": 60
+    },
+    {
+     "key": "sweet-corn",
+     "grams": 50
+    },
+    {
+     "key": "red-pepper",
+     "grams": 50
+    },
+    {
+     "key": "red-onion",
+     "grams": 20
+    },
+    {
+     "key": "cilantro",
+     "grams": 5
+    },
+    {
+     "key": "lime-juice",
+     "grams": 12
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "cumin",
+     "grams": 1
+    }
+   ],
+   "steps": [
+    "Escurre y aclara las alubias.",
+    "Pica pimiento, cebolla y cilantro.",
+    "Mezcla todo con el maíz.",
+    "Aliña con lima, aceite y comino."
+   ]
+  },
+  {
+   "id": "tuna-quinoa-salad",
+   "name": "Ensalada de quinoa, atún y aguacate",
+   "kind": "salad",
+   "format": "salad",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína",
+    "para-llevar"
+   ],
+   "ingredients": [
+    {
+     "key": "quinoa-cooked",
+     "grams": 130
+    },
+    {
+     "key": "canned-tuna",
+     "grams": 90
+    },
+    {
+     "key": "avocado",
+     "grams": 50
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 60
+    },
+    {
+     "key": "cucumber",
+     "grams": 50
+    },
+    {
+     "key": "sweet-corn",
+     "grams": 30
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 10
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Enfría la quinoa cocida.",
+    "Corta tomate, pepino y aguacate.",
+    "Mezcla con el atún y el maíz.",
+    "Aliña con limón y aceite."
+   ]
+  },
+  {
+   "id": "chicken-plate-veg",
+   "name": "Plato de pollo asado, patata y verduras de temporada",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 35,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína",
+    "clásico"
+   ],
+   "ingredients": [
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 140
+    },
+    {
+     "key": "potato-baked",
+     "grams": 150
+    },
+    {
+     "key": "green-beans-cooked",
+     "grams": 100
+    },
+    {
+     "key": "carrot-cooked",
+     "grams": 60
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    }
+   ],
+   "steps": [
+    "Asa la patata en gajos a 210 °C 25 min.",
+    "Hornea o marca el pollo con ajo y aceite.",
+    "Cuece al vapor judías y zanahoria 6 min.",
+    "Emplata con un hilo de aceite."
+   ]
+  },
+  {
+   "id": "salmon-asparagus-plate",
+   "name": "Salmón al horno con espárragos y quinoa",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "omega-3"
+   ],
+   "ingredients": [
+    {
+     "key": "salmon-cooked",
+     "grams": 130
+    },
+    {
+     "key": "asparagus-cooked",
+     "grams": 120
+    },
+    {
+     "key": "quinoa-cooked",
+     "grams": 120
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 10
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    },
+    {
+     "key": "parsley",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Coloca salmón y espárragos en una bandeja con aceite.",
+    "Hornea a 200 °C 12 min.",
+    "Sirve sobre quinoa con limón y perejil."
+   ]
+  },
+  {
+   "id": "sea-bass-plate",
+   "name": "Lubina a la plancha con verduras salteadas y patata",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "mediterráneo"
+   ],
+   "ingredients": [
+    {
+     "key": "sea-bass-cooked",
+     "grams": 140
+    },
+    {
+     "key": "zucchini-cooked",
+     "grams": 100
+    },
+    {
+     "key": "red-pepper",
+     "grams": 60
+    },
+    {
+     "key": "potato-boiled",
+     "grams": 130
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Cuece la patata en rodajas 12 min.",
+    "Saltea calabacín y pimiento con ajo.",
+    "Haz la lubina por la piel 4 min y 1 min por el otro lado.",
+    "Emplata y riega con limón y aceite."
+   ]
+  },
+  {
+   "id": "turkey-meatballs-tomato",
+   "name": "Albóndigas de pavo en salsa de tomate con arroz",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 40,
+   "difficulty": "medium",
+   "tags": [
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "turkey-breast",
+     "grams": 130
+    },
+    {
+     "key": "breadcrumbs",
+     "grams": 12
+    },
+    {
+     "key": "egg-raw",
+     "grams": 20
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 150
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "white-rice-cooked",
+     "grams": 130
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "parsley",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Pica el pavo y mézclalo con huevo, pan rallado, ajo y perejil.",
+    "Forma albóndigas y dóralas.",
+    "Sofríe la cebolla, añade el tomate y cuece las albóndigas 15 min.",
+    "Sirve con arroz."
+   ]
+  },
+  {
+   "id": "beef-stir-fry",
+   "name": "Salteado de ternera con brócoli y pimiento",
+   "kind": "warm_plate",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína",
+    "asiático",
+    "rápido"
+   ],
+   "ingredients": [
+    {
+     "key": "lean-beef-roasted",
+     "grams": 110
+    },
+    {
+     "key": "broccoli-cooked",
+     "grams": 100
+    },
+    {
+     "key": "red-pepper",
+     "grams": 60
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 12
+    },
+    {
+     "key": "ginger",
+     "grams": 3
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "sesame-oil",
+     "grams": 6
+    },
+    {
+     "key": "brown-rice-cooked",
+     "grams": 140
+    }
+   ],
+   "steps": [
+    "Corta la ternera en tiras finas.",
+    "Saltea a fuego fuerte con aceite de sésamo 2 min y reserva.",
+    "Saltea verduras con ajo y jengibre 4 min.",
+    "Vuelve a añadir la carne con la soja y sirve con arroz."
+   ]
+  },
+  {
+   "id": "chicken-fajitas-plate",
+   "name": "Fajitas de pollo con pimientos y cebolla",
+   "kind": "warm_plate",
+   "format": "wrap",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "mexicano",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 120
+    },
+    {
+     "key": "red-pepper",
+     "grams": 70
+    },
+    {
+     "key": "green-pepper",
+     "grams": 50
+    },
+    {
+     "key": "onion",
+     "grams": 50
+    },
+    {
+     "key": "wheat-tortilla",
+     "grams": 70
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 30
+    },
+    {
+     "key": "salsa",
+     "grams": 30
+    },
+    {
+     "key": "paprika",
+     "grams": 2
+    },
+    {
+     "key": "cumin",
+     "grams": 1
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Corta pollo, pimientos y cebolla en tiras.",
+    "Saltea con aceite, pimentón y comino 8 min.",
+    "Calienta las tortillas.",
+    "Rellena con el salteado, salsa y yogur."
+   ]
+  },
+  {
+   "id": "cod-pisto",
+   "name": "Bacalao con pisto de verduras",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 40,
+   "difficulty": "medium",
+   "tags": [
+    "español",
+    "mediterráneo"
+   ],
+   "ingredients": [
+    {
+     "key": "cod-cooked",
+     "grams": 140
+    },
+    {
+     "key": "zucchini-cooked",
+     "grams": 100
+    },
+    {
+     "key": "eggplant-cooked",
+     "grams": 80
+    },
+    {
+     "key": "red-pepper",
+     "grams": 60
+    },
+    {
+     "key": "onion",
+     "grams": 50
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 100
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "wholegrain-bread",
+     "grams": 30
+    }
+   ],
+   "steps": [
+    "Pocha cebolla y pimiento 10 min.",
+    "Añade berenjena y calabacín en dados 10 min.",
+    "Incorpora el tomate y cuece 15 min (pisto).",
+    "Cocina el bacalao al horno 10 min y sírvelo sobre el pisto con pan."
+   ]
+  },
+  {
+   "id": "pork-apple-plate",
+   "name": "Solomillo de cerdo con manzana asada y coles de Bruselas",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 35,
+   "difficulty": "medium",
+   "tags": [
+    "otoño",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "pork-tenderloin-roasted",
+     "grams": 130
+    },
+    {
+     "key": "apple",
+     "grams": 100
+    },
+    {
+     "key": "brussels-sprouts-cooked",
+     "grams": 100
+    },
+    {
+     "key": "sweet-potato-baked",
+     "grams": 100
+    },
+    {
+     "key": "mustard",
+     "grams": 6
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Unta el solomillo con mostaza y dóralo.",
+    "Hornea con la manzana en gajos y el boniato a 200 °C 20 min.",
+    "Saltea las coles cocidas para dorarlas.",
+    "Lamina y emplata."
+   ]
+  },
+  {
+   "id": "chicken-thigh-lemon-plate",
+   "name": "Muslos de pollo al limón con cuscús y calabacín",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 35,
+   "difficulty": "easy",
+   "tags": [
+    "mediterráneo"
+   ],
+   "ingredients": [
+    {
+     "key": "chicken-thigh-roasted",
+     "grams": 130
+    },
+    {
+     "key": "couscous-cooked",
+     "grams": 130
+    },
+    {
+     "key": "zucchini-cooked",
+     "grams": 100
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 12
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    },
+    {
+     "key": "parsley",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Marina el pollo con limón, ajo y aceite.",
+    "Hornéalo a 210 °C 25 min con el calabacín en rodajas.",
+    "Hidrata el cuscús.",
+    "Sirve con perejil y los jugos de la bandeja."
+   ]
+  },
+  {
+   "id": "prawn-garlic-rice",
+   "name": "Arroz con gambas al ajillo y espárragos",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "español",
+    "rápido"
+   ],
+   "ingredients": [
+    {
+     "key": "prawns-cooked",
+     "grams": 120
+    },
+    {
+     "key": "garlic",
+     "grams": 6
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "asparagus-cooked",
+     "grams": 80
+    },
+    {
+     "key": "white-rice-cooked",
+     "grams": 150
+    },
+    {
+     "key": "parsley",
+     "grams": 5
+    },
+    {
+     "key": "paprika",
+     "grams": 1
+    }
+   ],
+   "steps": [
+    "Lamina el ajo y dóralo suave en el aceite con pimentón.",
+    "Añade las gambas 2 min.",
+    "Saltea los espárragos en la misma sartén.",
+    "Sirve con el arroz y perejil."
+   ]
+  },
+  {
+   "id": "tofu-veg-curry",
+   "name": "Curry rojo de tofu y verduras con leche de coco",
+   "kind": "warm_plate",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "medium",
+   "tags": [
+    "vegano",
+    "especiado"
+   ],
+   "ingredients": [
+    {
+     "key": "tofu-firm",
+     "grams": 130
+    },
+    {
+     "key": "coconut-milk",
+     "grams": 60
+    },
+    {
+     "key": "red-pepper",
+     "grams": 60
+    },
+    {
+     "key": "broccoli-cooked",
+     "grams": 80
+    },
+    {
+     "key": "carrot-cooked",
+     "grams": 50
+    },
+    {
+     "key": "curry-powder",
+     "grams": 4
+    },
+    {
+     "key": "ginger",
+     "grams": 3
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "white-rice-cooked",
+     "grams": 130
+    },
+    {
+     "key": "lime-juice",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Dora el tofu en dados.",
+    "Sofríe ajo, jengibre y curry 1 min.",
+    "Añade leche de coco, verduras y tofu; cuece 10 min.",
+    "Termina con lima y sirve con arroz."
+   ]
+  },
+  {
+   "id": "lentil-bolognese",
+   "name": "Pasta integral con boloñesa de lentejas",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 35,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "alto-en-fibra"
+   ],
+   "ingredients": [
+    {
+     "key": "wholewheat-pasta-cooked",
+     "grams": 160
+    },
+    {
+     "key": "lentils-cooked",
+     "grams": 120
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 150
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "carrot-raw",
+     "grams": 40
+    },
+    {
+     "key": "celery",
+     "grams": 30
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "basil",
+     "grams": 3
+    }
+   ],
+   "steps": [
+    "Pica cebolla, zanahoria y apio y pocha 10 min.",
+    "Añade ajo, tomate y lentejas; cuece 15 min.",
+    "Cuece la pasta.",
+    "Mezcla y termina con albahaca."
+   ]
+  },
+  {
+   "id": "beef-bolognese",
+   "name": "Espaguetis a la boloñesa ligera",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 40,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína",
+    "italiano"
+   ],
+   "ingredients": [
+    {
+     "key": "pasta-cooked",
+     "grams": 160
+    },
+    {
+     "key": "beef-mince-cooked",
+     "grams": 100
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 150
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "carrot-raw",
+     "grams": 40
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    },
+    {
+     "key": "parmesan",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Pocha cebolla y zanahoria picadas.",
+    "Dora la carne picada.",
+    "Añade tomate y cuece 20 min.",
+    "Mezcla con la pasta y espolvorea parmesano."
+   ]
+  },
+  {
+   "id": "pasta-pesto-veg",
+   "name": "Pasta con pesto, judías verdes y patata (al estilo ligur)",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "italiano"
+   ],
+   "ingredients": [
+    {
+     "key": "pasta-cooked",
+     "grams": 150
+    },
+    {
+     "key": "green-beans-cooked",
+     "grams": 80
+    },
+    {
+     "key": "potato-boiled",
+     "grams": 80
+    },
+    {
+     "key": "basil",
+     "grams": 10
+    },
+    {
+     "key": "parmesan",
+     "grams": 10
+    },
+    {
+     "key": "almonds",
+     "grams": 8
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "garlic",
+     "grams": 2
+    }
+   ],
+   "steps": [
+    "Tritura albahaca, ajo, almendras, parmesano y aceite (pesto).",
+    "Cuece patata en dados y judías junto con la pasta.",
+    "Escurre y mezcla con el pesto."
+   ]
+  },
+  {
+   "id": "mussels-tomato",
+   "name": "Mejillones en salsa de tomate con pan",
+   "kind": "warm_plate",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "español"
+   ],
+   "ingredients": [
+    {
+     "key": "mussels-cooked",
+     "grams": 150
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 120
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "paprika",
+     "grams": 1
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "sourdough-bread",
+     "grams": 50
+    },
+    {
+     "key": "parsley",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Pocha cebolla y ajo.",
+    "Añade tomate y pimentón 10 min.",
+    "Incorpora los mejillones abiertos al vapor.",
+    "Sirve con pan para mojar."
+   ]
+  },
+  {
+   "id": "rabbit-garlic",
+   "name": "Conejo al ajillo con patatas al horno",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 45,
+   "difficulty": "medium",
+   "tags": [
+    "español"
+   ],
+   "ingredients": [
+    {
+     "key": "rabbit-roasted",
+     "grams": 140
+    },
+    {
+     "key": "garlic",
+     "grams": 8
+    },
+    {
+     "key": "potato-baked",
+     "grams": 150
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "parsley",
+     "grams": 4
+    },
+    {
+     "key": "green-leaf-lettuce",
+     "grams": 40
+    }
+   ],
+   "steps": [
+    "Dora el conejo troceado en el aceite.",
+    "Añade ajos enteros y cuece tapado 25 min.",
+    "Asa las patatas en gajos.",
+    "Sirve con ensalada verde y perejil."
+   ]
+  },
+  {
+   "id": "stuffed-peppers",
+   "name": "Pimientos rellenos de arroz, carne y tomate",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 50,
+   "difficulty": "medium",
+   "tags": [
+    "clásico"
+   ],
+   "ingredients": [
+    {
+     "key": "red-pepper",
+     "grams": 200
+    },
+    {
+     "key": "beef-mince-cooked",
+     "grams": 80
+    },
+    {
+     "key": "brown-rice-cooked",
+     "grams": 100
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 80
+    },
+    {
+     "key": "onion",
+     "grams": 30
+    },
+    {
+     "key": "mozzarella",
+     "grams": 25
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Vacía los pimientos.",
+    "Sofríe cebolla, carne y tomate; mezcla con el arroz.",
+    "Rellena, cubre con mozzarella.",
+    "Hornea a 190 °C 30 min."
+   ]
+  },
+  {
+   "id": "shakshuka",
+   "name": "Huevos al plato en salsa de tomate y pimiento",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "especiado"
+   ],
+   "ingredients": [
+    {
+     "key": "egg-raw",
+     "grams": 120
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 180
+    },
+    {
+     "key": "red-pepper",
+     "grams": 80
+    },
+    {
+     "key": "onion",
+     "grams": 50
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "cumin",
+     "grams": 1
+    },
+    {
+     "key": "paprika",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "sourdough-bread",
+     "grams": 50
+    },
+    {
+     "key": "parsley",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Pocha cebolla y pimiento.",
+    "Añade ajo, especias y tomate; cuece 10 min.",
+    "Haz huecos y casca los huevos; tapa 6-8 min.",
+    "Sirve con pan y perejil."
+   ]
+  },
+  {
+   "id": "squid-rice-plate",
+   "name": "Calamares a la plancha con arroz y alioli ligero",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "español"
+   ],
+   "ingredients": [
+    {
+     "key": "squid-raw",
+     "grams": 140
+    },
+    {
+     "key": "white-rice-cooked",
+     "grams": 140
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 30
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 8
+    },
+    {
+     "key": "parsley",
+     "grams": 4
+    },
+    {
+     "key": "green-leaf-lettuce",
+     "grams": 40
+    }
+   ],
+   "steps": [
+    "Limpia y corta el calamar en anillas.",
+    "Hazlo a la plancha muy caliente 2 min.",
+    "Mezcla yogur, ajo rallado y limón (alioli ligero).",
+    "Sirve con arroz y ensalada."
+   ]
+  },
+  {
+   "id": "trout-almond-plate",
+   "name": "Trucha con almendras y judías verdes",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "omega-3"
+   ],
+   "ingredients": [
+    {
+     "key": "trout-cooked",
+     "grams": 130
+    },
+    {
+     "key": "almonds",
+     "grams": 12
+    },
+    {
+     "key": "green-beans-cooked",
+     "grams": 120
+    },
+    {
+     "key": "potato-boiled",
+     "grams": 120
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 8
+    },
+    {
+     "key": "butter",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Haz la trucha a la plancha.",
+    "Tuesta las almendras laminadas en la mantequilla.",
+    "Cuece judías y patata.",
+    "Emplata y riega con mantequilla de almendras y limón."
+   ]
+  },
+  {
+   "id": "chicken-mushroom-cream",
+   "name": "Pollo con champiñones en salsa de yogur y mostaza",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 130
+    },
+    {
+     "key": "mushrooms-cooked",
+     "grams": 120
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 60
+    },
+    {
+     "key": "mustard",
+     "grams": 8
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    },
+    {
+     "key": "brown-rice-cooked",
+     "grams": 120
+    }
+   ],
+   "steps": [
+    "Dora el pollo en dados.",
+    "Saltea cebolla y champiñones.",
+    "Fuera del fuego, añade yogur y mostaza.",
+    "Sirve con arroz integral."
+   ]
+  },
+  {
+   "id": "portobello-steak-plate",
+   "name": "Portobello a la plancha con puré de boniato y rúcula",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano"
+   ],
+   "ingredients": [
+    {
+     "key": "portobello-grilled",
+     "grams": 150
+    },
+    {
+     "key": "sweet-potato-boiled",
+     "grams": 180
+    },
+    {
+     "key": "arugula",
+     "grams": 40
+    },
+    {
+     "key": "goat-cheese",
+     "grams": 25
+    },
+    {
+     "key": "balsamic",
+     "grams": 8
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "walnuts",
+     "grams": 10
+    }
+   ],
+   "steps": [
+    "Cuece el boniato y cháfalo con un poco de aceite.",
+    "Haz los portobellos a la plancha 4 min por lado.",
+    "Aliña la rúcula con balsámico.",
+    "Emplata con queso de cabra y nueces."
+   ]
+  },
+  {
+   "id": "eggplant-parmigiana-light",
+   "name": "Berenjena gratinada con tomate y mozzarella",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 45,
+   "difficulty": "medium",
+   "tags": [
+    "vegetariano",
+    "italiano"
+   ],
+   "ingredients": [
+    {
+     "key": "eggplant-cooked",
+     "grams": 200
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 150
+    },
+    {
+     "key": "mozzarella",
+     "grams": 50
+    },
+    {
+     "key": "parmesan",
+     "grams": 10
+    },
+    {
+     "key": "basil",
+     "grams": 4
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "wholegrain-bread",
+     "grams": 40
+    }
+   ],
+   "steps": [
+    "Asa la berenjena en rodajas.",
+    "Monta capas de berenjena, tomate y mozzarella.",
+    "Termina con parmesano y hornea a 200 °C 20 min.",
+    "Sirve con albahaca y pan."
+   ]
+  },
+  {
+   "id": "salmon-teriyaki-plate",
+   "name": "Salmón teriyaki con arroz y pak choi (col)",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "omega-3",
+    "asiático"
+   ],
+   "ingredients": [
+    {
+     "key": "salmon-cooked",
+     "grams": 130
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 12
+    },
+    {
+     "key": "honey",
+     "grams": 6
+    },
+    {
+     "key": "ginger",
+     "grams": 3
+    },
+    {
+     "key": "white-rice-cooked",
+     "grams": 140
+    },
+    {
+     "key": "cabbage",
+     "grams": 100
+    },
+    {
+     "key": "sesame-seeds",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Reduce soja, miel y jengibre en sartén.",
+    "Cocina el salmón y glaséalo con la salsa.",
+    "Saltea la col 3 min.",
+    "Sirve con arroz y sésamo."
+   ]
+  },
+  {
+   "id": "tuna-steak-plate",
+   "name": "Tataki de atún con edamame y ensalada de algas",
+   "kind": "warm_plate",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "medium",
+   "tags": [
+    "omega-3",
+    "asiático"
+   ],
+   "ingredients": [
+    {
+     "key": "tuna-fresh-cooked",
+     "grams": 130
+    },
+    {
+     "key": "edamame",
+     "grams": 60
+    },
+    {
+     "key": "wakame",
+     "grams": 30
+    },
+    {
+     "key": "cucumber",
+     "grams": 60
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 10
+    },
+    {
+     "key": "sesame-seeds",
+     "grams": 6
+    },
+    {
+     "key": "brown-rice-cooked",
+     "grams": 120
+    },
+    {
+     "key": "cider-vinegar",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Reboza el atún en sésamo y márcalo 30 s por lado.",
+    "Hidrata la wakame y mézclala con pepino y vinagre.",
+    "Cuece el edamame 3 min.",
+    "Lamina el atún y sirve con arroz."
+   ]
+  },
+  {
+   "id": "lentil-stew",
+   "name": "Lentejas estofadas con verduras",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 45,
+   "difficulty": "easy",
+   "tags": [
+    "español",
+    "vegano",
+    "alto-en-fibra"
+   ],
+   "ingredients": [
+    {
+     "key": "lentils-cooked",
+     "grams": 200
+    },
+    {
+     "key": "carrot-cooked",
+     "grams": 60
+    },
+    {
+     "key": "potato-boiled",
+     "grams": 80
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "red-pepper",
+     "grams": 40
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "paprika",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "vegetable-broth",
+     "grams": 200
+    }
+   ],
+   "steps": [
+    "Sofríe cebolla, pimiento y ajo.",
+    "Añade pimentón, zanahoria y patata.",
+    "Incorpora lentejas y caldo; cuece 25 min.",
+    "Rectifica de sal."
+   ]
+  },
+  {
+   "id": "chickpea-spinach-stew",
+   "name": "Garbanzos con espinacas",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "easy",
+   "tags": [
+    "español",
+    "vegano"
+   ],
+   "ingredients": [
+    {
+     "key": "chickpeas-cooked",
+     "grams": 200
+    },
+    {
+     "key": "spinach-cooked",
+     "grams": 120
+    },
+    {
+     "key": "garlic",
+     "grams": 4
+    },
+    {
+     "key": "sourdough-bread",
+     "grams": 20
+    },
+    {
+     "key": "cumin",
+     "grams": 1
+    },
+    {
+     "key": "paprika",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 10
+    },
+    {
+     "key": "vegetable-broth",
+     "grams": 100
+    }
+   ],
+   "steps": [
+    "Fríe el pan y el ajo en el aceite y májalos con comino y pimentón.",
+    "Saltea las espinacas.",
+    "Añade garbanzos, el majado y el caldo; cuece 10 min."
+   ]
+  },
+  {
+   "id": "white-bean-chorizo-stew",
+   "name": "Alubias blancas con verduras y un toque de chorizo",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 45,
+   "difficulty": "easy",
+   "tags": [
+    "español"
+   ],
+   "ingredients": [
+    {
+     "key": "white-beans-cooked",
+     "grams": 200
+    },
+    {
+     "key": "chorizo",
+     "grams": 20
+    },
+    {
+     "key": "carrot-cooked",
+     "grams": 50
+    },
+    {
+     "key": "leek-cooked",
+     "grams": 50
+    },
+    {
+     "key": "onion",
+     "grams": 30
+    },
+    {
+     "key": "paprika",
+     "grams": 1
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    },
+    {
+     "key": "vegetable-broth",
+     "grams": 200
+    }
+   ],
+   "steps": [
+    "Dora el chorizo en dados.",
+    "Pocha puerro y cebolla.",
+    "Añade zanahoria, alubias y caldo; cuece 25 min."
+   ]
+  },
+  {
+   "id": "gazpacho",
+   "name": "Gazpacho andaluz",
+   "kind": "spoon",
+   "format": "custom",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "español",
+    "vegano",
+    "verano",
+    "sin-cocinar"
+   ],
+   "ingredients": [
+    {
+     "key": "tomato",
+     "grams": 250
+    },
+    {
+     "key": "cucumber",
+     "grams": 60
+    },
+    {
+     "key": "green-pepper",
+     "grams": 40
+    },
+    {
+     "key": "onion",
+     "grams": 20
+    },
+    {
+     "key": "garlic",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 15
+    },
+    {
+     "key": "red-wine-vinegar",
+     "grams": 10
+    },
+    {
+     "key": "sourdough-bread",
+     "grams": 20
+    }
+   ],
+   "steps": [
+    "Trocea todas las verduras.",
+    "Tritura con el pan, aceite y vinagre.",
+    "Cuela y enfría al menos 1 h."
+   ]
+  },
+  {
+   "id": "salmorejo",
+   "name": "Salmorejo con huevo y atún",
+   "kind": "spoon",
+   "format": "custom",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "español",
+    "verano"
+   ],
+   "ingredients": [
+    {
+     "key": "tomato",
+     "grams": 220
+    },
+    {
+     "key": "sourdough-bread",
+     "grams": 50
+    },
+    {
+     "key": "garlic",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 15
+    },
+    {
+     "key": "egg-boiled",
+     "grams": 25
+    },
+    {
+     "key": "canned-tuna",
+     "grams": 30
+    }
+   ],
+   "steps": [
+    "Tritura tomate, pan y ajo.",
+    "Añade el aceite en hilo hasta emulsionar.",
+    "Enfría y sirve con huevo picado y atún."
+   ]
+  },
+  {
+   "id": "pumpkin-cream",
+   "name": "Crema de calabaza con pipas",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 35,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "otoño"
+   ],
+   "ingredients": [
+    {
+     "key": "pumpkin-cooked",
+     "grams": 250
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "carrot-cooked",
+     "grams": 50
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "vegetable-broth",
+     "grams": 150
+    },
+    {
+     "key": "pumpkin-seeds",
+     "grams": 12
+    },
+    {
+     "key": "ginger",
+     "grams": 2
+    }
+   ],
+   "steps": [
+    "Pocha la cebolla.",
+    "Añade calabaza, zanahoria, jengibre y caldo; cuece 20 min.",
+    "Tritura y sirve con pipas."
+   ]
+  },
+  {
+   "id": "zucchini-cream",
+   "name": "Crema de calabacín y puerro con queso fresco",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano"
+   ],
+   "ingredients": [
+    {
+     "key": "zucchini-cooked",
+     "grams": 250
+    },
+    {
+     "key": "leek-cooked",
+     "grams": 60
+    },
+    {
+     "key": "potato-boiled",
+     "grams": 60
+    },
+    {
+     "key": "vegetable-broth",
+     "grams": 150
+    },
+    {
+     "key": "fresh-cheese",
+     "grams": 40
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Pocha el puerro.",
+    "Añade calabacín, patata y caldo; cuece 15 min.",
+    "Tritura con el queso fresco."
+   ]
+  },
+  {
+   "id": "minestrone",
+   "name": "Minestrone de verduras y alubias con pasta",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 40,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "italiano"
+   ],
+   "ingredients": [
+    {
+     "key": "white-beans-cooked",
+     "grams": 100
+    },
+    {
+     "key": "pasta-cooked",
+     "grams": 60
+    },
+    {
+     "key": "zucchini-cooked",
+     "grams": 60
+    },
+    {
+     "key": "carrot-cooked",
+     "grams": 50
+    },
+    {
+     "key": "celery",
+     "grams": 30
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 100
+    },
+    {
+     "key": "onion",
+     "grams": 30
+    },
+    {
+     "key": "vegetable-broth",
+     "grams": 250
+    },
+    {
+     "key": "parmesan",
+     "grams": 8
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Sofríe cebolla, zanahoria y apio.",
+    "Añade calabacín, tomate y caldo; cuece 15 min.",
+    "Incorpora alubias y pasta cocida.",
+    "Sirve con parmesano."
+   ]
+  },
+  {
+   "id": "chicken-noodle-soup",
+   "name": "Sopa de pollo con fideos y verduras",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 35,
+   "difficulty": "easy",
+   "tags": [
+    "clásico"
+   ],
+   "ingredients": [
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 90
+    },
+    {
+     "key": "rice-noodles-cooked",
+     "grams": 80
+    },
+    {
+     "key": "carrot-cooked",
+     "grams": 50
+    },
+    {
+     "key": "celery",
+     "grams": 30
+    },
+    {
+     "key": "leek-cooked",
+     "grams": 40
+    },
+    {
+     "key": "chicken-broth",
+     "grams": 350
+    },
+    {
+     "key": "parsley",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Calienta el caldo con zanahoria, apio y puerro 15 min.",
+    "Añade el pollo desmenuzado y los fideos.",
+    "Termina con perejil."
+   ]
+  },
+  {
+   "id": "miso-soup-tofu",
+   "name": "Sopa de miso con tofu, wakame y fideos soba",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "asiático",
+    "rápido"
+   ],
+   "ingredients": [
+    {
+     "key": "miso",
+     "grams": 20
+    },
+    {
+     "key": "tofu-firm",
+     "grams": 100
+    },
+    {
+     "key": "wakame",
+     "grams": 20
+    },
+    {
+     "key": "spring-onion",
+     "grams": 10
+    },
+    {
+     "key": "soba-cooked",
+     "grams": 100
+    },
+    {
+     "key": "vegetable-broth",
+     "grams": 300
+    },
+    {
+     "key": "shiitake-cooked",
+     "grams": 40
+    }
+   ],
+   "steps": [
+    "Calienta el caldo sin que hierva.",
+    "Disuelve el miso en un poco de caldo y añádelo.",
+    "Incorpora tofu, wakame, setas y soba.",
+    "Termina con cebolleta."
+   ]
+  },
+  {
+   "id": "red-lentil-dal",
+   "name": "Dal de lentejas con cúrcuma y espinacas",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "especiado"
+   ],
+   "ingredients": [
+    {
+     "key": "lentils-cooked",
+     "grams": 180
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 80
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "ginger",
+     "grams": 3
+    },
+    {
+     "key": "turmeric",
+     "grams": 2
+    },
+    {
+     "key": "cumin",
+     "grams": 2
+    },
+    {
+     "key": "coconut-milk",
+     "grams": 30
+    },
+    {
+     "key": "spinach-raw",
+     "grams": 40
+    },
+    {
+     "key": "white-rice-cooked",
+     "grams": 100
+    }
+   ],
+   "steps": [
+    "Pocha cebolla, ajo y jengibre.",
+    "Añade especias, tomate, lentejas y leche de coco; cuece 15 min.",
+    "Incorpora las espinacas.",
+    "Sirve con arroz."
+   ]
+  },
+  {
+   "id": "black-bean-soup",
+   "name": "Sopa de alubias negras con aguacate y lima",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "mexicano"
+   ],
+   "ingredients": [
+    {
+     "key": "black-beans-cooked",
+     "grams": 200
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "cumin",
+     "grams": 2
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 80
+    },
+    {
+     "key": "vegetable-broth",
+     "grams": 200
+    },
+    {
+     "key": "avocado",
+     "grams": 40
+    },
+    {
+     "key": "lime-juice",
+     "grams": 8
+    },
+    {
+     "key": "cilantro",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Sofríe cebolla, ajo y comino.",
+    "Añade alubias, tomate y caldo; cuece 15 min.",
+    "Tritura la mitad.",
+    "Sirve con aguacate, lima y cilantro."
+   ]
+  },
+  {
+   "id": "seafood-soup",
+   "name": "Sopa de pescado y marisco",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 40,
+   "difficulty": "medium",
+   "tags": [
+    "español"
+   ],
+   "ingredients": [
+    {
+     "key": "cod-cooked",
+     "grams": 80
+    },
+    {
+     "key": "prawns-cooked",
+     "grams": 60
+    },
+    {
+     "key": "clams-cooked",
+     "grams": 60
+    },
+    {
+     "key": "fish-stock",
+     "grams": 350
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 60
+    },
+    {
+     "key": "onion",
+     "grams": 30
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    },
+    {
+     "key": "sourdough-bread",
+     "grams": 30
+    }
+   ],
+   "steps": [
+    "Sofríe cebolla, ajo y tomate.",
+    "Añade el fumet y cuece 10 min.",
+    "Incorpora el pescado, gambas y almejas 4 min.",
+    "Sirve con pan tostado."
+   ]
+  },
+  {
+   "id": "cauliflower-cream",
+   "name": "Crema de coliflor con curry y garbanzos crujientes",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 35,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "especiado"
+   ],
+   "ingredients": [
+    {
+     "key": "cauliflower-cooked",
+     "grams": 250
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "curry-powder",
+     "grams": 2
+    },
+    {
+     "key": "vegetable-broth",
+     "grams": 200
+    },
+    {
+     "key": "chickpeas-cooked",
+     "grams": 60
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Hornea los garbanzos con curry y aceite 20 min.",
+    "Cuece la coliflor con cebolla y caldo 15 min.",
+    "Tritura y corona con los garbanzos."
+   ]
+  },
+  {
+   "id": "vegetable-chili",
+   "name": "Chili vegetal de alubias rojas y boniato",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 40,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "especiado",
+    "alto-en-fibra"
+   ],
+   "ingredients": [
+    {
+     "key": "kidney-beans-cooked",
+     "grams": 150
+    },
+    {
+     "key": "sweet-potato-boiled",
+     "grams": 100
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 150
+    },
+    {
+     "key": "red-pepper",
+     "grams": 60
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "cumin",
+     "grams": 2
+    },
+    {
+     "key": "paprika",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 30
+    },
+    {
+     "key": "cilantro",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Sofríe cebolla y pimiento con especias.",
+    "Añade boniato, tomate y alubias; cuece 25 min.",
+    "Sirve con yogur y cilantro."
+   ]
+  },
+  {
+   "id": "beef-chili",
+   "name": "Chili con carne y alubias",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 45,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína",
+    "especiado"
+   ],
+   "ingredients": [
+    {
+     "key": "beef-mince-cooked",
+     "grams": 100
+    },
+    {
+     "key": "kidney-beans-cooked",
+     "grams": 120
+    },
+    {
+     "key": "crushed-tomato",
+     "grams": 150
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "red-pepper",
+     "grams": 50
+    },
+    {
+     "key": "cumin",
+     "grams": 2
+    },
+    {
+     "key": "paprika",
+     "grams": 2
+    },
+    {
+     "key": "white-rice-cooked",
+     "grams": 100
+    },
+    {
+     "key": "olive-oil",
+     "grams": 5
+    }
+   ],
+   "steps": [
+    "Dora la carne con la cebolla.",
+    "Añade pimiento, especias, tomate y alubias.",
+    "Cuece 25 min.",
+    "Sirve con arroz."
+   ]
+  },
+  {
+   "id": "lentil-chicken-stew",
+   "name": "Guiso de lentejas con pollo y calabaza",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 40,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína",
+    "otoño"
+   ],
+   "ingredients": [
+    {
+     "key": "lentils-cooked",
+     "grams": 150
+    },
+    {
+     "key": "chicken-thigh-roasted",
+     "grams": 90
+    },
+    {
+     "key": "pumpkin-cooked",
+     "grams": 100
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "carrot-cooked",
+     "grams": 40
+    },
+    {
+     "key": "paprika",
+     "grams": 2
+    },
+    {
+     "key": "chicken-broth",
+     "grams": 200
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Sofríe cebolla y zanahoria.",
+    "Añade pollo en dados, pimentón y calabaza.",
+    "Incorpora lentejas y caldo; cuece 20 min."
+   ]
+  },
+  {
+   "id": "green-pea-mint-soup",
+   "name": "Crema de guisantes y hierbabuena con yogur",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "primavera"
+   ],
+   "ingredients": [
+    {
+     "key": "green-peas-cooked",
+     "grams": 200
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "mint",
+     "grams": 6
+    },
+    {
+     "key": "vegetable-broth",
+     "grams": 200
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 40
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Pocha la cebolla.",
+    "Añade guisantes y caldo 8 min.",
+    "Tritura con la hierbabuena.",
+    "Sirve con una cucharada de yogur."
+   ]
+  },
+  {
+   "id": "broad-beans-ham",
+   "name": "Habas salteadas con huevo poché",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "español",
+    "primavera"
+   ],
+   "ingredients": [
+    {
+     "key": "broad-beans-cooked",
+     "grams": 180
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "egg-poached",
+     "grams": 50
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "mint",
+     "grams": 3
+    },
+    {
+     "key": "sourdough-bread",
+     "grams": 30
+    }
+   ],
+   "steps": [
+    "Pocha la cebolla en el aceite.",
+    "Saltea las habas 5 min.",
+    "Sirve con huevo poché, hierbabuena y pan."
+   ]
+  },
+  {
+   "id": "chickpea-cod-stew",
+   "name": "Potaje de garbanzos con bacalao y espinacas",
+   "kind": "spoon",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 40,
+   "difficulty": "medium",
+   "tags": [
+    "español"
+   ],
+   "ingredients": [
+    {
+     "key": "chickpeas-cooked",
+     "grams": 170
+    },
+    {
+     "key": "cod-cooked",
+     "grams": 80
+    },
+    {
+     "key": "spinach-cooked",
+     "grams": 80
+    },
+    {
+     "key": "onion",
+     "grams": 40
+    },
+    {
+     "key": "garlic",
+     "grams": 3
+    },
+    {
+     "key": "paprika",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "vegetable-broth",
+     "grams": 200
+    },
+    {
+     "key": "egg-boiled",
+     "grams": 25
+    }
+   ],
+   "steps": [
+    "Sofríe cebolla y ajo con pimentón.",
+    "Añade garbanzos y caldo 10 min.",
+    "Incorpora espinacas y bacalao 5 min.",
+    "Sirve con huevo picado."
+   ]
+  },
+  {
+   "id": "chicken-caesar-wrap",
+   "name": "Wrap césar de pollo",
+   "kind": "wrap",
+   "format": "wrap",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "para-llevar",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "wheat-tortilla",
+     "grams": 70
+    },
+    {
+     "key": "chicken-breast-roasted",
+     "grams": 100
+    },
+    {
+     "key": "romaine",
+     "grams": 50
+    },
+    {
+     "key": "parmesan",
+     "grams": 10
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 30
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 6
+    },
+    {
+     "key": "mustard",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Mezcla yogur, limón, mostaza y parmesano.",
+    "Extiende la salsa en la tortilla.",
+    "Añade lechuga y pollo en tiras.",
+    "Enrolla bien apretado y corta en diagonal."
+   ]
+  },
+  {
+   "id": "falafel-hummus-wrap",
+   "name": "Wrap de hummus, garbanzos asados y verduras",
+   "kind": "wrap",
+   "format": "wrap",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "para-llevar"
+   ],
+   "ingredients": [
+    {
+     "key": "wheat-tortilla",
+     "grams": 70
+    },
+    {
+     "key": "hummus",
+     "grams": 50
+    },
+    {
+     "key": "chickpeas-cooked",
+     "grams": 80
+    },
+    {
+     "key": "cucumber",
+     "grams": 50
+    },
+    {
+     "key": "tomato",
+     "grams": 50
+    },
+    {
+     "key": "red-onion",
+     "grams": 15
+    },
+    {
+     "key": "green-leaf-lettuce",
+     "grams": 30
+    },
+    {
+     "key": "parsley",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Unta el hummus en la tortilla.",
+    "Añade garbanzos y verduras en tiras.",
+    "Enrolla y corta."
+   ]
+  },
+  {
+   "id": "tuna-avocado-wrap",
+   "name": "Wrap de atún, aguacate y maíz",
+   "kind": "wrap",
+   "format": "wrap",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "para-llevar"
+   ],
+   "ingredients": [
+    {
+     "key": "wheat-tortilla",
+     "grams": 70
+    },
+    {
+     "key": "canned-tuna",
+     "grams": 80
+    },
+    {
+     "key": "avocado",
+     "grams": 40
+    },
+    {
+     "key": "sweet-corn",
+     "grams": 30
+    },
+    {
+     "key": "green-leaf-lettuce",
+     "grams": 30
+    },
+    {
+     "key": "lime-juice",
+     "grams": 6
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 20
+    }
+   ],
+   "steps": [
+    "Mezcla atún, yogur y lima.",
+    "Machaca el aguacate sobre la tortilla.",
+    "Añade atún, maíz y lechuga; enrolla."
+   ]
+  },
+  {
+   "id": "turkey-pesto-sandwich",
+   "name": "Bocadillo de pavo, mozzarella, tomate y pesto",
+   "kind": "wrap",
+   "format": "sandwich",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "para-llevar"
+   ],
+   "ingredients": [
+    {
+     "key": "sourdough-bread",
+     "grams": 90
+    },
+    {
+     "key": "turkey-breast",
+     "grams": 80
+    },
+    {
+     "key": "mozzarella",
+     "grams": 30
+    },
+    {
+     "key": "tomato",
+     "grams": 60
+    },
+    {
+     "key": "arugula",
+     "grams": 20
+    },
+    {
+     "key": "basil",
+     "grams": 4
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Tuesta el pan.",
+    "Haz un pesto rápido con albahaca y aceite.",
+    "Monta pavo, mozzarella, tomate y rúcula."
+   ]
+  },
+  {
+   "id": "salmon-rye-open-sandwich",
+   "name": "Tosta de centeno con salmón, queso fresco y pepino",
+   "kind": "wrap",
+   "format": "sandwich",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "omega-3",
+    "nórdico"
+   ],
+   "ingredients": [
+    {
+     "key": "rye-bread",
+     "grams": 70
+    },
+    {
+     "key": "salmon-cooked",
+     "grams": 80
+    },
+    {
+     "key": "fresh-cheese",
+     "grams": 40
+    },
+    {
+     "key": "cucumber",
+     "grams": 50
+    },
+    {
+     "key": "red-onion",
+     "grams": 10
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 5
+    }
+   ],
+   "steps": [
+    "Unta el queso fresco en el pan.",
+    "Coloca pepino en láminas y salmón desmigado.",
+    "Termina con cebolla y limón."
+   ]
+  },
+  {
+   "id": "veggie-pita",
+   "name": "Pita integral con falafel de horno exprés y tzatziki",
+   "kind": "wrap",
+   "format": "sandwich",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano"
+   ],
+   "ingredients": [
+    {
+     "key": "pita-wholewheat",
+     "grams": 70
+    },
+    {
+     "key": "chickpeas-cooked",
+     "grams": 90
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 40
+    },
+    {
+     "key": "cucumber",
+     "grams": 50
+    },
+    {
+     "key": "tomato",
+     "grams": 50
+    },
+    {
+     "key": "red-onion",
+     "grams": 10
+    },
+    {
+     "key": "cumin",
+     "grams": 1
+    },
+    {
+     "key": "mint",
+     "grams": 3
+    }
+   ],
+   "steps": [
+    "Chafa los garbanzos con comino y dóralos en sartén como tortitas.",
+    "Mezcla yogur, pepino rallado y menta.",
+    "Rellena la pita."
+   ]
+  },
+  {
+   "id": "chicken-shawarma-pita",
+   "name": "Pita de pollo especiado con verduras y yogur",
+   "kind": "wrap",
+   "format": "sandwich",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "easy",
+   "tags": [
+    "alto-en-proteína",
+    "mediterráneo"
+   ],
+   "ingredients": [
+    {
+     "key": "pita-wholewheat",
+     "grams": 70
+    },
+    {
+     "key": "chicken-thigh-roasted",
+     "grams": 100
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 30
+    },
+    {
+     "key": "tomato",
+     "grams": 50
+    },
+    {
+     "key": "red-onion",
+     "grams": 15
+    },
+    {
+     "key": "green-leaf-lettuce",
+     "grams": 30
+    },
+    {
+     "key": "cumin",
+     "grams": 1
+    },
+    {
+     "key": "paprika",
+     "grams": 1
+    }
+   ],
+   "steps": [
+    "Saltea el pollo con comino y pimentón.",
+    "Abre la pita y rellena con verduras.",
+    "Añade pollo y yogur."
+   ]
+  },
+  {
+   "id": "egg-avocado-toast",
+   "name": "Tostada de aguacate con huevo poché",
+   "kind": "breakfast",
+   "format": "sandwich",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "desayuno"
+   ],
+   "ingredients": [
+    {
+     "key": "sourdough-bread",
+     "grams": 60
+    },
+    {
+     "key": "avocado",
+     "grams": 60
+    },
+    {
+     "key": "egg-poached",
+     "grams": 50
+    },
+    {
+     "key": "lemon-juice",
+     "grams": 4
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 40
+    },
+    {
+     "key": "sesame-seeds",
+     "grams": 3
+    }
+   ],
+   "steps": [
+    "Tuesta el pan.",
+    "Machaca el aguacate con limón y sal.",
+    "Escalfa el huevo 3 min.",
+    "Monta con tomate y sésamo."
+   ]
+  },
+  {
+   "id": "tofu-banh-mi",
+   "name": "Bocadillo de tofu con verduras encurtidas y cilantro",
+   "kind": "wrap",
+   "format": "sandwich",
+   "servings": 1,
+   "minutes": 25,
+   "difficulty": "medium",
+   "tags": [
+    "vegano",
+    "asiático"
+   ],
+   "ingredients": [
+    {
+     "key": "sourdough-bread",
+     "grams": 90
+    },
+    {
+     "key": "tofu-firm",
+     "grams": 100
+    },
+    {
+     "key": "carrot-raw",
+     "grams": 40
+    },
+    {
+     "key": "cucumber",
+     "grams": 40
+    },
+    {
+     "key": "cider-vinegar",
+     "grams": 10
+    },
+    {
+     "key": "cilantro",
+     "grams": 5
+    },
+    {
+     "key": "sriracha",
+     "grams": 5
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 8
+    },
+    {
+     "key": "jalapeno",
+     "grams": 5
+    }
+   ],
+   "steps": [
+    "Encurte zanahoria y pepino en juliana con vinagre 15 min.",
+    "Dora el tofu en láminas con soja.",
+    "Rellena el pan con tofu, encurtido, cilantro, jalapeño y sriracha."
+   ]
+  },
+  {
+   "id": "black-bean-tacos",
+   "name": "Tacos de alubias negras, maíz y aguacate",
+   "kind": "wrap",
+   "format": "wrap",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "mexicano"
+   ],
+   "ingredients": [
+    {
+     "key": "corn-tortilla",
+     "grams": 60
+    },
+    {
+     "key": "black-beans-cooked",
+     "grams": 120
+    },
+    {
+     "key": "sweet-corn",
+     "grams": 40
+    },
+    {
+     "key": "avocado",
+     "grams": 40
+    },
+    {
+     "key": "red-cabbage",
+     "grams": 30
+    },
+    {
+     "key": "salsa",
+     "grams": 30
+    },
+    {
+     "key": "lime-juice",
+     "grams": 6
+    },
+    {
+     "key": "cilantro",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Calienta las alubias con comino y chafa ligeramente.",
+    "Calienta las tortillas.",
+    "Rellena con alubias, maíz, col, aguacate y salsa."
+   ]
+  },
+  {
+   "id": "fish-tacos",
+   "name": "Tacos de pescado blanco con col y salsa de yogur-lima",
+   "kind": "wrap",
+   "format": "wrap",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "mexicano"
+   ],
+   "ingredients": [
+    {
+     "key": "corn-tortilla",
+     "grams": 60
+    },
+    {
+     "key": "cod-cooked",
+     "grams": 110
+    },
+    {
+     "key": "red-cabbage",
+     "grams": 50
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 30
+    },
+    {
+     "key": "lime-juice",
+     "grams": 10
+    },
+    {
+     "key": "cilantro",
+     "grams": 4
+    },
+    {
+     "key": "paprika",
+     "grams": 1
+    },
+    {
+     "key": "avocado",
+     "grams": 30
+    }
+   ],
+   "steps": [
+    "Cocina el pescado con pimentón y desmígalo.",
+    "Mezcla yogur con lima.",
+    "Rellena las tortillas con col, pescado, aguacate y salsa."
+   ]
+  },
+  {
+   "id": "prawn-lettuce-wraps",
+   "name": "Rollitos de lechuga con gambas y fideos de arroz",
+   "kind": "wrap",
+   "format": "wrap",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "asiático",
+    "ligero"
+   ],
+   "ingredients": [
+    {
+     "key": "romaine",
+     "grams": 80
+    },
+    {
+     "key": "prawns-cooked",
+     "grams": 100
+    },
+    {
+     "key": "rice-noodles-cooked",
+     "grams": 80
+    },
+    {
+     "key": "carrot-raw",
+     "grams": 30
+    },
+    {
+     "key": "cucumber",
+     "grams": 40
+    },
+    {
+     "key": "mint",
+     "grams": 4
+    },
+    {
+     "key": "peanuts",
+     "grams": 10
+    },
+    {
+     "key": "lime-juice",
+     "grams": 8
+    },
+    {
+     "key": "soy-sauce",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Usa hojas de lechuga como cuencos.",
+    "Rellena con fideos, verduras, gambas y hierbas.",
+    "Aliña con lima y soja; termina con cacahuete."
+   ]
+  },
+  {
+   "id": "overnight-oats-berries",
+   "name": "Avena remojada con yogur y frutos rojos",
+   "kind": "breakfast",
+   "format": "bowl",
+   "servings": 1,
+   "minutes": 5,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "desayuno",
+    "para-llevar"
+   ],
+   "ingredients": [
+    {
+     "key": "rolled-oats",
+     "grams": 50
+    },
+    {
+     "key": "milk",
+     "grams": 120
+    },
+    {
+     "key": "greek-yogurt",
+     "grams": 80
+    },
+    {
+     "key": "blueberries",
+     "grams": 60
+    },
+    {
+     "key": "raspberries",
+     "grams": 40
+    },
+    {
+     "key": "chia-seeds",
+     "grams": 8
+    },
+    {
+     "key": "honey",
+     "grams": 5
+    }
+   ],
+   "steps": [
+    "Mezcla avena, leche, yogur y chía la noche anterior.",
+    "Refrigera al menos 6 h.",
+    "Por la mañana añade frutos rojos y miel."
+   ]
+  },
+  {
+   "id": "peanut-banana-oats",
+   "name": "Porridge de avena con plátano y crema de cacahuete",
+   "kind": "breakfast",
+   "format": "warm_bowl",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "desayuno"
+   ],
+   "ingredients": [
+    {
+     "key": "rolled-oats",
+     "grams": 60
+    },
+    {
+     "key": "milk",
+     "grams": 200
+    },
+    {
+     "key": "banana",
+     "grams": 100
+    },
+    {
+     "key": "peanut-butter",
+     "grams": 15
+    },
+    {
+     "key": "cocoa",
+     "grams": 3
+    }
+   ],
+   "steps": [
+    "Cuece la avena con la leche 5 min removiendo.",
+    "Añade cacao.",
+    "Sirve con plátano en rodajas y crema de cacahuete."
+   ]
+  },
+  {
+   "id": "greek-yogurt-granola-bowl",
+   "name": "Bowl de yogur griego con granola, kiwi y nueces",
+   "kind": "breakfast",
+   "format": "bowl",
+   "servings": 1,
+   "minutes": 5,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "desayuno",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "greek-yogurt",
+     "grams": 200
+    },
+    {
+     "key": "granola",
+     "grams": 30
+    },
+    {
+     "key": "kiwi",
+     "grams": 80
+    },
+    {
+     "key": "walnuts",
+     "grams": 10
+    },
+    {
+     "key": "honey",
+     "grams": 5
+    }
+   ],
+   "steps": [
+    "Pon el yogur en un bol.",
+    "Añade kiwi en dados, granola y nueces.",
+    "Termina con miel."
+   ]
+  },
+  {
+   "id": "acai-style-smoothie-bowl",
+   "name": "Smoothie bowl de frutos rojos y plátano",
+   "kind": "breakfast",
+   "format": "smoothie",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "desayuno"
+   ],
+   "ingredients": [
+    {
+     "key": "blueberries",
+     "grams": 100
+    },
+    {
+     "key": "strawberries",
+     "grams": 80
+    },
+    {
+     "key": "banana",
+     "grams": 100
+    },
+    {
+     "key": "soy-drink",
+     "grams": 100
+    },
+    {
+     "key": "granola",
+     "grams": 25
+    },
+    {
+     "key": "chia-seeds",
+     "grams": 6
+    },
+    {
+     "key": "almonds",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Tritura frutos rojos congelados, plátano y bebida de soja hasta textura espesa.",
+    "Sirve en bol.",
+    "Corona con granola, chía y almendras."
+   ]
+  },
+  {
+   "id": "green-smoothie",
+   "name": "Batido verde de espinacas, plátano y mango",
+   "kind": "breakfast",
+   "format": "smoothie",
+   "servings": 1,
+   "minutes": 5,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "desayuno"
+   ],
+   "ingredients": [
+    {
+     "key": "spinach-raw",
+     "grams": 40
+    },
+    {
+     "key": "banana",
+     "grams": 100
+    },
+    {
+     "key": "mango",
+     "grams": 80
+    },
+    {
+     "key": "soy-drink",
+     "grams": 200
+    },
+    {
+     "key": "flax-seeds",
+     "grams": 8
+    },
+    {
+     "key": "lime-juice",
+     "grams": 5
+    }
+   ],
+   "steps": [
+    "Tritura todo hasta que quede fino.",
+    "Sirve frío."
+   ]
+  },
+  {
+   "id": "protein-smoothie",
+   "name": "Batido de yogur, plátano, avena y cacao",
+   "kind": "breakfast",
+   "format": "smoothie",
+   "servings": 1,
+   "minutes": 5,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "desayuno",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "greek-yogurt",
+     "grams": 150
+    },
+    {
+     "key": "milk",
+     "grams": 150
+    },
+    {
+     "key": "banana",
+     "grams": 100
+    },
+    {
+     "key": "rolled-oats",
+     "grams": 30
+    },
+    {
+     "key": "cocoa",
+     "grams": 5
+    },
+    {
+     "key": "peanut-butter",
+     "grams": 10
+    }
+   ],
+   "steps": [
+    "Tritura todo hasta textura cremosa.",
+    "Sirve inmediatamente."
+   ]
+  },
+  {
+   "id": "veggie-omelette",
+   "name": "Tortilla francesa de espinacas, champiñones y queso",
+   "kind": "breakfast",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "desayuno",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "egg-raw",
+     "grams": 120
+    },
+    {
+     "key": "spinach-raw",
+     "grams": 40
+    },
+    {
+     "key": "mushrooms-cooked",
+     "grams": 60
+    },
+    {
+     "key": "fresh-cheese",
+     "grams": 30
+    },
+    {
+     "key": "olive-oil",
+     "grams": 5
+    },
+    {
+     "key": "wholegrain-bread",
+     "grams": 40
+    }
+   ],
+   "steps": [
+    "Saltea champiñones y espinacas.",
+    "Bate los huevos, añade las verduras y cuaja a fuego medio.",
+    "Rellena con el queso y dobla.",
+    "Sirve con pan integral."
+   ]
+  },
+  {
+   "id": "spanish-tomato-toast",
+   "name": "Tostada de tomate, aceite y jamón de pavo",
+   "kind": "breakfast",
+   "format": "sandwich",
+   "servings": 1,
+   "minutes": 5,
+   "difficulty": "easy",
+   "tags": [
+    "español",
+    "desayuno"
+   ],
+   "ingredients": [
+    {
+     "key": "wholegrain-bread",
+     "grams": 70
+    },
+    {
+     "key": "tomato",
+     "grams": 80
+    },
+    {
+     "key": "olive-oil",
+     "grams": 8
+    },
+    {
+     "key": "turkey-breast",
+     "grams": 40
+    },
+    {
+     "key": "garlic",
+     "grams": 1
+    }
+   ],
+   "steps": [
+    "Tuesta el pan y frótalo con ajo.",
+    "Ralla el tomate y extiéndelo.",
+    "Riega con aceite y añade el pavo."
+   ]
+  },
+  {
+   "id": "cottage-pancakes",
+   "name": "Tortitas de avena y queso cottage con frutos rojos",
+   "kind": "breakfast",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 20,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "desayuno",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "rolled-oats",
+     "grams": 50
+    },
+    {
+     "key": "cottage-cheese",
+     "grams": 100
+    },
+    {
+     "key": "egg-raw",
+     "grams": 60
+    },
+    {
+     "key": "blueberries",
+     "grams": 70
+    },
+    {
+     "key": "maple-syrup",
+     "grams": 8
+    },
+    {
+     "key": "butter",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Tritura avena, cottage y huevo.",
+    "Haz tortitas pequeñas en sartén con mantequilla.",
+    "Sirve con arándanos y sirope."
+   ]
+  },
+  {
+   "id": "chia-pudding-mango",
+   "name": "Pudin de chía con leche de coco y mango",
+   "kind": "breakfast",
+   "format": "bowl",
+   "servings": 1,
+   "minutes": 5,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "desayuno"
+   ],
+   "ingredients": [
+    {
+     "key": "chia-seeds",
+     "grams": 25
+    },
+    {
+     "key": "soy-drink",
+     "grams": 150
+    },
+    {
+     "key": "coconut-milk",
+     "grams": 40
+    },
+    {
+     "key": "mango",
+     "grams": 100
+    },
+    {
+     "key": "maple-syrup",
+     "grams": 6
+    }
+   ],
+   "steps": [
+    "Mezcla chía, bebida de soja, leche de coco y sirope.",
+    "Refrigera 4 h o toda la noche.",
+    "Sirve con mango."
+   ]
+  },
+  {
+   "id": "scrambled-tofu",
+   "name": "Revuelto de tofu con cúrcuma, espinacas y tostada",
+   "kind": "breakfast",
+   "format": "plate",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "desayuno"
+   ],
+   "ingredients": [
+    {
+     "key": "tofu-firm",
+     "grams": 150
+    },
+    {
+     "key": "turmeric",
+     "grams": 1
+    },
+    {
+     "key": "spinach-raw",
+     "grams": 40
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 60
+    },
+    {
+     "key": "olive-oil",
+     "grams": 6
+    },
+    {
+     "key": "wholegrain-bread",
+     "grams": 50
+    }
+   ],
+   "steps": [
+    "Desmenuza el tofu y saltéalo con cúrcuma.",
+    "Añade espinacas y tomate.",
+    "Sirve con pan tostado."
+   ]
+  },
+  {
+   "id": "ricotta-fig-toast",
+   "name": "Tostada de ricotta, higos secos y nueces",
+   "kind": "breakfast",
+   "format": "sandwich",
+   "servings": 1,
+   "minutes": 5,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "desayuno"
+   ],
+   "ingredients": [
+    {
+     "key": "rye-bread",
+     "grams": 60
+    },
+    {
+     "key": "ricotta",
+     "grams": 60
+    },
+    {
+     "key": "dried-apricots",
+     "grams": 20
+    },
+    {
+     "key": "walnuts",
+     "grams": 10
+    },
+    {
+     "key": "honey",
+     "grams": 5
+    }
+   ],
+   "steps": [
+    "Tuesta el pan.",
+    "Unta la ricotta.",
+    "Añade orejones en tiras, nueces y miel."
+   ]
+  },
+  {
+   "id": "breakfast-burrito",
+   "name": "Burrito de desayuno con huevo, alubias y aguacate",
+   "kind": "breakfast",
+   "format": "wrap",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "desayuno",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "wheat-tortilla",
+     "grams": 70
+    },
+    {
+     "key": "egg-scrambled",
+     "grams": 100
+    },
+    {
+     "key": "black-beans-cooked",
+     "grams": 60
+    },
+    {
+     "key": "avocado",
+     "grams": 30
+    },
+    {
+     "key": "salsa",
+     "grams": 30
+    },
+    {
+     "key": "cheddar",
+     "grams": 15
+    }
+   ],
+   "steps": [
+    "Haz los huevos revueltos.",
+    "Calienta las alubias.",
+    "Rellena la tortilla con todo y enrolla."
+   ]
+  },
+  {
+   "id": "muesli-bircher",
+   "name": "Bircher muesli con manzana rallada y avellanas",
+   "kind": "breakfast",
+   "format": "bowl",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "desayuno"
+   ],
+   "ingredients": [
+    {
+     "key": "rolled-oats",
+     "grams": 50
+    },
+    {
+     "key": "plain-yogurt",
+     "grams": 100
+    },
+    {
+     "key": "milk",
+     "grams": 80
+    },
+    {
+     "key": "apple",
+     "grams": 100
+    },
+    {
+     "key": "hazelnuts",
+     "grams": 12
+    },
+    {
+     "key": "raisins",
+     "grams": 15
+    }
+   ],
+   "steps": [
+    "Remoja la avena en leche y yogur toda la noche.",
+    "Por la mañana ralla la manzana encima.",
+    "Añade avellanas y pasas."
+   ]
+  },
+  {
+   "id": "hummus-crudites",
+   "name": "Hummus con crudités",
+   "kind": "snack",
+   "format": "custom",
+   "servings": 1,
+   "minutes": 10,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "snack"
+   ],
+   "ingredients": [
+    {
+     "key": "hummus",
+     "grams": 80
+    },
+    {
+     "key": "carrot-raw",
+     "grams": 80
+    },
+    {
+     "key": "cucumber",
+     "grams": 80
+    },
+    {
+     "key": "red-pepper",
+     "grams": 60
+    },
+    {
+     "key": "celery",
+     "grams": 40
+    }
+   ],
+   "steps": [
+    "Corta las verduras en bastones.",
+    "Sirve con el hummus."
+   ]
+  },
+  {
+   "id": "yogurt-berries-snack",
+   "name": "Yogur griego con frutos rojos y almendras",
+   "kind": "snack",
+   "format": "bowl",
+   "servings": 1,
+   "minutes": 3,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "snack",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "greek-yogurt",
+     "grams": 150
+    },
+    {
+     "key": "raspberries",
+     "grams": 60
+    },
+    {
+     "key": "almonds",
+     "grams": 12
+    }
+   ],
+   "steps": [
+    "Sirve el yogur con las frambuesas y las almendras."
+   ]
+  },
+  {
+   "id": "rice-cake-pb-banana",
+   "name": "Tortitas de arroz con crema de cacahuete y plátano",
+   "kind": "snack",
+   "format": "custom",
+   "servings": 1,
+   "minutes": 3,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "snack"
+   ],
+   "ingredients": [
+    {
+     "key": "rice-cakes",
+     "grams": 20
+    },
+    {
+     "key": "peanut-butter",
+     "grams": 15
+    },
+    {
+     "key": "banana",
+     "grams": 80
+    }
+   ],
+   "steps": [
+    "Unta las tortitas.",
+    "Cubre con plátano en rodajas."
+   ]
+  },
+  {
+   "id": "edamame-snack",
+   "name": "Edamame con sal y lima",
+   "kind": "snack",
+   "format": "custom",
+   "servings": 1,
+   "minutes": 5,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "snack",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "edamame",
+     "grams": 150
+    },
+    {
+     "key": "lime-juice",
+     "grams": 5
+    },
+    {
+     "key": "sesame-seeds",
+     "grams": 3
+    }
+   ],
+   "steps": [
+    "Cuece el edamame 4 min.",
+    "Aliña con lima, sal y sésamo."
+   ]
+  },
+  {
+   "id": "apple-cheese-snack",
+   "name": "Manzana con queso fresco y nueces",
+   "kind": "snack",
+   "format": "custom",
+   "servings": 1,
+   "minutes": 3,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "snack"
+   ],
+   "ingredients": [
+    {
+     "key": "apple",
+     "grams": 150
+    },
+    {
+     "key": "fresh-cheese",
+     "grams": 60
+    },
+    {
+     "key": "walnuts",
+     "grams": 10
+    }
+   ],
+   "steps": [
+    "Corta la manzana en gajos.",
+    "Sirve con el queso y las nueces."
+   ]
+  },
+  {
+   "id": "dates-almond-bites",
+   "name": "Bocados de dátiles, cacao y almendras",
+   "kind": "snack",
+   "format": "custom",
+   "servings": 1,
+   "minutes": 15,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "snack"
+   ],
+   "ingredients": [
+    {
+     "key": "dates",
+     "grams": 40
+    },
+    {
+     "key": "almonds",
+     "grams": 20
+    },
+    {
+     "key": "cocoa",
+     "grams": 5
+    },
+    {
+     "key": "rolled-oats",
+     "grams": 15
+    }
+   ],
+   "steps": [
+    "Tritura dátiles, almendras, avena y cacao.",
+    "Forma bolitas y refrigera 30 min."
+   ]
+  },
+  {
+   "id": "cottage-pineapple",
+   "name": "Queso cottage con piña y semillas",
+   "kind": "snack",
+   "format": "bowl",
+   "servings": 1,
+   "minutes": 3,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "snack",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "cottage-cheese",
+     "grams": 150
+    },
+    {
+     "key": "pineapple",
+     "grams": 100
+    },
+    {
+     "key": "pumpkin-seeds",
+     "grams": 8
+    }
+   ],
+   "steps": [
+    "Sirve el cottage con la piña en dados y las pipas."
+   ]
+  },
+  {
+   "id": "egg-veg-snack",
+   "name": "Huevos cocidos con tomate cherry y pepino",
+   "kind": "snack",
+   "format": "custom",
+   "servings": 1,
+   "minutes": 12,
+   "difficulty": "easy",
+   "tags": [
+    "vegetariano",
+    "snack",
+    "alto-en-proteína"
+   ],
+   "ingredients": [
+    {
+     "key": "egg-boiled",
+     "grams": 100
+    },
+    {
+     "key": "cherry-tomato",
+     "grams": 80
+    },
+    {
+     "key": "cucumber",
+     "grams": 80
+    },
+    {
+     "key": "olive-oil",
+     "grams": 4
+    }
+   ],
+   "steps": [
+    "Cuece los huevos 10 min.",
+    "Sirve con las verduras y un hilo de aceite."
+   ]
+  },
+  {
+   "id": "roasted-chickpeas-snack",
+   "name": "Garbanzos crujientes al pimentón",
+   "kind": "snack",
+   "format": "custom",
+   "servings": 1,
+   "minutes": 30,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "snack"
+   ],
+   "ingredients": [
+    {
+     "key": "chickpeas-cooked",
+     "grams": 120
+    },
+    {
+     "key": "paprika",
+     "grams": 2
+    },
+    {
+     "key": "olive-oil",
+     "grams": 5
+    }
+   ],
+   "steps": [
+    "Seca bien los garbanzos.",
+    "Mézclalos con aceite y pimentón.",
+    "Hornea a 200 °C 25 min removiendo a mitad."
+   ]
+  },
+  {
+   "id": "trail-mix",
+   "name": "Mezcla de frutos secos y fruta deshidratada",
+   "kind": "snack",
+   "format": "custom",
+   "servings": 1,
+   "minutes": 2,
+   "difficulty": "easy",
+   "tags": [
+    "vegano",
+    "snack",
+    "para-llevar"
+   ],
+   "ingredients": [
+    {
+     "key": "almonds",
+     "grams": 10
+    },
+    {
+     "key": "walnuts",
+     "grams": 10
+    },
+    {
+     "key": "cashews",
+     "grams": 10
+    },
+    {
+     "key": "raisins",
+     "grams": 15
+    },
+    {
+     "key": "dried-cranberries",
+     "grams": 10
+    }
+   ],
+   "steps": [
+    "Mezcla todo y guarda en un tarro."
+   ]
+  }
+ ]
+}
