@@ -178,7 +178,7 @@ fn resolve_food_text(conn: &Connection, text: &str) -> AppResult<Option<String>>
     let ids: Vec<String> = conn
         .prepare_cached(
             "SELECT id FROM food WHERE kind <> 'concept' AND superseded_by_food_id IS NULL
-             AND lower(name_es) = lower(?1) LIMIT 2",
+             AND (lower(name_es) = lower(?1) OR lower(display_name_es) = lower(?1)) LIMIT 2",
         )?
         .query_map([text.trim()], |r| r.get(0))?
         .collect::<Result<_, _>>()?;

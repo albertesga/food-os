@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { fk } from '@/features/food-db/queries';
 import { lookFor } from './plate/look';
 import { useBuilder, type DraftItem } from './store';
+import { portionLabelEs } from '@/lib/portionLabel';
 
 const RAW_LIKE: PreparationState[] = ['raw'];
 const COOKED_LIKE: PreparationState[] = ['cooked', 'boiled', 'grilled', 'roasted', 'fried'];
@@ -76,7 +77,7 @@ export function IngredientCard({ item, result, error, verdict, draft, position }
   const recordState = item.food.preparationState;
   const altState: PreparationState | null = RAW_LIKE.includes(recordState) ? 'cooked' : COOKED_LIKE.includes(recordState) ? 'raw' : null;
   const weighedOther = q.weighedState != null && q.weighedState !== recordState;
-  const unitLabel = isPortion ? (q.portionLabel ?? 'ración') : q.unit;
+  const unitLabel = isPortion ? (q.portionLabel ? portionLabelEs(q.portionLabel) : 'ración') : q.unit;
 
   return (
     <li
@@ -162,7 +163,7 @@ export function IngredientCard({ item, result, error, verdict, draft, position }
         >
           <option value={item.food.basis === 'per_100ml' ? 'ml' : 'g'}>{item.food.basis === 'per_100ml' ? 'ml' : 'g'}</option>
           {portions.map((p) => (
-            <option key={p.label} value={`portion:${p.label}`}>{p.label} ({fmt(p.gramWeight)} g)</option>
+            <option key={p.label} value={`portion:${p.label}`}>{portionLabelEs(p.label)} ({fmt(p.gramWeight)} g)</option>
           ))}
         </select>
         <Slider
@@ -197,7 +198,7 @@ export function IngredientCard({ item, result, error, verdict, draft, position }
             onClick={() => setQuantity(item.key, { unit: 'portion', portionLabel: p.label, amount: 1 })}
             className="rounded-full border border-dashed border-line px-2.5 py-0.5 text-xs text-muted hover:border-brand/40 disabled:opacity-40"
           >
-            1 {p.label}
+            1 {portionLabelEs(p.label)}
           </button>
         ))}
       </div>

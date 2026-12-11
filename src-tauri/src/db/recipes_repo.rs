@@ -595,9 +595,11 @@ pub fn detail(conn: &Connection, id: &str, subs: &[Substitution]) -> AppResult<R
         let food_id = res.food_ids[i].clone();
         let source_description = match &food_id {
             Some(fid) => conn
-                .query_row("SELECT name_es FROM food WHERE id = ?1", [fid], |r| {
-                    r.get(0)
-                })
+                .query_row(
+                    "SELECT COALESCE(display_name_es, name_es) FROM food WHERE id = ?1",
+                    [fid],
+                    |r| r.get(0),
+                )
                 .optional()?,
             None => None,
         };

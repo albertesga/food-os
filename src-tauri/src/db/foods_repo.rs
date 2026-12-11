@@ -671,6 +671,8 @@ pub fn run_import(
     }
     // Mapeo curado del catálogo por ID de fuente (no por nombre) para lo importado en este trabajo.
     super::catalog_links::apply(conn, Some(&[job]))?;
+    // Nombres en español para mostrar (el original queda como alias de búsqueda).
+    super::food_names::apply(conn, Some(&[job]))?;
     get_job(conn, job)
 }
 
@@ -740,7 +742,7 @@ pub fn preview_import(
         let counts = get_job(conn, job)?;
         let issues = list_issues(conn, job, None, 200, 0)?;
         let mut st = conn.prepare(
-            "SELECT id, name_es, preparation_state, basis, brand, source_food_id FROM food
+            "SELECT id, COALESCE(display_name_es, name_es), preparation_state, basis, brand, source_food_id FROM food
              WHERE import_job_id = ?1 ORDER BY rowid LIMIT 20",
         )?;
         type FoodRow = (
@@ -937,6 +939,8 @@ pub struct FoodSummary {
     pub superseded: bool,
     /// Nombre del alimento del catálogo al que está vinculado (en español), si lo hay.
     pub concept_name: Option<String>,
+    /// Nombre original de la fuente cuando se muestra una traducción (`name`).
+    pub name_original: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -1030,7 +1034,7 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchPage> {
             .map(str::to_string)
     });
     let mut from = String::from("food f");
-    let mut order = String::from("s.priority, f.name_norm");
+    let mut order = String::from("s.priority, lower(COALESCE(f.display_name_es, f.name_norm))");
     if let Some(b) = &barcode {
         w.push("f.id IN (SELECT food_id FROM food_barcode WHERE barcode = ?)".into());
         p.push(Box::new(b.clone()));
@@ -1044,7 +1048,7 @@ pub fn search(conn: &Connection, q: &SearchQuery) -> AppResult<SearchPage> {
         from = "food_fts JOIN food f ON f.id = food_fts.food_id".into();
         w.push("food_fts MATCH ?".into());
         p.push(Box::new(m));
-        order = "bm25(food_fts, 0.0, 10.0, 5.0, 2.0), s.priority, length(f.name_es)".into();
+        order = "bm25(food_fts, 0.0, 10.0, 5.0, 2.0), s.priority, length(COALESCE(f.display_name_es, f.name_es))".into();
     }
     let kinds = if q.kinds.is_empty() {
         vec![FoodKind::Generic, FoodKind::Branded, FoodKind::Custom]
@@ -1142,15 +1146,18 @@ fn summary_from_row(r: &rusqlite::Row) -> rusqlite::Result<FoodSummary> {
         favorite: r.get(16)?,
         superseded: r.get(17)?,
         concept_name: r.get(18)?,
+        name_original: r.get(19)?,
     })
 }
 
 pub(crate) fn summary(conn: &Connection, id: &str) -> AppResult<FoodSummary> {
     conn.prepare_cached(&format!(
-        "SELECT f.id, f.name_es, f.kind, f.preparation_state, f.basis, f.brand, f.category, g.name, f.source_id,
+        "SELECT f.id, COALESCE(f.display_name_es, f.name_es), f.kind, f.preparation_state, f.basis, f.brand,
+                f.category, COALESCE(g.name_es, g.name), f.source_id,
                 s.name, s.source_type, f.verification_status, ne.value, np.value, {CARB}, nfa.value,
                 fav.food_id IS NOT NULL, f.superseded_by_food_id IS NOT NULL,
-                (SELECT c.name_es FROM food c WHERE c.id = f.concept_id)
+                (SELECT c.name_es FROM food c WHERE c.id = f.concept_id),
+                CASE WHEN f.display_name_es IS NOT NULL AND f.display_name_es <> f.name_es THEN f.name_es END
          FROM food f {SUMMARY_JOINS} WHERE f.id = ?1"
     ))?
     .query_row([id], summary_from_row)
@@ -1168,7 +1175,10 @@ pub struct FoodGroupView {
 
 pub fn list_groups(conn: &Connection) -> AppResult<Vec<FoodGroupView>> {
     let v = conn
-        .prepare("SELECT id, name, source_id FROM food_group ORDER BY name")?
+        .prepare(
+            "SELECT id, COALESCE(name_es, name), source_id FROM food_group
+             ORDER BY lower(COALESCE(name_es, name))",
+        )?
         .query_map([], |r| {
             Ok(FoodGroupView {
                 id: r.get(0)?,
@@ -1230,9 +1240,11 @@ pub struct FoodDetail {
 fn food_ref(conn: &Connection, id: Option<String>) -> AppResult<Option<FoodRef>> {
     let Some(id) = id else { return Ok(None) };
     let name: Option<String> = conn
-        .query_row("SELECT name_es FROM food WHERE id = ?1", [&id], |r| {
-            r.get(0)
-        })
+        .query_row(
+            "SELECT COALESCE(display_name_es, name_es) FROM food WHERE id = ?1",
+            [&id],
+            |r| r.get(0),
+        )
         .optional()?;
     Ok(name.map(|name| FoodRef { id, name }))
 }

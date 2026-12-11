@@ -933,8 +933,15 @@ pub fn load_intake(conn: &Connection, from: &str, to: &str) -> AppResult<Vec<Int
     let mut items: HashMap<i64, Vec<ItemFact>> = HashMap::new();
     {
         let mut st = conn.prepare_cached(
-            "SELECT i.entry_id, i.food_id, i.food_name, i.role, i.edible_amount, i.per_100ml, i.whole_grain, i.change,
-                    i.planned_food_id, i.planned_food_name, i.planned_edible_amount, i.planned_position
+            // Los nombres guardados no se reescriben (histórico); si coinciden con el original de la
+            // fuente y hay traducción para mostrar, se muestra en español.
+            "SELECT i.entry_id, i.food_id,
+                    COALESCE((SELECT f.display_name_es FROM food f WHERE f.id = i.food_id AND f.name_es = i.food_name), i.food_name),
+                    i.role, i.edible_amount, i.per_100ml, i.whole_grain, i.change,
+                    i.planned_food_id,
+                    COALESCE((SELECT f.display_name_es FROM food f WHERE f.id = i.planned_food_id AND f.name_es = i.planned_food_name),
+                             i.planned_food_name),
+                    i.planned_edible_amount, i.planned_position
              FROM intake_item i JOIN intake_entry e ON e.id = i.entry_id
              WHERE e.date BETWEEN ?1 AND ?2 ORDER BY i.entry_id, i.position",
         )?;
@@ -1605,7 +1612,8 @@ pub fn set_whole_grain(conn: &Connection, food_id: &str, on: bool) -> AppResult<
 pub fn list_whole_grain(conn: &Connection) -> AppResult<Vec<NamedFood>> {
     Ok(conn
         .prepare_cached(
-            "SELECT w.food_id, f.name_es FROM food_whole_grain w JOIN food f ON f.id = w.food_id ORDER BY f.name_es",
+            "SELECT w.food_id, COALESCE(f.display_name_es, f.name_es) FROM food_whole_grain w JOIN food f ON f.id = w.food_id
+             ORDER BY COALESCE(f.display_name_es, f.name_es)",
         )?
         .query_map([], |r| {
             Ok(NamedFood {

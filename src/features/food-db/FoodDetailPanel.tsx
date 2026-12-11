@@ -10,6 +10,7 @@ import {
 } from '@/lib/foodDb';
 import { fk } from './queries';
 import { CustomFoodForm } from './CustomFoodForm';
+import { portionLabelEs } from '@/lib/portionLabel';
 
 const GROUPS: { id: NutrientRow['group']; label: string }[] = [
   { id: 'energy', label: 'Energía' },
@@ -50,6 +51,7 @@ export function FoodDetailPanel({ id, onClose, onOpen }: { id: string; onClose: 
       <div className="flex items-start gap-3">
         <div className="flex-1">
           <h2 className="text-xl font-semibold tracking-tight">{f.name}</h2>
+          {f.nameOriginal && <p className="mt-0.5 text-xs text-muted">Nombre original en la fuente: {f.nameOriginal}</p>}
           <p className="mt-1 flex flex-wrap gap-2 text-sm text-muted">
             <span className="rounded-full bg-brand-soft px-2 text-brand">{PREP_STATES[f.preparationState]}</span>
             <span>{KINDS[f.kind]}</span>
@@ -88,7 +90,7 @@ export function FoodDetailPanel({ id, onClose, onOpen }: { id: string; onClose: 
       {f.portions.length > 0 && (
         <Card>
           <CardTitle>Porciones</CardTitle>
-          <ul className="mt-2 text-sm">{f.portions.map((p, i) => <li key={i}>{p.label} = {fmt(p.gramWeight)} g</li>)}</ul>
+          <ul className="mt-2 text-sm">{f.portions.map((p, i) => <li key={i} title={p.label}>{portionLabelEs(p.label)} = {fmt(p.gramWeight)} g</li>)}</ul>
         </Card>
       )}
       <Provenance f={f} />

@@ -190,7 +190,7 @@ const UNCATEGORIZED: &str = "uncategorized";
 pub fn load_food_info(conn: &Connection, id: &str) -> AppResult<FoodInfo> {
     let row = conn
         .prepare_cached(
-            "SELECT f.id, f.name_es, f.concept_id, c.name_es, f.category, c.category, g.name,
+            "SELECT f.id, COALESCE(f.display_name_es, f.name_es), f.concept_id, c.name_es, f.category, c.category, g.name,
                     f.preparation_state, f.basis, f.edible_portion_pct, p.group_code, p.preferred_unit,
                     a.prep_minutes
              FROM food f
@@ -578,7 +578,7 @@ pub struct PantryMovementView {
 pub fn list_movements(conn: &Connection, limit: u32) -> AppResult<Vec<PantryMovementView>> {
     let rows = conn
         .prepare(
-            "SELECT m.id, m.food_id, f.name_es, m.delta_g, m.kind, m.created_at
+            "SELECT m.id, m.food_id, COALESCE(f.display_name_es, f.name_es), m.delta_g, m.kind, m.created_at
              FROM pantry_movement m JOIN food f ON f.id = m.food_id ORDER BY m.id DESC LIMIT ?1",
         )?
         .query_map([limit.min(1000)], |r| {
