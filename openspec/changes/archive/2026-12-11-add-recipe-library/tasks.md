@@ -4,7 +4,7 @@
 - [x] 1.2 `resources/recipes/ingredients.json`: claves de ingrediente con fuente, FDC ID, concepto, rol y estado
 - [x] 1.3 `resources/recipes/recipes.json`: ≥120 recetas originales con cantidades y pasos
 - [x] 1.4 Tests: estructura del catálogo y FDC ID existentes en los ZIP USDA
-- [ ] 1.5 Fotos de Wikimedia Commons con licencia libre revisadas a mano + `photos.json` + `ATTRIBUTION.md`; ilustración para el resto
+- [x] 1.5 Fotos de Wikimedia Commons con licencia libre revisadas a mano + `photos.json` + `ATTRIBUTION.md`; ilustración para el resto
 
 ## 2. Dominio y BD
 
@@ -25,4 +25,4 @@
 ## 4. Verificación
 
 - [x] 4.1 Probar contra los ZIP reales: todas las recetas calculables, rango de kcal plausible, tiempo de lista < 1 s
-- [ ] 4.2 Verificar con scripts/check.sh en verde
+- [x] 4.2 Verificar con scripts/check.sh en verde
