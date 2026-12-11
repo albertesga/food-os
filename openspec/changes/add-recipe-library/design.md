@@ -18,7 +18,7 @@ Las fases 3-5 ya ofrecen: motor de cálculo puro (`domain/engine`), constructor 
 ### 3. Afinidad (capa: domain/recipes/affinity.rs) — *criterio FOOD OS*, no científico
 Para cada ingrediente se evalúa `preferences::evaluate` sobre sus `FoodFacts` (registro importado, o concepto si no hay registro).
 - Si algún ingrediente está bloqueado (alergia, patrón, exclusión estricta) → `apta = false`, motivos listados, sin %.
-- Puntuación por nivel: Favorito 1,0 · Me gusta 0,8 · Neutral 0,5 · No me gusta 0,1.
+- Puntuación por nivel: Favorito 1,0 · Me gusta 0,75 · Neutral 0,5 · No me gusta 0,1 (los mismos valores que `preferences::ranking::level_score`).
 - Peso por ingrediente: `sqrt(gramos)` y ×0,5 para condimentos y grasas añadidas (evita que 5 g de aceite pesen como 150 g de pollo, sin ignorarlos).
 - Afinidad = 100 × Σ wᵢsᵢ / Σ wᵢ, redondeada solo al mostrar. Se muestra con el desglose (qué ingredientes suben o bajan).
 - Avisos de intolerancia no estricta: apta con aviso.
@@ -36,9 +36,8 @@ Asesor: para cada receta apta, `cobertura` = fracción del peso (sin condimentos
 ### 5. Guardar y planificar
 «Guardar como comida» → `meals_repo::save_meal` con nombre, `instructions` = pasos numerados, etiqueta `receta` + tipo, y fila en `meal_recipe_origin`. La comida queda en Mis comidas y es planificable sin cambios en el planificador. «Abrir en el constructor» pasa el borrador al constructor existente.
 
-### 6. Imágenes
-Por defecto: ilustración SVG generada en el frontend desde la composición por rol (colores por rol, formato de plato), con texto alternativo; se rotula «Ilustración» y no se presenta como % de superficie. 
-Fotos reales: el contenedor no tiene acceso a Wikimedia Commons ni Unsplash, y la licencia de Unsplash no permite redistribuir una colección dentro de un producto. Opción posible: fotos CC0/CC BY(-SA) de Wikimedia Commons descargadas manualmente, con atribución por foto en `resources/recipes/photos/ATTRIBUTION.md`; aumentaría el tamaño de la app y la cobertura sería parcial (solo platos genéricos). **Pendiente de decisión de Tito.**
+### 6. Imágenes (decisión de Tito, 2026-12-11)
+Foto real con licencia libre cuando exista; si no, ilustración. Fuente única: Wikimedia Commons (CC0, dominio público, CC BY, CC BY-SA; nunca NC/ND). Unsplash y Pexels se descartan porque su licencia no permite redistribuir una colección dentro de otra app. Cada foto se elige por búsqueda en la API de Commons y revisión visual; se guarda reducida (≤ 500 px, JPEG) en `public/recipe-photos/` y su atribución (título, autor, licencia, URL de licencia y de la página) en `resources/recipes/photos.json`. La app muestra autor y licencia con enlace junto a la foto y la rotula como «foto ilustrativa de un plato similar» (no es la receta exacta). Los créditos completos van en `public/recipe-photos/ATTRIBUTION.md`. Sin foto apta: ilustración SVG generada en el frontend con un sector igual por cada grupo presente (no representa proporciones ni superficie), rotulada «Ilustración». CSP sin cambios (`img-src 'self' data:`).
 
 ### 7. Frontend
 `src/features/recipes/`: `RecipesView` (lista con filtros, orden por afinidad, tarjeta con ilustración, % y kcal/proteína), `RecipeDetail` (ingredientes con cantidades y procedencia, macros del motor, distribución de macros y composición del plato por separado, pasos, guardar/abrir en constructor), `FocusIngredients` (selector de 10-20 conceptos), `AdvisorPanel`. El frontend no recalcula nada.

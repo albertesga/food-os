@@ -8,6 +8,7 @@ import { Wizard } from '@/features/onboarding/Wizard';
 import { FoodDbPage } from '@/features/food-db/FoodDbPage';
 import { MealBuilderPage } from '@/features/meal-builder/MealBuilderPage';
 import { PreferencesPage } from '@/features/preferences/PreferencesPage';
+import { RecipesPage } from '@/features/recipes/RecipesPage';
 import { GeneratorPage } from '@/features/generator/GeneratorPage';
 import { PlannerPage } from '@/features/planner/PlannerPage';
 import { ShoppingPage } from '@/features/shopping/ShoppingPage';
@@ -27,7 +28,7 @@ export function App() {
     <div className="flex h-full flex-col">
       <AppNav current={current} onSelect={setView} />
       <div className="min-h-0 flex-1 overflow-auto">
-        {current === 'onboarding' ? <Wizard state={state.data} /> : current === 'foods' ? <FoodDbPage /> : current === 'prefs' ? <PreferencesPage /> : current === 'generator' ? <GeneratorPage onOpenBuilder={() => setView('meals')} /> : current === 'planner' ? <PlannerPage onOpenGenerator={() => setView('generator')} /> : current === 'shopping' ? <ShoppingPage /> : current === 'prep' ? <PrepPage /> : current === 'dashboard' ? <DashboardPage /> : current === 'reports' ? <ReportsPage /> : current === 'data' ? <DataPage onReset={() => setView('onboarding')} /> : <MealBuilderPage />}
+        {current === 'onboarding' ? <Wizard state={state.data} /> : current === 'foods' ? <FoodDbPage /> : current === 'prefs' ? <PreferencesPage /> : current === 'recipes' ? <RecipesPage onOpenBuilder={() => setView('meals')} onOpenPlanner={() => setView('planner')} /> : current === 'generator' ? <GeneratorPage onOpenBuilder={() => setView('meals')} /> : current === 'planner' ? <PlannerPage onOpenGenerator={() => setView('generator')} /> : current === 'shopping' ? <ShoppingPage /> : current === 'prep' ? <PrepPage /> : current === 'dashboard' ? <DashboardPage /> : current === 'reports' ? <ReportsPage /> : current === 'data' ? <DataPage onReset={() => setView('onboarding')} /> : <MealBuilderPage />}
       </div>
     </div>
   );

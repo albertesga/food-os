@@ -1,8 +1,8 @@
-import { BarChart3, CalendarDays, ChefHat, Database, FileText, Heart, Shield, ShoppingBasket, Sparkles, UserRound, UtensilsCrossed } from 'lucide-react';
+import { BarChart3, BookOpen, CalendarDays, ChefHat, Database, FileText, Heart, Shield, ShoppingBasket, Sparkles, UserRound, UtensilsCrossed } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export type View = 'dashboard' | 'onboarding' | 'foods' | 'meals' | 'generator' | 'planner' | 'shopping' | 'prep' | 'prefs' | 'reports' | 'data';
+export type View = 'dashboard' | 'onboarding' | 'foods' | 'meals' | 'recipes' | 'generator' | 'planner' | 'shopping' | 'prep' | 'prefs' | 'reports' | 'data';
 
 type Item = { view: View; label: string; icon: LucideIcon };
 
@@ -15,6 +15,7 @@ const GROUPS: { name: string; items: Item[] }[] = [
   ] },
   { name: 'Cocina', items: [
     { view: 'meals', label: 'Platos', icon: ChefHat },
+    { view: 'recipes', label: 'Recetas', icon: BookOpen },
     { view: 'generator', label: 'Generador', icon: Sparkles },
     { view: 'shopping', label: 'Compra', icon: ShoppingBasket },
     { view: 'prep', label: 'Preparación', icon: UtensilsCrossed },

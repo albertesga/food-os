@@ -9,7 +9,7 @@ Una receta con algún ingrediente bloqueado por alergia, patrón dietético o ex
 - **THEN** aparece «No apta · Contiene pescado (alergia)» sin %
 
 ### Requirement: Porcentaje de afinidad
-Para cada receta apta FOOD OS SHALL calcular una afinidad 0-100 % como media ponderada del nivel de preferencia de sus ingredientes (Favorito 1,0; Me gusta 0,8; Neutral 0,5; No me gusta 0,1), con peso √(g) y peso ×0,5 para condimentos y grasas añadidas. La UI SHALL rotularla como estimación de FOOD OS y mostrar qué ingredientes la suben o bajan.
+Para cada receta apta FOOD OS SHALL calcular una afinidad 0-100 % como media ponderada del nivel de preferencia de sus ingredientes (Favorito 1,0; Me gusta 0,75; Neutral 0,5; No me gusta 0,1), con peso √(g) y peso ×0,5 para condimentos y grasas añadidas. La UI SHALL rotularla como estimación de FOOD OS y mostrar qué ingredientes la suben o bajan.
 
 #### Scenario: Todo neutral
 - **GIVEN** un usuario sin preferencias

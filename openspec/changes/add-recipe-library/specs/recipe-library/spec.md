@@ -38,9 +38,14 @@ El usuario SHALL poder guardar una receta (con o sin adaptaciones aceptadas) com
 - **THEN** aparece en Mis comidas con versión 1, los mismos ingredientes y cantidades, su preparación y la etiqueta `receta`, y puede añadirse al plan semanal
 
 ### Requirement: Imagen ilustrativa
-Cada receta SHALL mostrar una imagen: una ilustración generada a partir de su composición por rol, rotulada como ilustración y con texto alternativo. MUST NOT presentarse como porcentaje de superficie del plato ni usar fotos sin licencia que permita su redistribución con atribución.
+Cada receta SHALL mostrar una imagen: una foto con licencia libre de Wikimedia Commons (CC0, dominio público, CC BY o CC BY-SA) con autor, licencia y enlace a la fuente visibles, o, si no hay foto apta, una ilustración generada rotulada «Ilustración». La ilustración MUST NOT presentarse como porcentaje de superficie del plato y MUST NOT usarse ninguna foto sin licencia que permita redistribuirla.
 
-#### Scenario: Ilustración
-- **GIVEN** una receta con arroz, pollo y brócoli
+#### Scenario: Receta con foto
+- **GIVEN** una receta con foto en `photos.json`
+- **WHEN** se abre su detalle
+- **THEN** se ve la foto con «Foto: <autor> · <licencia> · Wikimedia Commons» y enlaces a la licencia y a la página de origen
+
+#### Scenario: Receta sin foto
+- **GIVEN** una receta sin foto apta
 - **WHEN** se muestra su tarjeta
-- **THEN** hay una ilustración con los colores de HC, proteína y verdura y el texto alternativo nombra los ingredientes
+- **THEN** hay una ilustración rotulada «Ilustración» cuyo texto alternativo nombra los grupos e ingredientes

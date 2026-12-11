@@ -10,6 +10,7 @@ pub mod meals_repo;
 pub mod planner_repo;
 pub mod preferences_repo;
 pub mod prep_repo;
+pub mod recipes_repo;
 pub mod repo;
 pub mod reports_repo;
 pub mod shopping_repo;
@@ -59,6 +60,10 @@ const MIGRATIONS: &[(&str, &str)] = &[
     (
         "0009_reports_interop",
         include_str!("../../migrations/0009_reports_interop.sql"),
+    ),
+    (
+        "0010_recipes",
+        include_str!("../../migrations/0010_recipes.sql"),
     ),
 ];
 
