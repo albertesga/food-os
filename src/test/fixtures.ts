@@ -1,4 +1,5 @@
 import type { FoodView, MealPlan, OnboardingState, Profile } from '@/lib/types';
+import type { RecipeDetail, RecipeFit, RecipeSummary } from '@/lib/recipes';
 
 export const profile: Profile = {
   nickname: 'Tito', ageYears: 35, sex: null, heightCm: 178, weightKg: 82, targetWeightKg: null, waistCm: null,
@@ -44,3 +45,28 @@ export const banana: FoodView = {
   id: 'banana', name: 'Plátano', category: 'fruit', culinaryRole: 'fruit', origin: 'plant', emoji: '🍌',
   allergens: [], preference: 'love', status: { allowed: true, allergyBlocked: false, blocks: [], warnings: [] },
 };
+
+// Recetas SINTÉTICAS: el backend calcula nutrición y afinidad; la UI solo muestra lo que recibe.
+export const recipeFit = (pct: number | null, blocks: RecipeFit['blocks'] = []): RecipeFit => ({
+  suitable: blocks.length === 0, affinityPct: pct, blocks, needsReview: [], warnings: [], raises: [], lowers: [],
+});
+export const recipeSummary = (id: string, name: string, extra: Partial<RecipeSummary> = {}): RecipeSummary => ({
+  id, name, kind: 'bowl', format: 'warm_bowl', minutes: 25, difficulty: 'easy', tags: ['test'], ingredientNames: ['Sintético A', 'Sintético B'],
+  plate: [{ name: 'Patata', role: 'carbohydrate', grams: 150 }, { name: 'Pollo', role: 'protein', grams: 120 }], fit: recipeFit(50),
+  perServing: { energyKcal: 512.4, proteinG: 40.2, carbohydrateG: 50, fatG: 12, fiberG: 6 }, missingSources: [], photo: null, video: null, focusUses: [], ...extra,
+});
+/** Ficha sintética; con sustituciones, la patata pasa a quinoa. */
+export const recipeDetail = (subs: unknown[] = []): RecipeDetail => ({
+  recipe: {
+    id: 'syn-chicken-bowl', name: 'Bowl sintético de pollo', kind: 'bowl', format: 'warm_bowl', servings: 1, minutes: 25, difficulty: 'easy', tags: ['test'],
+    ingredients: [{ key: 'a', grams: 150 }, { key: 'b', grams: 120 }], steps: ['Pica la verdura.', 'Hornea 10-12 min.'],
+  },
+  catalogVersion: 'test',
+  ingredients: [
+    { position: 0, key: 'a', name: subs.length ? 'Quinoa' : 'Patata', grams: 150, role: 'carbohydrate', sourceId: 'usda-fdc-sr-legacy', fdcId: '1', conceptId: null, foodId: 'f1', sourceDescription: null, level: 'neutral', allowed: true, substituted: subs.length > 0 },
+    { position: 1, key: 'b', name: 'Pechuga de pollo asada', grams: 120, role: 'protein', sourceId: 'usda-fdc-sr-legacy', fdcId: '2', conceptId: 'chicken-breast', foodId: 'f2', sourceDescription: null, level: 'love', allowed: true, substituted: false },
+  ],
+  fit: recipeFit(78.4), evaluation: null, missingSources: [], photo: null, video: null,
+  adaptations: [{ position: 0, fromName: 'Patata', toConceptId: 'quinoa', toName: 'Quinoa', grams: 150, toFoodId: 'usda-fdc-sr-legacy:168917' }],
+  focusUses: ['Pechuga de pollo'],
+});

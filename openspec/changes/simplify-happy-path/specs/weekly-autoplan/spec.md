@@ -30,9 +30,22 @@ El usuario SHALL poder poner una receta en una franja concreta o sustituir la co
 - **THEN** la franja tiene solo la nueva receta
 
 ### Requirement: Revisión de ingredientes con restricciones
-Con alergias, patrón de alimentación u otra restricción que exija datos verificados, el sistema SHALL listar los ingredientes de recetas sin revisar con el origen y los alérgenos propuestos por el catálogo, para que el usuario los confirme en bloque. Un ingrediente sin propuesta del catálogo MUST NOT aparecer preseleccionado.
+Con alergias, patrón de alimentación u otra restricción que exija datos verificados, el sistema SHALL listar los ingredientes de recetas sin revisar con el origen y los alérgenos propuestos por el catálogo, para que el usuario los confirme en bloque. La propuesta SHALL basarse en datos del propio ingrediente; MUST NOT usar los de su grupo de alimentos si se conocen los suyos. Un ingrediente sin propuesta del catálogo MUST NOT aparecer preseleccionado.
 
 #### Scenario: Persona vegetariana
 - **GIVEN** patrón vegetariano y ningún ingrediente revisado
 - **WHEN** quiere crear su semana
 - **THEN** ve la lista de ingredientes pendientes y, tras confirmarla, la semana solo contiene recetas aptas
+
+#### Scenario: Celiaquía
+- **GIVEN** alergia a cereales con gluten y la lista de revisión abierta
+- **WHEN** el usuario mira el arroz
+- **THEN** se propone sin gluten aunque su grupo incluya cereales que lo llevan, y no se usa hasta que lo confirma
+
+### Requirement: Sin recetas que encajen
+Si no se puede crear ninguna comida, el sistema SHALL decirlo y ofrecer confirmar más ingredientes si quedan. MUST NOT presentar una semana vacía como creada.
+
+#### Scenario: Restricciones muy estrictas
+- **GIVEN** ninguna receta apta con los datos confirmados
+- **WHEN** el usuario pulsa «Crear mi semana»
+- **THEN** ve el aviso de que no hay recetas que encajen y la opción de confirmar más ingredientes

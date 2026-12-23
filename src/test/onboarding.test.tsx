@@ -1,31 +1,34 @@
 import { describe, expect, it } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '@/App';
+import { Wizard } from '@/features/onboarding/Wizard';
 import { TargetsStep } from '@/features/onboarding/steps/TargetsStep';
 import { MealsStep } from '@/features/onboarding/steps/MealsStep';
 import { FoodsStep } from '@/features/onboarding/steps/FoodsStep';
+import { useNav } from '@/lib/nav';
 import type { MealPlan } from '@/lib/types';
 import { banana, completeState, emptyState, mealPlan, walnuts } from './fixtures';
 import { setup } from './render';
 
 const noop = async () => {};
 
+// El asistente completo vive en Más › Perfil y objetivos; el primer arranque usa QuickStart (ver happyPath.test).
 describe('asistente', () => {
-  it('primer arranque: paso 1 de 8', async () => {
-    setup(<App />, (cmd) => (cmd === 'get_onboarding_state' ? emptyState : null));
+  it('empieza en el paso 1 de 8', async () => {
+    setup(<Wizard state={emptyState} />, () => null);
     expect(await screen.findByText('Paso 1 de 8')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Cuéntanos sobre ti' })).toBeInTheDocument();
   });
 
   it('reanuda en el paso guardado', async () => {
-    setup(<App />, (cmd) => (cmd === 'get_onboarding_state' ? { ...emptyState, step: 3 } : cmd === 'preview_meal_plan' ? mealPlan : null));
+    setup(<Wizard state={{ ...emptyState, step: 3 }} />, (cmd) => (cmd === 'preview_meal_plan' ? mealPlan : null));
     expect(await screen.findByText('Paso 4 de 8')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '¿Cuántas comidas haces al día?' })).toBeInTheDocument();
   });
 
   it('rechaza menores de edad sin llamar al backend', async () => {
-    const { calls } = setup(<App />, (cmd) => (cmd === 'get_onboarding_state' ? emptyState : null));
+    const { calls } = setup(<Wizard state={emptyState} />, () => null);
     const user = userEvent.setup();
     await user.type(await screen.findByLabelText('Nombre o apodo'), 'Tito');
     await user.type(screen.getByLabelText('Edad'), '16');
@@ -37,7 +40,7 @@ describe('asistente', () => {
   });
 
   it('guarda el perfil convertido a kg si se usa lb', async () => {
-    const { calls } = setup(<App />, (cmd, a) => (cmd === 'get_onboarding_state' ? emptyState : cmd === 'save_profile' ? a.profile : cmd === 'set_onboarding_step' ? a.step : null));
+    const { calls } = setup(<Wizard state={emptyState} />, (cmd, a) => (cmd === 'save_profile' ? a.profile : cmd === 'set_onboarding_step' ? a.step : null));
     const user = userEvent.setup();
     await user.click(await screen.findByRole('radio', { name: 'lb' }));
     await user.type(screen.getByLabelText('Nombre o apodo'), 'Tito');
@@ -60,8 +63,7 @@ describe('asistente', () => {
       return null;
     });
     const user = userEvent.setup();
-    // Con el onboarding completo la app abre en «Platos» (Fase 4).
-    await user.click(await screen.findByRole('button', { name: 'Perfil' }));
+    act(() => useNav.setState({ view: 'onboarding' }));
     await user.click(await screen.findByRole('button', { name: 'Editar Comidas (2)' }));
     expect(await screen.findByRole('heading', { name: '¿Cuántas comidas haces al día?' })).toBeInTheDocument();
     const time = screen.getByLabelText('Hora de Cena');

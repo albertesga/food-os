@@ -66,7 +66,7 @@ function fakeEval(d: MealDraft): MealEvaluation {
 
 function savedFrom(d: MealDraft, id: number, name: string, versionNo = 1): MealDetail {
   return {
-    id, name, notes: null, instructions: null, duplicatedFromMealId: null, createdAt: '', updatedAt: '', favorite: false, tags: [], image: null,
+    id, name, notes: null, instructions: null, duplicatedFromMealId: null, recipeId: null, createdAt: '', updatedAt: '', favorite: false, tags: [], image: null,
     version: { id: versionNo, versionNo, createdAt: '', draft: d, snapshot: fakeEval(d), groups: [] },
     versions: [{ id: versionNo, versionNo, createdAt: '', energyKcalPerServing: 4321 }],
   };

@@ -33,9 +33,11 @@ pub struct NutritionSummary {
     pub fiber_g: Option<f64>,
 }
 
+/// Ingrediente para la ilustración del plato (nombre, rol y peso).
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct RoleGrams {
+pub struct PlateBit {
+    pub name: String,
     pub role: CulinaryRole,
     pub grams: f64,
 }
@@ -51,8 +53,8 @@ pub struct RecipeSummary {
     pub difficulty: Difficulty,
     pub tags: Vec<String>,
     pub ingredient_names: Vec<String>,
-    /// Gramos por rol (de la receta), para la ilustración.
-    pub roles: Vec<RoleGrams>,
+    /// Ingredientes de la receta, para la ilustración cuando no hay foto.
+    pub plate: Vec<PlateBit>,
     pub fit: RecipeFit,
     /// `None` si falta importar algún registro citado.
     pub per_serving: Option<NutritionSummary>,
@@ -502,25 +504,22 @@ fn with_records(
 // ── Consultas ────────────────────────────────────────────────────────────────
 
 fn summary(
-    conn: &Connection,
     c: &Catalog,
     r: &Recipe,
     res: &Resolved,
     nutrition: Option<NutritionSummary>,
     focus_uses: Vec<String>,
 ) -> AppResult<RecipeSummary> {
-    let mut roles: Vec<RoleGrams> = Vec::new();
-    for it in &r.ingredients {
-        let role = c.def(&it.key).role;
-        match roles.iter_mut().find(|g| g.role == role) {
-            Some(g) => g.grams += it.grams,
-            None => roles.push(RoleGrams {
-                role,
-                grams: it.grams,
-            }),
-        }
-    }
-    let _ = conn;
+    let plate = r
+        .ingredients
+        .iter()
+        .zip(&res.names)
+        .map(|(it, name)| PlateBit {
+            name: name.clone(),
+            role: c.def(&it.key).role,
+            grams: it.grams,
+        })
+        .collect();
     Ok(RecipeSummary {
         id: r.id.clone(),
         name: r.name.clone(),
@@ -530,7 +529,7 @@ fn summary(
         difficulty: r.difficulty,
         tags: r.tags.clone(),
         ingredient_names: res.names.clone(),
-        roles,
+        plate,
         fit: fit_of(c, r, res),
         per_serving: nutrition,
         missing_sources: missing_sources(c, r, res),
@@ -565,7 +564,7 @@ pub fn list(conn: &Connection) -> AppResult<Vec<RecipeSummary>> {
             }
         };
         let uses = advisor::advise(&advisor_items(c, r, &res), &focus, 50.0).uses;
-        out.push(summary(conn, c, r, &res, n, uses)?);
+        out.push(summary(c, r, &res, n, uses)?);
     }
     Ok(out)
 }

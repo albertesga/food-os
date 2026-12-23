@@ -2,7 +2,7 @@
 
 App de escritorio (Tauri 2) de fitness y nutrición: registro de comidas y entrenamientos, programación de entrenamiento, evaluaciones físicas y analítica de progreso. Datos locales, offline-first.
 
-> Estado: Fase 1 (onboarding, docs/product/phase-1-onboarding.md) y Fase 2 (base de composición de alimentos, docs/product/phase-2-food-database.md), Fase 3 (motor de cálculo nutricional, docs/product/phase-3-nutrition-engine.md), Fase 4 (constructor de platos, docs/product/phase-4-meal-builder.md), Fase 5 (preferencias alimentarias, docs/product/phase-5-food-preferences.md) y Fase 6 (generador de comidas por optimización, docs/product/phase-6-meal-generator.md; solver en ADR 0003) Fase 7 (planificador diario y semanal, docs/product/phase-7-meal-planner.md) Fase 8 (lista de la compra y meal prep, docs/product/phase-8-shopping-meal-prep.md) Fase 9 (panel y seguimiento nutricional, docs/product/phase-9-nutrition-dashboard.md) y Fase 10 (informes, exportación e integraciones, docs/product/phase-10-reports-interop.md; ADR 0004) implementadas. Implementa solo la fase que se pida; **no empieces la siguiente automáticamente**.
+> Estado: Fase 1 (onboarding, docs/product/phase-1-onboarding.md) y Fase 2 (base de composición de alimentos, docs/product/phase-2-food-database.md), Fase 3 (motor de cálculo nutricional, docs/product/phase-3-nutrition-engine.md), Fase 4 (constructor de platos, docs/product/phase-4-meal-builder.md), Fase 5 (preferencias alimentarias, docs/product/phase-5-food-preferences.md) y Fase 6 (generador de comidas por optimización, docs/product/phase-6-meal-generator.md; solver en ADR 0003) Fase 7 (planificador diario y semanal, docs/product/phase-7-meal-planner.md) Fase 8 (lista de la compra y meal prep, docs/product/phase-8-shopping-meal-prep.md) Fase 9 (panel y seguimiento nutricional, docs/product/phase-9-nutrition-dashboard.md) y Fase 10 (informes, exportación e integraciones, docs/product/phase-10-reports-interop.md; ADR 0004) implementadas. Rediseño simplificado (dic 2026): cinco destinos (Hoy, Recetas, Semana, Compra, Progreso) y «Más» con las herramientas avanzadas; recorrido en README, vídeos locales en ADR 0005. Implementa solo la fase que se pida; **no empieces la siguiente automáticamente**.
 
 ## Visión de producto
 
@@ -19,6 +19,7 @@ Principios permanentes (Tito, 2026-12-10):
 
 - Mantener separadas dos visualizaciones: **distribución de macros** (% de energía de HC, proteína y grasa, con gramos y kcal) y **composición del plato** por rol culinario principal (HC, proteína, verdura, fruta, grasa añadida, legumbres/mixtos). Si se muestran % de composición, indicar la medida (peso comestible, ración…); nunca presentarlos como % de superficie del plato.
 - No afirmar que exista un reparto porcentual universalmente óptimo.
+- **Recorrido principal claro** (Tito, 2026-12-23): objetivo → semana con un botón → compra → cocinar paso a paso → registrar. Lo que no sea parte de él va en «Más», no en la navegación principal. Pantallas con foto o vídeo local (licencia libre y atribución) y poco texto.
 - El desarrollo va por fases; no reconstruir el proyecto desde cero entre fases.
 
 ## Stack

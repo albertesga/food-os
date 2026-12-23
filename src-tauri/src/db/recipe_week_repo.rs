@@ -75,7 +75,7 @@ pub struct RecipeReviewItem {
     pub emoji: Option<String>,
     pub origin: Option<Origin>,
     pub allergens: Vec<Allergen>,
-    /// `true` si el origen y los alérgenos vienen de un concepto del catálogo de la app. `false`: solo
+    /// `true` si el origen y los alérgenos son los del propio ingrediente en la app. `false`: solo
     /// hay indicios del grupo (o nada) y el usuario debe rellenarlo.
     pub from_catalog: bool,
     pub recipe_count: usize,
@@ -143,6 +143,7 @@ fn candidate(c: &Catalog, r: &RecipeSummary) -> AppResult<RecipeCandidate> {
         protein_g: n.and_then(|n| n.protein_g),
         affinity_pct: r.fit.affinity_pct.unwrap_or(0.0),
         main_protein: main_protein(c, &r.id)?,
+        has_photo: r.photo.is_some(),
     })
 }
 
@@ -441,13 +442,17 @@ pub fn list_recipe_reviews(conn: &Connection) -> AppResult<Vec<RecipeReviewItem>
         if concept.as_ref().is_some_and(|f| !evaluate(f, &ctx).allowed) {
             continue;
         }
-        let group = group_name_of(conn, &food_id)?;
-        let hint = review_hint(
-            concept
-                .as_ref()
-                .and_then(|f| Some((f.name.as_str(), f.origin?, f.allergens.as_slice()))),
-            group.as_deref(),
-        );
+        let known = concept
+            .as_ref()
+            .and_then(|f| Some((f.name.as_str(), f.origin?, f.allergens.as_slice())))
+            .or_else(|| Some((d.name_es.as_str(), d.origin?, d.allergens.as_slice())));
+        // El grupo de la fuente es muy genérico (todo cereal «lleva gluten»): solo se usa cuando no
+        // hay datos del propio ingrediente.
+        let group = match known {
+            Some(_) => None,
+            None => group_name_of(conn, &food_id)?,
+        };
+        let hint = review_hint(known, group.as_deref());
         let emoji = match &concept {
             Some(f) => conn
                 .query_row("SELECT emoji FROM food WHERE id = ?1", [&f.id], |r| {
@@ -465,7 +470,7 @@ pub fn list_recipe_reviews(conn: &Connection) -> AppResult<Vec<RecipeReviewItem>
                 emoji,
                 origin: hint.origin,
                 allergens: hint.allergens,
-                from_catalog: concept.is_some_and(|f| f.origin.is_some()),
+                from_catalog: known.is_some(),
                 recipe_count: count,
             });
     }

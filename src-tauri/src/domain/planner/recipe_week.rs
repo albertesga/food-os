@@ -14,6 +14,10 @@ pub const W_AFFINITY: f64 = 0.6;
 /// Cocinar una vez y comer dos: receta principal ya usada en los `REUSE_WINDOW_DAYS` anteriores.
 pub const REUSE_BONUS: f64 = 0.45;
 pub const REUSE_WINDOW_DAYS: usize = 2;
+/// Desayunos y snacks: repetir el día siguiente no ahorra cocina, así que se alternan.
+pub const NEXT_DAY_PENALTY: f64 = 0.35;
+/// Empuje pequeño a las recetas con foto: ayudan a elegir. No es un criterio nutricional.
+pub const PHOTO_BONUS: f64 = 0.2;
 pub const SAME_PROTEIN_PENALTY: f64 = 0.2;
 pub const OVER_TIME_PENALTY: f64 = 0.8;
 /// Amplitud del desempate que cambia con la semilla («Otra propuesta»).
@@ -32,6 +36,7 @@ pub struct RecipeCandidate {
     pub affinity_pct: f64,
     /// Ingrediente proteico (o legumbre) de más peso, para no repetirlo dos días seguidos.
     pub main_protein: Option<String>,
+    pub has_photo: bool,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -114,6 +119,9 @@ pub fn base_score(c: &RecipeCandidate, targets: &NutrientValues, rules: &WeekRul
     let mut s = -W_ENERGY * gap(c.energy_kcal, servings, targets.energy_kcal)
         - W_PROTEIN * gap(c.protein_g, servings, targets.protein_g).min(1.0)
         + W_AFFINITY * c.affinity_pct / 100.0;
+    if c.has_photo {
+        s += PHOTO_BONUS;
+    }
     if rules.max_minutes.is_some_and(|m| c.minutes > m) {
         s -= OVER_TIME_PENALTY;
     }
@@ -161,8 +169,12 @@ pub fn plan_week(
                 let (mut s, servings) = base_score(c, &slot.targets, rules);
                 s += JITTER * jitter(rules.seed, &c.id);
                 let uses = used.get(c.id.as_str()).map_or(&[][..], Vec::as_slice);
-                if rules.repeat_ok && uses.iter().any(|d| *d < k && k - d <= REUSE_WINDOW_DAYS) {
+                let recent = |window: usize| uses.iter().any(|d| *d < k && k - d <= window);
+                if is_main(c.kind) && rules.repeat_ok && recent(REUSE_WINDOW_DAYS) {
                     s += REUSE_BONUS;
+                }
+                if !is_main(c.kind) && recent(1) {
+                    s -= NEXT_DAY_PENALTY;
                 }
                 if is_main(c.kind) {
                     let clash = |other: &RecipeCandidate| {
@@ -236,6 +248,7 @@ mod tests {
             protein_g: Some(30.0),
             affinity_pct: 50.0,
             main_protein: Some(protein.into()),
+            has_photo: false,
         }
     }
     fn slot(position: usize, meal_type: MealType, kcal: f64) -> WeekSlot {

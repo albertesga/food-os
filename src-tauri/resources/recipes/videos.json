@@ -1,3 +1,45 @@
 {
-  "videos": []
+  "videos": [
+    {
+      "id": "miso-soup",
+      "title": "Cómo se prepara una sopa de miso",
+      "file": "miso-soup.mp4",
+      "poster": "miso-soup.jpg",
+      "author": "Shironsilentpond",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Preparing_miso_soup_in_a_Japanese_kitchen_(July_2025).webm",
+      "recipes": [
+        "miso-soup-tofu"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "zucchini-oven",
+      "title": "Cortar y hornear calabacín",
+      "file": "zucchini-oven.mp4",
+      "poster": "zucchini-oven.jpg",
+      "author": "USDA",
+      "license": "Dominio público",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zucchini_Chips_Ages_6-18_English_Rd3_(52198008611).webm",
+      "recipes": [
+        "roasted-veg-couscous-salad",
+        "chicken-thigh-lemon-plate",
+        "zucchini-cream"
+      ]
+    },
+    {
+      "id": "white-fish-oven",
+      "title": "Pescado blanco al horno",
+      "file": "white-fish-oven.mp4",
+      "poster": "white-fish-oven.jpg",
+      "author": "USDA",
+      "license": "Dominio público",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baked_Tilapia_6-18_English_Final_(52198312039).webm",
+      "recipes": [
+        "cod-pisto",
+        "mediterranean-cod-bowl",
+        "sea-bass-plate"
+      ]
+    }
+  ]
 }

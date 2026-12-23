@@ -149,6 +149,29 @@ fn opciones_de_una_franja_encajan_y_llevan_raciones() {
     assert!(recipe_options(&c, 9, 10).is_err());
 }
 
+/// Confirma, como haría el usuario, lo que la app propone con datos del propio ingrediente.
+fn confirm_known(c: &mut Connection, items: Vec<RecipeReviewItem>) {
+    let mut groups: HashMap<(String, Vec<String>), Vec<RecipeReviewItem>> = HashMap::new();
+    for i in items.into_iter().filter(|i| i.from_catalog) {
+        let key = (
+            format!("{:?}", i.origin),
+            i.allergens.iter().map(|a| a.as_str()).collect(),
+        );
+        groups.entry(key).or_default().push(i);
+    }
+    for g in groups.into_values() {
+        review_foods(
+            c,
+            RestrictionReview {
+                origin: g[0].origin.unwrap(),
+                allergens: g[0].allergens.clone(),
+                food_ids: g.into_iter().map(|i| i.food_id).collect(),
+            },
+        )
+        .unwrap();
+    }
+}
+
 #[test]
 fn con_alergia_no_hay_semana_hasta_revisar_y_nada_prohibido_entra() {
     let mut c = ready();
@@ -164,26 +187,7 @@ fn con_alergia_no_hay_semana_hasta_revisar_y_nada_prohibido_entra() {
         .iter()
         .filter(|i| i.from_catalog)
         .all(|i| i.origin.is_some()));
-    // Confirmar solo lo que viene del catálogo de la app, en grupos de mismo origen y alérgenos.
-    let mut groups: HashMap<(String, Vec<String>), Vec<RecipeReviewItem>> = HashMap::new();
-    for i in items.into_iter().filter(|i| i.from_catalog) {
-        let key = (
-            format!("{:?}", i.origin),
-            i.allergens.iter().map(|a| a.as_str()).collect(),
-        );
-        groups.entry(key).or_default().push(i);
-    }
-    for g in groups.into_values() {
-        review_foods(
-            &mut c,
-            RestrictionReview {
-                origin: g[0].origin.unwrap(),
-                allergens: g[0].allergens.clone(),
-                food_ids: g.into_iter().map(|i| i.food_id).collect(),
-            },
-        )
-        .unwrap();
-    }
+    confirm_known(&mut c, items);
     let r = plan_recipe_week(&mut c, WED, WED, false, 1).unwrap();
     assert!(r.created > 0);
     let all = recipes_repo::list(&c).unwrap();
@@ -213,4 +217,53 @@ fn con_alergia_no_hay_semana_hasta_revisar_y_nada_prohibido_entra() {
         },
     )
     .is_err());
+}
+
+#[test]
+fn celiaquia_vegetariana_tiene_semana_sin_gluten() {
+    let mut c = ready();
+    c.execute(
+        "INSERT INTO food_allergy (allergen) VALUES ('gluten_cereals')",
+        [],
+    )
+    .unwrap();
+    c.execute(
+        "INSERT OR REPLACE INTO dietary_pattern (id, pattern) VALUES (1, 'vegetarian')",
+        [],
+    )
+    .unwrap();
+    let items = list_recipe_reviews(&c).unwrap();
+    let of = |name: &str| items.iter().find(|i| i.name == name).unwrap();
+    // Datos del ingrediente, no del grupo de la fuente («todo cereal lleva gluten»).
+    assert!(of("Arroz blanco cocido").allergens.is_empty());
+    assert_eq!(
+        of("Yogur griego natural 0 %").allergens,
+        vec![Allergen::Milk]
+    );
+    assert_eq!(
+        of("Cebada perlada cocida").allergens,
+        vec![Allergen::GlutenCereals]
+    );
+    // Lo que depende de la marca queda para que lo rellene el usuario.
+    assert!(!of("Caldo de verduras").from_catalog);
+    confirm_known(&mut c, items);
+    let r = plan_recipe_week(&mut c, WED, WED, false, 1).unwrap();
+    assert!(r.created >= 10, "{}", r.created);
+    let all = recipes_repo::list(&c).unwrap();
+    for e in entries(&c) {
+        let r = all
+            .iter()
+            .find(|r| Some(&r.id) == e.recipe_id.as_ref())
+            .unwrap();
+        assert!(r.fit.suitable && r.fit.blocks.is_empty(), "{}", r.id);
+        for n in [
+            "avena", "cebada", "espelta", "Pan ", "Pasta", "Pollo", "Salmón",
+        ] {
+            assert!(
+                !r.ingredient_names.iter().any(|i| i.contains(n)),
+                "{} lleva {n}",
+                r.id
+            );
+        }
+    }
 }

@@ -47,6 +47,9 @@ export interface ItemView {
   id: number;
   foodId: string | null;
   label: string;
+  /** Nombre corto (receta o concepto) para la lista sencilla. */
+  shortName: string | null;
+  emoji: string | null;
   group: ShoppingGroup;
   measure: Measure;
   requiredQty: number | null;

@@ -1,8 +1,18 @@
 # FOOD OS
 
-Sistema operativo de nutrición personal y constructor visual de platos. App de escritorio (Tauri 2 + React), offline-first; los datos se guardan solo en local (SQLite).
+Tu semana de comidas, sin pensarla: eliges un objetivo, un botón crea la semana con recetas y cantidades, la lista de la compra sale sola y cocinas paso a paso. App de escritorio (Tauri 2 + React), offline-first; los datos se guardan solo en local (SQLite).
 
-Estado: **Fase 1 — onboarding nutricional** implementada. Detalle: [docs/product/phase-1-onboarding.md](docs/product/phase-1-onboarding.md).
+## Recorrido principal
+
+1. **Inicio rápido**: cuatro pantallas (objetivo, sobre ti, qué no comes, cómo cocinas).
+2. **Semana**: «Crear mi semana» rellena los huecos con recetas aptas y raciones ajustadas a tu objetivo. Cambia, quita o pide otra propuesta.
+3. **Compra**: la lista de la semana por pasillos, para ir marcando.
+4. **Cocinar**: foto o vídeo, ingredientes ya escalados, un paso cada vez, temporizador y «Me lo he comido».
+5. **Hoy** y **Progreso**: qué toca ahora y cómo va la semana.
+
+Las herramientas avanzadas (constructor de platos, generador, planificador, despensa y precios, cocina por lotes, base de alimentos, informes, copias de seguridad) están en **Más**.
+
+Estado: fases 1 a 10 implementadas (detalle en [docs/product/](docs/product/)). Todo funciona sin conexión: fotos y vídeos van dentro de la app, con su autor y licencia en `public/recipe-photos/ATTRIBUTION.md` y `public/recipe-videos/ATTRIBUTION.md`.
 
 ## Instalar en macOS (sin programar)
 
@@ -40,7 +50,7 @@ bash scripts/check.sh   # openspec validate, cargo fmt/clippy/test, eslint, tsc,
 ## Estructura
 
 ```
-src/                      React: features/onboarding (pasos), components/ui (estilo shadcn/ui), lib (IPC tipado, etiquetas)
+src/                      React: features/{start,home,recipes,week,cook,shopping,progress} (recorrido), more y herramientas; components/ui; lib (IPC tipado)
 src-tauri/src/domain/     Reglas y cálculos puros (perfil, nutrición, comidas, alimentos, cocina)
 src-tauri/src/db/         rusqlite + migraciones (src-tauri/migrations/*.sql)
 src-tauri/src/commands/   Comandos IPC finos (handlers testeables sin Tauri)

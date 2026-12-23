@@ -26,7 +26,7 @@ const settings: PlannerSettings = {
 function entry(id: number, date: string, slot: number, name: string, status: EntryView['status'], kcal: number): EntryView {
   return {
     id, date, slotPosition: slot, sortOrder: 0, slotName: slot === 0 ? 'Desayuno' : 'Comida', timeHhmm: slot === 0 ? '08:00' : '14:00',
-    mealId: id, mealName: name, mealVersionId: id * 10, versionNo: 1, latestVersionNo: status === 'planned' ? 2 : 1, servings: 1, status,
+    mealId: id, recipeId: null, mealName: name, mealVersionId: id * 10, versionNo: 1, latestVersionNo: status === 'planned' ? 2 : 1, servings: 1, status,
     origin: 'manual', logId: status === 'completed' ? 99 : null, values: { metrics: metrics(kcal, 30), composition: [{ role: 'protein', grams: 150 }] }, blockedFoods: [],
   };
 }
@@ -65,7 +65,7 @@ function weekPlan(): PlanView {
 }
 
 const meals: MealSummary[] = [
-  { id: 7, name: 'Ensalada sintética', format: 'salad', servings: 1, versionNo: 1, ingredientCount: 3, energyKcalPerServing: 520, proteinGPerServing: 35, favorite: true, tags: [], hasImage: false, updatedAt: '2026-12-10' },
+  { id: 7, recipeId: null, name: 'Ensalada sintética', format: 'salad', servings: 1, versionNo: 1, ingredientCount: 3, energyKcalPerServing: 520, proteinGPerServing: 35, favorite: true, tags: [], hasImage: false, updatedAt: '2026-12-10' },
 ];
 
 const summary: WeekSummary = {

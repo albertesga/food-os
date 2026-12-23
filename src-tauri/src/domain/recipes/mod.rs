@@ -14,6 +14,7 @@ use std::sync::OnceLock;
 use crate::domain::builder::{BuilderIngredient, MealDraft, PlateFormat};
 use crate::domain::engine::quantity::QuantityInput;
 use crate::domain::engine::CulinaryRole;
+use crate::domain::foods::{Allergen, Origin};
 use crate::error::{AppError, AppResult};
 
 const INGREDIENTS_JSON: &str = include_str!("../../../resources/recipes/ingredients.json");
@@ -34,6 +35,13 @@ pub struct RecipeIngredientDef {
     pub concept_id: Option<String>,
     pub role: CulinaryRole,
     pub name_es: String,
+    /// Origen y alérgenos por la naturaleza del alimento (Reglamento (UE) 1169/2011, anexo II),
+    /// para los que no tienen concepto en el catálogo. Sin dato en los elaborados cuya composición
+    /// depende de la marca. Es una propuesta para la revisión del usuario, nunca la sustituye.
+    #[serde(default)]
+    pub origin: Option<Origin>,
+    #[serde(default)]
+    pub allergens: Vec<Allergen>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -78,7 +86,7 @@ pub struct Recipe {
     pub steps: Vec<String>,
 }
 
-/// Foto con licencia libre (Wikimedia Commons) y su atribución. Sin foto → ilustración.
+/// Foto con licencia libre (Wikimedia Commons o Flickr) y su atribución. Sin foto → ilustración.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RecipePhoto {
@@ -162,6 +170,11 @@ impl Catalog {
 }
 
 pub const MIN_RECIPES: usize = 120;
+/// Sitios de los que proceden las fotos: página con autor y licencia.
+const PHOTO_SITES: [&str; 2] = [
+    "https://commons.wikimedia.org/",
+    "https://www.flickr.com/photos/",
+];
 pub const MAX_GRAMS: f64 = 1000.0;
 
 fn is_slug(s: &str) -> bool {
@@ -209,7 +222,7 @@ pub fn validate(c: &Catalog) -> AppResult<()> {
         }
         let file_ok = p.file.strip_suffix(".jpg").is_some_and(is_slug);
         if !file_ok
-            || !p.source_url.starts_with("https://commons.wikimedia.org/")
+            || !PHOTO_SITES.iter().any(|s| p.source_url.starts_with(s))
             || p.license_url.as_deref().is_some_and(|u| !is_web_url(u))
         {
             return err(format!("foto de {id} con fichero o URL no válidos"));
@@ -346,6 +359,32 @@ mod tests {
         }
         let kinds: HashSet<_> = c.recipes.iter().map(|r| r.kind).collect();
         assert_eq!(kinds.len(), 7);
+    }
+
+    /// Los elaborados cuya composición depende de la marca se dejan sin datos a propósito: los
+    /// rellena el usuario. El resto lleva concepto del catálogo o datos propios, nunca ambos.
+    #[test]
+    fn alergenos_propios_solo_donde_no_hay_concepto() {
+        let c = catalog().unwrap();
+        let mut unknown: Vec<&str> = vec![];
+        for d in c.ingredients.values() {
+            assert!(
+                d.origin.is_none() || d.concept_id.is_none(),
+                "{} con datos duplicados",
+                d.key
+            );
+            assert!(d.origin.is_some() || d.allergens.is_empty(), "{}", d.key);
+            if d.origin.is_none() && d.concept_id.is_none() {
+                unknown.push(&d.key);
+            }
+        }
+        assert!(unknown.len() <= 17, "{unknown:?}");
+        assert_eq!(
+            c.def("barley-cooked").allergens,
+            vec![Allergen::GlutenCereals]
+        );
+        assert!(c.def("rice-noodles-cooked").allergens.is_empty());
+        assert_eq!(c.def("feta").allergens, vec![Allergen::Milk]);
     }
 
     #[test]
