@@ -13,6 +13,7 @@ use super::recipes_repo::{self, RecipeSummary, SaveRecipeInput};
 use super::repo;
 use crate::domain::cooking::PrepTime;
 use crate::domain::engine::CulinaryRole;
+use crate::domain::foods::BlockKind;
 use crate::domain::foods::{Allergen, Origin};
 use crate::domain::meals::MealType;
 use crate::domain::planner::recipe_week::{
@@ -20,7 +21,7 @@ use crate::domain::planner::recipe_week::{
 };
 use crate::domain::planner::{check_servings, dates, EntryOrigin};
 use crate::domain::preferences::hints::review_hint;
-use crate::domain::preferences::{evaluate, needs_verified_data, DataStatus};
+use crate::domain::preferences::{evaluate, needs_verified_data, DataStatus, FoodFacts};
 use crate::domain::recipes::{catalog, Catalog};
 use crate::error::{AppError, AppResult};
 
@@ -268,6 +269,7 @@ pub fn plan_recipe_week(
         if !meals.contains_key(p.recipe_id.as_str()) {
             let meal_id = ensure_meal(conn, &p.recipe_id)?;
             let (version_id, _) = planner_repo::latest_version(conn, meal_id)?;
+            planner_repo::ensure_version_allowed_id(conn, version_id)?;
             meals.insert(&p.recipe_id, (meal_id, version_id));
         }
     }
@@ -363,6 +365,12 @@ pub fn plan_recipe(conn: &mut Connection, input: PlanRecipeInput) -> AppResult<i
     let slot = planner_repo::slot_def(&defs, input.slot_position)?.clone();
     if let Some(id) = input.replace_entry_id {
         let e = planner_repo::entry_ref(conn, id)?;
+        if e.date != input.date || e.slot_position != input.slot_position {
+            return Err(AppError::validation(
+                "replaceEntryId",
+                "La comida que quieres cambiar no está en ese día y esa franja.",
+            ));
+        }
         if e.log_id.is_some() {
             return Err(AppError::validation(
                 "replaceEntryId",
@@ -389,6 +397,7 @@ pub fn plan_recipe(conn: &mut Connection, input: PlanRecipeInput) -> AppResult<i
     };
     let meal_id = ensure_meal(conn, &input.recipe_id)?;
     let (version_id, _) = planner_repo::latest_version(conn, meal_id)?;
+    planner_repo::ensure_version_allowed_id(conn, version_id)?;
     let at = repo::now(conn)?;
     let tx = conn.transaction()?;
     if let Some(id) = input.replace_entry_id {
@@ -438,8 +447,14 @@ pub fn list_recipe_reviews(conn: &Connection) -> AppResult<Vec<RecipeReviewItem>
             Some(id) => Some(food_facts(conn, id)?),
             None => None,
         };
-        // El concepto ya está bloqueado por una alergia, el patrón o una exclusión: no se usará.
-        if concept.as_ref().is_some_and(|f| !evaluate(f, &ctx).allowed) {
+        // Ya está bloqueado por una alergia, el patrón o una exclusión: revisarlo no cambia nada.
+        let blocked = |f: &FoodFacts| {
+            evaluate(f, &ctx)
+                .blocks
+                .iter()
+                .any(|b| b.kind != BlockKind::UnverifiedData)
+        };
+        if blocked(&facts) || concept.as_ref().is_some_and(blocked) {
             continue;
         }
         let known = concept
@@ -470,7 +485,7 @@ pub fn list_recipe_reviews(conn: &Connection) -> AppResult<Vec<RecipeReviewItem>
                 emoji,
                 origin: hint.origin,
                 allergens: hint.allergens,
-                from_catalog: known.is_some(),
+                from_catalog: known.is_some() && !d.brand_dependent,
                 recipe_count: count,
             });
     }

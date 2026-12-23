@@ -155,7 +155,7 @@ describe('hoy y semana', () => {
     expect(await screen.findByRole('heading', { name: '¿Qué comemos esta semana?' })).toBeInTheDocument();
     await user.click(await screen.findByRole('button', { name: 'Crear mi semana' }));
     expect(await screen.findByRole('heading', { name: 'Tu semana' })).toBeInTheDocument();
-    expect(calls.find((c) => c.cmd === 'plan_recipe_week')!.args).toMatchObject({ date: MONDAY, today: TODAY, replace: false });
+    expect(calls.find((c) => c.cmd === 'plan_recipe_week')!.args).toMatchObject({ date: MONDAY, replace: false });
   });
 
   it('si no cabe ninguna receta lo dice, sin fingir que ha funcionado', async () => {

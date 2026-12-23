@@ -7,6 +7,7 @@
 //! traducción desactualizada y se muestra el original. Nunca toca valores ni cantidades.
 //! La búsqueda indexa el nombre en español y conserva el original como alias.
 use rusqlite::{params, Connection};
+use std::collections::HashMap;
 
 use crate::error::AppResult;
 
@@ -76,6 +77,10 @@ fn apply_inner(conn: &Connection, scope: &str) -> AppResult<usize> {
         "SELECT id FROM food WHERE source_id = ?1 AND source_food_id = ?2 AND name_es = ?3
            AND display_name_es IS NOT ?4 AND kind <> 'concept'{scope}"
     ))?;
+    let rows: HashMap<String, i64> = conn
+        .prepare("SELECT food_id, rowid FROM food_fts")?
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<Result<_, _>>()?;
     let mut set = conn.prepare("UPDATE food SET display_name_es = ?2 WHERE id = ?1")?;
     let mut n = 0;
     for (source, fdc, original, es) in curated_names() {
@@ -84,7 +89,9 @@ fn apply_inner(conn: &Connection, scope: &str) -> AppResult<usize> {
             .collect::<Result<_, _>>()?;
         for id in ids {
             set.execute(params![id, es])?;
-            super::catalog_links::refresh_search_aliases(conn, &id)?;
+            if let Some(row) = rows.get(&id) {
+                super::catalog_links::refresh_search_row(conn, &id, *row)?;
+            }
             n += 1;
         }
     }

@@ -2,6 +2,7 @@
 use tauri::State;
 
 use super::{lock, AppState};
+use crate::db::preferences_repo;
 use crate::db::recipe_week_repo::{
     self, PlanRecipeInput, RecipeOption, RecipeReviewItem, RecipeWeekResult,
 };
@@ -14,17 +15,13 @@ const MAX_OPTIONS: usize = 24;
 pub async fn plan_recipe_week(
     state: State<'_, AppState>,
     date: String,
-    today: String,
     replace: bool,
     seed: u32,
 ) -> AppResult<RecipeWeekResult> {
-    recipe_week_repo::plan_recipe_week(
-        &mut lock(&state)?.db,
-        &date,
-        &today,
-        replace,
-        u64::from(seed),
-    )
+    let db = &mut lock(&state)?.db;
+    // «Hoy» lo decide el backend: limita qué entradas se pueden sustituir.
+    let today = preferences_repo::today(db)?;
+    recipe_week_repo::plan_recipe_week(db, &date, &today, replace, u64::from(seed))
 }
 
 #[tauri::command]

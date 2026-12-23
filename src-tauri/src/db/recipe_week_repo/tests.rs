@@ -240,12 +240,11 @@ fn celiaquia_vegetariana_tiene_semana_sin_gluten() {
         of("Yogur griego natural 0 %").allergens,
         vec![Allergen::Milk]
     );
-    assert_eq!(
-        of("Cebada perlada cocida").allergens,
-        vec![Allergen::GlutenCereals]
-    );
-    // Lo que depende de la marca queda para que lo rellene el usuario.
+    // Lo que lleva gluten por naturaleza queda bloqueado: no se pide revisarlo.
+    assert!(!items.iter().any(|i| i.name == "Cebada perlada cocida"));
+    // Lo que depende de la marca queda para que lo compruebe el usuario.
     assert!(!of("Caldo de verduras").from_catalog);
+    assert!(!of("Hummus").from_catalog);
     confirm_known(&mut c, items);
     let r = plan_recipe_week(&mut c, WED, WED, false, 1).unwrap();
     assert!(r.created >= 10, "{}", r.created);
@@ -266,4 +265,77 @@ fn celiaquia_vegetariana_tiene_semana_sin_gluten() {
             );
         }
     }
+}
+
+#[test]
+fn alergia_a_un_alimento_alcanza_a_lo_que_lo_lleva() {
+    let mut c = ready();
+    c.execute("INSERT INTO food_allergy (food_id) VALUES ('tomato')", [])
+        .unwrap();
+    // También con una alergia a un alimento concreto hay que revisar antes de planificar.
+    assert!(plan_recipe_week(&mut c, WED, WED, false, 1).is_err());
+    let items = list_recipe_reviews(&c).unwrap();
+    for n in [
+        "Tomate",
+        "Tomate triturado",
+        "Salsa de tomate picante (salsa)",
+    ] {
+        assert!(!items.iter().any(|i| i.name == n), "{n}");
+    }
+    // Aunque el usuario confirme todo lo que se le muestra, lo que lleva tomate no entra.
+    let ids: Vec<String> = items.iter().map(|i| i.food_id.clone()).collect();
+    for chunk in ids.chunks(50) {
+        review_foods(
+            &mut c,
+            RestrictionReview {
+                food_ids: chunk.to_vec(),
+                origin: Origin::Plant,
+                allergens: vec![],
+            },
+        )
+        .unwrap();
+    }
+    assert!(
+        plan_recipe_week(&mut c, WED, WED, false, 1)
+            .unwrap()
+            .created
+            > 0
+    );
+    let catalog = catalog().unwrap();
+    let lleva_tomate = |id: &str| {
+        catalog.recipe(id).unwrap().ingredients.iter().any(|i| {
+            let d = catalog.def(&i.key);
+            d.concept_id.as_deref() == Some("tomato")
+                || d.related_concept_ids.iter().any(|r| r == "tomato")
+        })
+    };
+    for e in entries(&c) {
+        let id = e.recipe_id.unwrap();
+        assert!(!lleva_tomate(&id), "{id}");
+    }
+    assert!(lleva_tomate("cod-pisto"));
+    assert!(!recipe_options(&c, 1, 200)
+        .unwrap()
+        .iter()
+        .any(|o| lleva_tomate(&o.recipe.id)));
+}
+
+#[test]
+fn cambiar_exige_que_la_comida_este_en_esa_franja() {
+    let mut c = ready();
+    plan_recipe_week(&mut c, WED, WED, false, 1).unwrap();
+    let before = entries(&c);
+    let e = plan_recipe(
+        &mut c,
+        PlanRecipeInput {
+            date: WED.into(),
+            slot_position: 1,
+            recipe_id: "lentil-stew".into(),
+            servings: None,
+            replace_entry_id: Some(before.last().unwrap().id),
+        },
+    )
+    .unwrap_err();
+    assert!(e.to_string().contains("no está en ese día"), "{e}");
+    assert_eq!(entries(&c).len(), before.len());
 }

@@ -90,7 +90,7 @@ export function ReviewPanel({ onDone }: { onDone: () => void }) {
     <>
       <header className="space-y-3 border-b border-line p-6 pb-4">
         <h2 className="text-2xl font-bold">Confirma los ingredientes</h2>
-        <p className="text-sm text-muted">Con tus restricciones, FOOD OS solo usa ingredientes que hayas revisado. Comprueba esta lista y corrige lo que no cuadre; se guarda y no tendrás que repetirlo.</p>
+        <p className="text-sm text-muted">Con tus restricciones, FOOD OS solo usa ingredientes que hayas revisado. Comprueba esta lista, corrige lo que no cuadre y quita la marca de lo que no puedas tomar. Se guarda y no tendrás que repetirlo.</p>
         <Notice tone="warn">Son datos orientativos por ingrediente genérico. El envase del producto que compres manda siempre, también por trazas.</Notice>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-6 py-3">
@@ -107,9 +107,9 @@ export function ReviewPanel({ onDone }: { onDone: () => void }) {
           </section>
         )}
         {unsure.length > 0 && (
-          <section aria-label="Sin datos" className="mt-5">
-            <h3 className="font-semibold">Necesitan que los rellenes tú ({unsure.length})</h3>
-            <p className="text-sm text-muted">Su composición depende de la marca: mira el envase. Si los dejas sin marcar, las recetas que los llevan no se propondrán.</p>
+          <section aria-label="Dependen de la marca" className="mt-5">
+            <h3 className="font-semibold">Dependen de la marca ({unsure.length})</h3>
+            <p className="text-sm text-muted">Mira el envase del que compres antes de marcarlos. Si los dejas sin marcar, las recetas que los llevan no se propondrán.</p>
             {list(unsure)}
           </section>
         )}

@@ -1,4 +1,10 @@
-## ADDED Requirements
+# cooking-mode Specification
+
+## Purpose
+
+Define el modo cocina: ingredientes a la vista, un paso cada vez, temporizador y registro de la comida al terminar.
+
+## Requirements
 
 ### Requirement: Cocinar paso a paso
 El modo cocina SHALL mostrar a pantalla completa los ingredientes con sus cantidades en g para las raciones planificadas y los pasos de uno en uno, con la foto o el vídeo de la receta si existe. SHALL poder usarse con el teclado (flechas y Escape).

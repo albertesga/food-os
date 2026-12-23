@@ -20,9 +20,8 @@ export function useCreateWeek() {
   const refresh = useRefreshPlan();
   return useMutation({
     mutationFn: async (weeks?: string[]) => {
-      const today = todayIso();
       let created = 0;
-      for (const date of weeks ?? weeksToPlan(today)) created += (await recipeApi.planWeek(date, today, false, newSeed())).created;
+      for (const date of weeks ?? weeksToPlan(todayIso())) created += (await recipeApi.planWeek(date, false, newSeed())).created;
       return created;
     },
     onSuccess: refresh,

@@ -24,6 +24,7 @@
 
 ## 4. Cierre
 
-- [ ] 4.1 Prueba en ventana real del recorrido completo
-- [ ] 4.2 README y CLAUDE.md al día
-- [ ] 4.3 Verificar con `scripts/check.sh` en verde
+- [x] 4.0 Revisión de seguridad: alergia a un alimento concreto alcanza a lo que lo lleva, elaborados sin preseleccionar, «hoy» lo decide el backend
+- [x] 4.1 Prueba en ventana real del recorrido completo
+- [x] 4.2 README y CLAUDE.md al día
+- [x] 4.3 Verificar con `scripts/check.sh` en verde

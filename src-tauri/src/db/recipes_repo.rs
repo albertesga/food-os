@@ -165,35 +165,29 @@ fn facts(
     food_id: Option<&str>,
 ) -> AppResult<FoodFacts> {
     if let Some(id) = food_id {
+        // `food_facts` ya une lo que el recetario sabe del registro (alérgenos, origen, parentesco).
         let mut f = food_facts(conn, id)?;
         if f.concept_id.is_none() {
-            if let Some(c) = &d.concept_id {
-                f.concept_id = Some(c.clone());
-                // Hereda alérgenos y origen del concepto citado por la receta.
-                let cf = food_facts(conn, c)?;
-                f.allergens.extend(cf.allergens);
-                f.allergens.sort_by_key(|a| a.as_str());
-                f.allergens.dedup();
-                if f.origin.is_none() {
-                    f.origin = cf.origin;
-                }
-            }
+            f.concept_id.clone_from(&d.concept_id);
         }
         return Ok(f);
     }
     if let Some(c) = &d.concept_id {
-        return food_facts(conn, c);
+        let mut f = food_facts(conn, c)?;
+        f.related.extend(d.related_concept_ids.iter().cloned());
+        return Ok(f);
     }
     Ok(FoodFacts {
         id: format!("recipe-ingredient:{}", d.key),
         name: d.name_es.clone(),
         concept_id: None,
+        related: d.related_concept_ids.clone(),
         category: None,
         food_group_id: None,
         brand: None,
         preparation_state: "unspecified".into(),
-        allergens: Vec::new(),
-        origin: None,
+        allergens: d.allergens.clone(),
+        origin: d.origin,
         data_status: DataStatus::Unverified,
     })
 }

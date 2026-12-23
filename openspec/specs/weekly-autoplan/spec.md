@@ -1,4 +1,10 @@
-## ADDED Requirements
+# weekly-autoplan Specification
+
+## Purpose
+
+Define cómo se rellena la semana con recetas aptas y raciones ajustadas al objetivo, cómo se cambian y qué hay que confirmar antes cuando hay restricciones.
+
+## Requirements
 
 ### Requirement: Semana de recetas con un botón
 FOOD OS SHALL rellenar las franjas vacías de la semana, desde hoy si es la semana en curso, con recetas aptas acordes al tipo de franja y con raciones entre 0,5 y 2 que acerquen la energía (kcal) al objetivo de la franja. MUST NOT proponer una receta con un ingrediente bloqueado ni pendiente de revisión, ni cambiar entradas existentes.
@@ -30,7 +36,7 @@ El usuario SHALL poder poner una receta en una franja concreta o sustituir la co
 - **THEN** la franja tiene solo la nueva receta
 
 ### Requirement: Revisión de ingredientes con restricciones
-Con alergias, patrón de alimentación u otra restricción que exija datos verificados, el sistema SHALL listar los ingredientes de recetas sin revisar con el origen y los alérgenos propuestos por el catálogo, para que el usuario los confirme en bloque. La propuesta SHALL basarse en datos del propio ingrediente; MUST NOT usar los de su grupo de alimentos si se conocen los suyos. Un ingrediente sin propuesta del catálogo MUST NOT aparecer preseleccionado.
+Con alergias, patrón de alimentación u otra restricción que exija datos verificados, el sistema SHALL listar los ingredientes de recetas sin revisar con el origen y los alérgenos propuestos por el catálogo, para que el usuario los confirme en bloque. La propuesta SHALL basarse en datos del propio ingrediente; MUST NOT usar los de su grupo de alimentos si se conocen los suyos. Un ingrediente sin propuesta del catálogo, o cuya composición depende de la marca, MUST NOT aparecer preseleccionado.
 
 #### Scenario: Persona vegetariana
 - **GIVEN** patrón vegetariano y ningún ingrediente revisado

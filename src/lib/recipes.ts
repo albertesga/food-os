@@ -145,7 +145,7 @@ export interface RecipeReviewItem {
   emoji: string | null;
   origin: Origin | null;
   allergens: Allergen[];
-  /** `false`: la app no tiene datos propios y el usuario debe rellenarlos. */
+  /** `false`: depende de la marca o la app no tiene datos propios; el usuario debe comprobarlo. */
   fromCatalog: boolean;
   recipeCount: number;
 }
@@ -160,8 +160,8 @@ export const recipeApi = {
   saveAsMeal: (input: SaveRecipeInput) => invoke<MealDetail>('save_recipe_as_meal', { input }),
   listFocus: () => invoke<FocusIngredient[]>('list_focus_ingredients'),
   setFocus: (conceptIds: string[]) => invoke<FocusIngredient[]>('set_focus_ingredients', { conceptIds }),
-  planWeek: (date: string, today: string, replace: boolean, seed: number) =>
-    invoke<RecipeWeekResult>('plan_recipe_week', { date, today, replace, seed }),
+  planWeek: (date: string, replace: boolean, seed: number) =>
+    invoke<RecipeWeekResult>('plan_recipe_week', { date, replace, seed }),
   options: (slotPosition: number) => invoke<RecipeOption[]>('list_recipe_options', { slotPosition }),
   plan: (input: PlanRecipeInput) => invoke<number>('plan_recipe', { input }),
   reviews: () => invoke<RecipeReviewItem[]>('list_recipe_reviews'),

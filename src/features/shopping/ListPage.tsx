@@ -119,7 +119,7 @@ export function ListPage() {
             <Input aria-label="Añadir algo más" placeholder="Añadir algo más (café, servilletas…)" value={extra} maxLength={120} onChange={(e) => setExtra(e.target.value)} />
             <Button type="submit" variant="outline" className="h-11" disabled={!extra.trim() || act.isPending}><Plus /> Añadir</Button>
           </form>
-          <p className="mt-4 text-xs text-muted">Cantidades calculadas para tus raciones planificadas. Pasa el cursor por un producto para ver el alimento exacto.</p>
+          <p className="mt-4 text-xs text-muted">Cantidades calculadas para tus raciones planificadas. Lo que pone «cocido» es el peso ya cocinado: el arroz, la pasta y las legumbres en seco pesan bastante menos. Pasa el cursor por un producto para ver el alimento exacto.</p>
         </>
       )}
     </div>

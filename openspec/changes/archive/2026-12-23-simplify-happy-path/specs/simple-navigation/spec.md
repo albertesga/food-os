@@ -1,3 +1,7 @@
+## Purpose
+
+Define la navegación principal, reducida a los destinos del recorrido diario, y dónde quedan las herramientas avanzadas.
+
 ## ADDED Requirements
 
 ### Requirement: Cinco destinos

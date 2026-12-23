@@ -190,6 +190,11 @@ impl Allowance {
     }
 }
 
+/// Comprueba la versión que se va a planificar, no la receta de la que salió.
+pub(crate) fn ensure_version_allowed_id(conn: &Connection, version_id: i64) -> AppResult<()> {
+    ensure_version_allowed(conn, FactsCache::default().get(conn, version_id)?)
+}
+
 fn ensure_version_allowed(conn: &Connection, facts: &VersionFacts) -> AppResult<()> {
     let ids: Vec<&str> = facts
         .ingredients

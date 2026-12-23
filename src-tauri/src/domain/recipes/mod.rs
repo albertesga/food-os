@@ -42,6 +42,15 @@ pub struct RecipeIngredientDef {
     pub origin: Option<Origin>,
     #[serde(default)]
     pub allergens: Vec<Allergen>,
+    /// Otros conceptos del catálogo que lleva, de los que procede o que son la misma especie
+    /// (pimentón → pimiento, caldo → cebolla). Solo sirven para alergias, intolerancias y
+    /// exclusiones médicas o religiosas a un alimento concreto: añaden bloqueos, nunca los quitan.
+    #[serde(default)]
+    pub related_concept_ids: Vec<String>,
+    /// Elaborado cuya composición cambia con la marca (pan, hummus): en la revisión no sale
+    /// marcado aunque el catálogo tenga una propuesta.
+    #[serde(default)]
+    pub brand_dependent: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -286,6 +295,26 @@ pub fn catalog() -> AppResult<&'static Catalog> {
         .map_err(|e| AppError::State(e.clone()))
 }
 
+/// Ingredientes del recetario que citan un registro (fuente + ID en la fuente).
+pub fn defs_for_source(
+    source_id: &str,
+    fdc_id: &str,
+) -> AppResult<&'static [&'static RecipeIngredientDef]> {
+    type ById = HashMap<&'static str, Vec<&'static RecipeIngredientDef>>;
+    static INDEX: OnceLock<HashMap<&'static str, ById>> = OnceLock::new();
+    let c = catalog()?;
+    let index = INDEX.get_or_init(|| {
+        let mut m: HashMap<&str, ById> = HashMap::new();
+        for d in c.ingredients.values() {
+            let by_id = m.entry(&d.source_id).or_default();
+            by_id.entry(&d.fdc_id).or_default().push(d);
+        }
+        m
+    });
+    let found = index.get(source_id).and_then(|m| m.get(fdc_id));
+    Ok(found.map_or(&[], Vec::as_slice))
+}
+
 /// Ingrediente de una receta, quizá adaptado (sustituido por otro registro del mismo rol).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -391,7 +420,7 @@ mod tests {
     fn conceptos_citados_existen_en_el_catalogo() {
         let conn = crate::db::open_in_memory();
         for d in catalog().unwrap().ingredients.values() {
-            if let Some(cid) = &d.concept_id {
+            for cid in d.concept_id.iter().chain(&d.related_concept_ids) {
                 let kind: String = conn
                     .query_row("SELECT kind FROM food WHERE id = ?1", [cid], |r| r.get(0))
                     .unwrap_or_else(|_| panic!("concepto inexistente {cid}"));

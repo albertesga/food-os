@@ -44,7 +44,7 @@ function Shuffler({ date, count }: { date: string; count: number }) {
   const refresh = useRefreshPlan();
   const [asking, setAsking] = useState(false);
   const again = useMutation({
-    mutationFn: () => recipeApi.planWeek(date, todayIso(), true, newSeed()),
+    mutationFn: () => recipeApi.planWeek(date, true, newSeed()),
     onSuccess: async () => { await refresh(); setAsking(false); },
   });
   if (!asking) return <Button variant="outline" onClick={() => setAsking(true)}><Shuffle /> Otra propuesta</Button>;

@@ -643,6 +643,9 @@ pub fn run_import(
     };
     let result = read(&mut |row| imp.row(row));
     let result = result.and_then(|_| imp.commit());
+    // Vínculos con el catálogo y nombres en español antes de darlo por completado: quien espera a
+    // que termine (la primera semana) encuentra los datos listos y la base sin ocupar.
+    let finished = result.is_ok().then(|| label_imported(conn, job));
     let t = now(conn)?;
     match result {
         Ok(()) => {
@@ -669,11 +672,16 @@ pub fn run_import(
             )?;
         }
     }
+    finished.unwrap_or_else(|| label_imported(conn, job))?;
+    get_job(conn, job)
+}
+
+fn label_imported(conn: &Connection, job: i64) -> AppResult<()> {
     // Mapeo curado del catálogo por ID de fuente (no por nombre) para lo importado en este trabajo.
     super::catalog_links::apply(conn, Some(&[job]))?;
     // Nombres en español para mostrar (el original queda como alias de búsqueda).
     super::food_names::apply(conn, Some(&[job]))?;
-    get_job(conn, job)
+    Ok(())
 }
 
 /// Resultado de la vista previa de una importación de alimentos: nada queda escrito.
