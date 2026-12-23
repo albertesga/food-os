@@ -4,7 +4,19 @@ Sistema operativo de nutrición personal y constructor visual de platos. App de 
 
 Estado: **Fase 1 — onboarding nutricional** implementada. Detalle: [docs/product/phase-1-onboarding.md](docs/product/phase-1-onboarding.md).
 
-## Requisitos
+## Instalar en macOS (sin programar)
+
+1. En GitHub, abre **Actions → Instalador macOS** y entra en la última ejecución con ✓ verde (o pulsa **Run workflow** para generar una nueva; tarda unos 15 min).
+2. Abajo, en **Artifacts**, descarga **FOOD-OS-macOS** (hace falta tener la sesión de GitHub iniciada). Se descarga un `.zip`: ábrelo y tendrás `FOOD OS_0.1.0_universal.dmg`.
+3. Abre el `.dmg` y arrastra **FOOD OS** a la carpeta **Aplicaciones**.
+4. Abre FOOD OS desde Aplicaciones. Como la app no está firmada con un certificado de Apple, macOS la bloqueará la primera vez:
+   - macOS 15 (Sequoia) o posterior: cierra el aviso, ve a **Ajustes del Sistema → Privacidad y seguridad**, baja hasta el mensaje sobre «FOOD OS» y pulsa **Abrir igualmente**; confirma con tu contraseña.
+   - macOS 14 o anterior: en Aplicaciones, clic derecho (o Control+clic) sobre FOOD OS → **Abrir** → **Abrir**.
+   
+   Solo hace falta la primera vez. No desactives Gatekeeper ni otras protecciones del sistema.
+5. Para actualizar, repite los pasos con un `.dmg` nuevo y reemplaza la app en Aplicaciones. Tus datos se conservan en `~/Library/Application Support/app.foodos.desktop/`.
+
+## Requisitos (desarrollo)
 
 - Node ≥ 22 y Rust estable.
 - Dependencias de sistema de Tauri 2: <https://v2.tauri.app/start/prerequisites/> . La plataforma objetivo y la única del CI es macOS; en Linux (p. ej., contenedores de desarrollo) hacen falta `libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev`.
