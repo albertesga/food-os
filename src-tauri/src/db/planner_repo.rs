@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, HashMap};
 use rusqlite::{params, Connection, OptionalExtension, Transaction};
 use serde::{Deserialize, Serialize};
 
-use super::{preferences_repo, repo};
+use super::{meals_repo, preferences_repo, repo};
 use crate::domain::engine::meal::MealResult;
 use crate::domain::meals::{allocate, NutrientValues};
 use crate::domain::planner::dates;
@@ -139,7 +139,7 @@ impl FactsCache {
     }
 }
 
-fn latest_version(conn: &Connection, meal_id: i64) -> AppResult<(i64, i64)> {
+pub(crate) fn latest_version(conn: &Connection, meal_id: i64) -> AppResult<(i64, i64)> {
     conn.query_row(
         "SELECT id, version_no FROM meal_version WHERE meal_id = ?1 ORDER BY version_no DESC LIMIT 1",
         [meal_id],
@@ -212,6 +212,8 @@ pub struct EntryView {
     pub time_hhmm: String,
     pub meal_id: i64,
     pub meal_name: String,
+    /// Receta de la biblioteca de la que se guardó la comida, si la hay (para su foto y vídeo).
+    pub recipe_id: Option<String>,
     pub meal_version_id: i64,
     pub version_no: i64,
     pub latest_version_no: i64,
@@ -478,6 +480,7 @@ pub fn get_plan(conn: &Connection, from: &str, to: &str) -> AppResult<PlanView> 
                 time_hhmm: r.time_hhmm.clone(),
                 meal_id: r.meal_id,
                 meal_name: f.meal_name.clone(),
+                recipe_id: meals_repo::recipe_id_of(conn, r.meal_id)?,
                 meal_version_id: r.version_id,
                 version_no: f.version_no,
                 latest_version_no: l.latest[&r.meal_id],
@@ -549,7 +552,7 @@ fn require_editable(r: &EntryRow) -> AppResult<()> {
     Ok(())
 }
 
-fn slot_def(slots: &[SlotDef], pos: usize) -> AppResult<&SlotDef> {
+pub(crate) fn slot_def(slots: &[SlotDef], pos: usize) -> AppResult<&SlotDef> {
     check_slot("slotPosition", pos, slots.len())?;
     Ok(&slots[pos])
 }
@@ -570,7 +573,7 @@ fn next_order(tx: &Connection, date: &str, pos: usize) -> AppResult<i64> {
 }
 
 #[allow(clippy::too_many_arguments)]
-fn insert_entry(
+pub(crate) fn insert_entry(
     tx: &Connection,
     date: &str,
     slot: &SlotDef,

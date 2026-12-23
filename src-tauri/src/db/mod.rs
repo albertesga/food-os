@@ -11,6 +11,7 @@ pub mod meals_repo;
 pub mod planner_repo;
 pub mod preferences_repo;
 pub mod prep_repo;
+pub mod recipe_week_repo;
 pub mod recipes_repo;
 pub mod repo;
 pub mod reports_repo;

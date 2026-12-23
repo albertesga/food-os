@@ -589,6 +589,16 @@ pub fn clear_review(conn: &Connection, id: &str) -> AppResult<()> {
     Ok(())
 }
 
+/// Nombre (en inglés) del grupo de la fuente, usado para proponer alérgenos probables.
+pub fn group_name_of(conn: &Connection, id: &str) -> AppResult<Option<String>> {
+    Ok(conn
+        .prepare_cached(
+            "SELECT g.name FROM food f JOIN food_group g ON g.id = f.food_group_id WHERE f.id = ?1",
+        )?
+        .query_row([id], |r| r.get(0))
+        .optional()?)
+}
+
 pub fn get_review_hint(conn: &Connection, id: &str) -> AppResult<ReviewHint> {
     let (concept, group): (Option<String>, Option<String>) = conn
         .query_row(

@@ -86,6 +86,8 @@ pub struct MealDetail {
     pub favorite: bool,
     pub tags: Vec<String>,
     pub image: Option<String>,
+    /// Receta de la biblioteca de la que se guardó, si la hay.
+    pub recipe_id: Option<String>,
     pub version: MealVersionView,
     pub versions: Vec<VersionSummary>,
 }
@@ -104,6 +106,8 @@ pub struct MealSummary {
     pub favorite: bool,
     pub tags: Vec<String>,
     pub has_image: bool,
+    /// Receta de la biblioteca de la que se guardó, si la hay.
+    pub recipe_id: Option<String>,
     pub updated_at: String,
 }
 
@@ -460,6 +464,14 @@ pub(crate) fn load_draft(conn: &Connection, vid: i64) -> AppResult<(MealDraft, S
     ))
 }
 
+/// Receta de la biblioteca de la que procede una comida guardada.
+pub fn recipe_id_of(conn: &Connection, meal_id: i64) -> AppResult<Option<String>> {
+    Ok(conn
+        .prepare_cached("SELECT recipe_id FROM meal_recipe_origin WHERE meal_id = ?1")?
+        .query_row([meal_id], |r| r.get(0))
+        .optional()?)
+}
+
 fn tags_of(conn: &Connection, id: i64) -> AppResult<Vec<String>> {
     Ok(conn
         .prepare_cached("SELECT tag FROM meal_tag WHERE meal_id = ?1 ORDER BY tag")?
@@ -558,6 +570,7 @@ pub fn get_meal(conn: &Connection, id: i64, version_no: Option<i64>) -> AppResul
         favorite: meal.6,
         tags: tags_of(conn, id)?,
         image,
+        recipe_id: recipe_id_of(conn, id)?,
         version: MealVersionView {
             id: vid,
             version_no: vno,
@@ -639,6 +652,7 @@ pub fn list_meals(conn: &Connection, q: &MealQuery) -> AppResult<Vec<MealSummary
                     favorite: fav,
                     tags: tags_of(conn, id)?,
                     has_image: img,
+                    recipe_id: recipe_id_of(conn, id)?,
                     updated_at: updated,
                 })
             },

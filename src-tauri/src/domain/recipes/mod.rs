@@ -19,6 +19,7 @@ use crate::error::{AppError, AppResult};
 const INGREDIENTS_JSON: &str = include_str!("../../../resources/recipes/ingredients.json");
 const RECIPES_JSON: &str = include_str!("../../../resources/recipes/recipes.json");
 const PHOTOS_JSON: &str = include_str!("../../../resources/recipes/photos.json");
+const VIDEOS_JSON: &str = include_str!("../../../resources/recipes/videos.json");
 
 /// Fuentes que la app incluye y que una receta puede citar.
 pub const SOURCES: &[&str] = &["usda-fdc-foundation", "usda-fdc-sr-legacy"];
@@ -91,6 +92,37 @@ pub struct RecipePhoto {
     pub source_url: String,
 }
 
+/// Vídeo local con licencia libre (Wikimedia Commons) que ilustra una técnica de la receta
+/// (ADR 0005). Se sirve desde `public/recipe-videos/`: la app no se conecta a internet.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RecipeVideo {
+    pub id: String,
+    /// Qué se ve, en español.
+    pub title: String,
+    /// `<id>.mp4`; el fotograma de portada es `<id>.jpg`.
+    pub file: String,
+    pub poster: String,
+    pub author: String,
+    pub license: String,
+    #[serde(default)]
+    pub license_url: Option<String>,
+    pub source_url: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+struct VideoEntry {
+    #[serde(flatten)]
+    video: RecipeVideo,
+    /// Recetas en las que se muestra.
+    recipes: Vec<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct VideosFile {
+    videos: Vec<VideoEntry>,
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct IngredientsFile {
@@ -111,6 +143,8 @@ pub struct Catalog {
     pub ingredients: HashMap<String, RecipeIngredientDef>,
     pub recipes: Vec<Recipe>,
     pub photos: HashMap<String, RecipePhoto>,
+    /// Por ID de receta.
+    pub videos: HashMap<String, RecipeVideo>,
 }
 
 impl Catalog {
@@ -135,6 +169,10 @@ fn is_slug(s: &str) -> bool {
         && s.len() <= 120
         && s.bytes()
             .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+}
+
+fn is_web_url(u: &str) -> bool {
+    u.starts_with("https://") || u.starts_with("http://")
 }
 
 /// Comprueba la estructura del catálogo: IDs únicos, claves existentes, gramos y pasos.
@@ -170,12 +208,24 @@ pub fn validate(c: &Catalog) -> AppResult<()> {
             return err(format!("foto de receta inexistente: {id}"));
         }
         let file_ok = p.file.strip_suffix(".jpg").is_some_and(is_slug);
-        let url_ok = |u: &str| u.starts_with("https://") || u.starts_with("http://");
         if !file_ok
             || !p.source_url.starts_with("https://commons.wikimedia.org/")
-            || p.license_url.as_deref().is_some_and(|u| !url_ok(u))
+            || p.license_url.as_deref().is_some_and(|u| !is_web_url(u))
         {
             return err(format!("foto de {id} con fichero o URL no válidos"));
+        }
+    }
+    for (id, v) in &c.videos {
+        if !ids.contains(id.as_str()) {
+            return err(format!("vídeo de receta inexistente: {id}"));
+        }
+        if !is_slug(&v.id)
+            || v.file != format!("{}.mp4", v.id)
+            || v.poster != format!("{}.jpg", v.id)
+            || !v.source_url.starts_with("https://commons.wikimedia.org/")
+            || v.license_url.as_deref().is_some_and(|u| !is_web_url(u))
+        {
+            return err(format!("vídeo {} con fichero o URL no válidos", v.id));
         }
     }
     Ok(())
@@ -186,6 +236,7 @@ fn parse() -> AppResult<Catalog> {
     let ing: IngredientsFile = serde_json::from_str(INGREDIENTS_JSON).map_err(bad)?;
     let rec: RecipesFile = serde_json::from_str(RECIPES_JSON).map_err(bad)?;
     let photos: HashMap<String, RecipePhoto> = serde_json::from_str(PHOTOS_JSON).map_err(bad)?;
+    let videos: VideosFile = serde_json::from_str(VIDEOS_JSON).map_err(bad)?;
     if ing.catalog_version != rec.catalog_version {
         return Err(AppError::State(
             "catálogo de recetas: versiones distintas".into(),
@@ -200,6 +251,14 @@ fn parse() -> AppResult<Catalog> {
             .collect(),
         recipes: rec.recipes,
         photos,
+        videos: videos
+            .videos
+            .into_iter()
+            .flat_map(|e| {
+                let video = e.video;
+                e.recipes.into_iter().map(move |r| (r, video.clone()))
+            })
+            .collect(),
     };
     validate(&c)?;
     Ok(c)
@@ -310,6 +369,7 @@ mod tests {
             ingredients: c.ingredients.clone(),
             recipes: vec![c.recipes[0].clone()],
             photos: HashMap::new(),
+            videos: HashMap::new(),
         };
         bad.recipes[0].ingredients[0].grams = 0.0;
         assert!(validate(&bad).is_err());

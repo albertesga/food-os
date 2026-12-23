@@ -17,7 +17,7 @@ use crate::domain::recipes::advisor::{self, Adaptation, AdvisorItem, FocusItem, 
 use crate::domain::recipes::affinity::{self, RecipeFit, ScoredItem};
 use crate::domain::recipes::{
     self, catalog, Catalog, Difficulty, Recipe, RecipeIngredientDef, RecipeKind, RecipePhoto,
-    Substitution,
+    RecipeVideo, Substitution,
 };
 use crate::error::{AppError, AppResult};
 
@@ -33,14 +33,14 @@ pub struct NutritionSummary {
     pub fiber_g: Option<f64>,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RoleGrams {
     pub role: CulinaryRole,
     pub grams: f64,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RecipeSummary {
     pub id: String,
@@ -58,6 +58,7 @@ pub struct RecipeSummary {
     pub per_serving: Option<NutritionSummary>,
     pub missing_sources: Vec<String>,
     pub photo: Option<RecipePhoto>,
+    pub video: Option<RecipeVideo>,
     pub focus_uses: Vec<String>,
 }
 
@@ -99,6 +100,7 @@ pub struct RecipeDetail {
     pub evaluation: Option<MealEvaluation>,
     pub missing_sources: Vec<String>,
     pub photo: Option<RecipePhoto>,
+    pub video: Option<RecipeVideo>,
     pub adaptations: Vec<RecipeAdaptation>,
     pub focus_uses: Vec<String>,
 }
@@ -533,6 +535,7 @@ fn summary(
         per_serving: nutrition,
         missing_sources: missing_sources(c, r, res),
         photo: c.photos.get(&r.id).cloned(),
+        video: c.videos.get(&r.id).cloned(),
         focus_uses,
     })
 }
@@ -625,6 +628,7 @@ pub fn detail(conn: &Connection, id: &str, subs: &[Substitution]) -> AppResult<R
         ingredients,
         missing_sources: missing_sources(c, r, &res),
         photo: c.photos.get(&r.id).cloned(),
+        video: c.videos.get(&r.id).cloned(),
         adaptations: with_records(conn, advice.adaptations, &res)?,
         focus_uses: advice.uses,
         fit,
@@ -762,4 +766,4 @@ pub fn builder_draft(
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

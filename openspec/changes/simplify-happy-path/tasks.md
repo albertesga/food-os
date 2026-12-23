@@ -1,0 +1,29 @@
+## 1. Recursos
+
+- [ ] 1.1 Fotos de recetas revisadas de Wikimedia Commons, `photos.json` y atribución
+- [ ] 1.2 Vídeos de Wikimedia Commons recortados a MP4 local, `videos.json` y atribución
+- [ ] 1.3 ADR 0005 (vídeos locales) y CSP
+
+## 2. Dominio y BD
+
+- [x] 2.1 `domain/planner/recipe_week.rs` con tests (tipo de franja, raciones, ocupadas, reutilización, semilla)
+- [x] 2.2 `db/recipe_week_repo.rs`: crear semana, rehacer, poner receta en franja, revisión de ingredientes; tests con BD
+- [x] 2.3 Vídeos en el catálogo de recetas; `recipeId` en plan y comidas; nombre corto y emoji en compra
+- [x] 2.4 Comandos IPC y registro
+
+## 3. Frontend
+
+- [ ] 3.1 Identidad visual, navegación de 5 destinos y «Más»
+- [ ] 3.2 Inicio rápido de 4 pantallas y revisión de ingredientes
+- [ ] 3.3 Hoy
+- [ ] 3.4 Recetas: portada, tarjetas, ficha con vídeo e ilustración del plato
+- [ ] 3.5 Semana: rejilla con fotos, cambiar, otra propuesta
+- [ ] 3.6 Modo cocina con temporizador
+- [ ] 3.7 Compra por pasillos y Progreso
+- [ ] 3.8 Tests de Vitest de los flujos nuevos y adaptación de los existentes
+
+## 4. Cierre
+
+- [ ] 4.1 Prueba en ventana real del recorrido completo
+- [ ] 4.2 README y CLAUDE.md al día
+- [ ] 4.3 Verificar con `scripts/check.sh` en verde

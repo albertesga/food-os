@@ -55,6 +55,27 @@ fn imported() -> &'static std::sync::Mutex<Connection> {
     })
 }
 
+/// Copia independiente de `imported()`, para pruebas que escriben.
+pub(crate) fn imported_copy() -> Connection {
+    static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let n = N.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let path = std::env::temp_dir().join(format!("foodos-test-{}-{n}.db", std::process::id()));
+    let _ = std::fs::remove_file(&path);
+    imported()
+        .lock()
+        .unwrap()
+        .execute("VACUUM INTO ?1", [path.to_str().unwrap()])
+        .unwrap();
+    let c = Connection::open(&path).unwrap();
+    // Con el diario en memoria se puede borrar ya el fichero: vive hasta cerrar la conexión.
+    c.execute_batch(
+        "PRAGMA journal_mode = MEMORY; PRAGMA foreign_keys = ON; PRAGMA recursive_triggers = ON;",
+    )
+    .unwrap();
+    let _ = std::fs::remove_file(&path);
+    c
+}
+
 #[test]
 fn sin_bases_importadas_no_hay_valores() {
     let c = open_in_memory();
