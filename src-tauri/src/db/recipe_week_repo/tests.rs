@@ -339,3 +339,31 @@ fn cambiar_exige_que_la_comida_este_en_esa_franja() {
     assert!(e.to_string().contains("no está en ese día"), "{e}");
     assert_eq!(entries(&c).len(), before.len());
 }
+
+#[test]
+fn preferidas_primero_y_descartadas_fuera() {
+    use crate::domain::recipes::RecipePreference::{Dislike, Favorite};
+    let mut c = ready();
+    let before = recipe_options(&c, 1, 24).unwrap();
+    let (first, last) = (&before[0].recipe.id, &before[23].recipe.id);
+    recipes_repo::set_preference(&c, first, Some(Dislike)).unwrap();
+    recipes_repo::set_preference(&c, last, Some(Favorite)).unwrap();
+    let after = recipe_options(&c, 1, 1000).unwrap();
+    assert!(after.iter().all(|o| &o.recipe.id != first));
+    assert_eq!(&after[0].recipe.id, last);
+    for seed in 0..3 {
+        plan_recipe_week(&mut c, WED, WED, true, seed).unwrap();
+        assert!(entries(&c)
+            .iter()
+            .all(|e| e.recipe_id.as_ref() != Some(first)));
+    }
+
+    // Una preferida bloqueada por una alergia no se propone.
+    recipes_repo::set_preference(&c, "gazpacho", Some(Favorite)).unwrap();
+    c.execute("INSERT INTO food_allergy (food_id) VALUES ('tomato')", [])
+        .unwrap();
+    assert!(recipe_options(&c, 1, 1000)
+        .unwrap()
+        .iter()
+        .all(|o| o.recipe.id != "gazpacho"));
+}

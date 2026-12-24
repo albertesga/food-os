@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { CalendarPlus, Check, ChefHat, ChevronDown, Clock, Loader2, Minus, Plus, Save, SlidersHorizontal, Undo2, X } from 'lucide-react';
+import { CalendarPlus, Check, ChefHat, ChevronDown, Clock, Heart, Loader2, Minus, Plus, Save, SlidersHorizontal, ThumbsDown, Undo2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Notice } from '@/components/ui/notice';
 import { Sheet } from '@/components/ui/sheet';
@@ -12,14 +12,14 @@ import { useNav, type OpenRecipe } from '@/lib/nav';
 import { addDays } from '@/lib/planner';
 import { mediaSite, RECIPE_KINDS, recipeApi, rk, type RecipeAdaptation, type RecipeDetail as Detail, type Substitution } from '@/lib/recipes';
 import { longDay, servingsText, todayIso } from '@/lib/week';
-import { fmt } from '@/lib/utils';
+import { cn, fmt } from '@/lib/utils';
 import { NutritionPanel } from '@/features/meal-builder/NutritionPanel';
 import { useBuilder } from '@/features/meal-builder/store';
 import { loadFoods } from '@/features/generator/format';
 import { useCook } from '@/features/cook/store';
 import { ReviewPanel } from '@/features/week/ReviewPanel';
 import { AffinityBadge } from './RecipeCard';
-import { addToPlan, useRefreshPlan } from './queries';
+import { addToPlan, useRecipePreference, useRefreshPlan } from './queries';
 import { RecipeImage } from './RecipeImage';
 import { RecipeVideo } from './RecipeVideo';
 
@@ -121,6 +121,26 @@ function PerServing({ totals }: { totals: Total[] }) {
   );
 }
 
+/** El usuario decide si la receta es de sus preferidas o no quiere que se le proponga. */
+function PreferenceButtons({ d }: { d: Detail }) {
+  const mark = useRecipePreference(d.recipe.id);
+  const options = [['favorite', 'Preferida', Heart], ['dislike', 'No me gusta', ThumbsDown]] as const;
+  return (
+    <div role="group" aria-label="Tu opinión" className="flex flex-wrap items-center gap-2">
+      {options.map(([level, label, Icon]) => {
+        const on = d.preference === level;
+        return (
+          <Button key={level} size="sm" variant="outline" aria-pressed={on} disabled={mark.isPending} onClick={() => mark.mutate(on ? null : level)} className={cn(on && 'border-brand bg-brand-soft')}>
+            <Icon className={cn(on && level === 'favorite' && 'fill-accent text-accent', on && level === 'dislike' && 'fill-current')} /> {label}
+          </Button>
+        );
+      })}
+      {d.preference && <span className="text-xs text-muted">{d.preference === 'favorite' ? 'Saldrá más en tu semana.' : 'No te la propondremos.'}</span>}
+      {mark.error && <p role="alert" className="w-full text-sm text-danger">{errorMessage(mark.error)}</p>}
+    </div>
+  );
+}
+
 /** Ficha de receta: foto, vídeo, ingredientes y pasos. Nutrición, adaptaciones y fuentes, plegadas. */
 export function RecipeDetail({ open, onClose }: { open: OpenRecipe; onClose: () => void }) {
   const id = open.id;
@@ -177,6 +197,7 @@ export function RecipeDetail({ open, onClose }: { open: OpenRecipe; onClose: () 
           <header className="pr-10">
             <p className="text-sm text-muted">{RECIPE_KINDS[r.kind]} · <Clock className="inline size-3.5" aria-hidden /> {r.minutes} min · {r.difficulty === 'easy' ? 'Fácil' : 'Media'}{kcal != null && ` · ${fmt(kcal)} kcal por ración`}</p>
             <h2 className="mt-1 text-3xl leading-[1.1] font-extrabold">{r.name}</h2>
+            <div className="mt-3"><PreferenceButtons d={d} /></div>
           </header>
           <FitNotes d={d} onReview={() => setReviewing(true)} />
           {d.missingSources.length > 0 && <Notice>Los valores aparecerán cuando termine de prepararse {d.missingSources.join(' y ')}.</Notice>}

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useNav } from '@/lib/nav';
-import { mediaSite, type FocusIngredient, type Recommendation } from '@/lib/recipes';
+import { mediaSite, type FocusIngredient, type RecipePreference, type Recommendation } from '@/lib/recipes';
 import { RecipeDetail } from '@/features/recipes/RecipeDetail';
 import { RecipesPage } from '@/features/recipes/RecipesPage';
 import { banana, recipeDetail, recipeFit, recipeSummary, walnuts } from './fixtures';
@@ -38,6 +38,37 @@ describe('recetas', () => {
     expect(within(screen.getByRole('region', { name: 'Resultados' })).getAllByRole('button')).toHaveLength(1);
     await user.click(screen.getByRole('button', { name: /^Tortilla sintética/ }));
     expect(useNav.getState().recipe).toEqual({ id: 'syn-omelette' });
+  });
+
+  it('marca una preferida desde la tarjeta y la descartada solo sale en su filtro', async () => {
+    let marks: Record<string, RecipePreference | null> = { [omelette.id]: 'dislike' };
+    const { calls } = setup(<RecipesPage />, (cmd, args) => {
+      if (cmd === 'set_recipe_preference') marks = { ...marks, [args.id as string]: args.preference as RecipePreference | null };
+      return cmd === 'list_recipes' ? [omelette, chickenBowl].map((r) => ({ ...r, preference: marks[r.id] ?? null })) : null;
+    });
+    const user = userEvent.setup();
+    await user.click((await screen.findAllByRole('button', { name: 'Marcar Bowl sintético de pollo como preferida' }))[0]!);
+    expect(await screen.findByRole('region', { name: 'Tus preferidas' })).toHaveTextContent('Bowl sintético de pollo');
+    expect(calls.find((c) => c.cmd === 'set_recipe_preference')?.args).toEqual({ id: chickenBowl.id, preference: 'favorite' });
+    expect(screen.queryByText('Tortilla sintética')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Descartadas' }));
+    expect(screen.getByRole('region', { name: 'Resultados' })).toHaveTextContent('Tortilla sintética');
+    await user.click(screen.getByRole('button', { name: 'Preferidas' }));
+    await user.click(screen.getByRole('button', { name: 'Quitar Bowl sintético de pollo de preferidas' }));
+    expect(await screen.findByText(/Aún no tienes preferidas/)).toBeInTheDocument();
+  });
+
+  it('la ficha permite descartar una receta', async () => {
+    let preference: RecipePreference | null = null;
+    const { calls } = setup(<RecipeDetail open={{ id: chickenBowl.id }} onClose={() => {}} />, (cmd, args) => {
+      if (cmd === 'set_recipe_preference') preference = args.preference as RecipePreference | null;
+      return cmd === 'get_recipe' ? { ...recipeDetail([]), preference } : null;
+    });
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: 'No me gusta' }));
+    expect(await screen.findByText('No te la propondremos.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'No me gusta', pressed: true })).toBeInTheDocument();
+    expect(calls.filter((c) => c.cmd === 'set_recipe_preference')).toHaveLength(1);
   });
 
   it('la ficha aplica una adaptación solo al pulsarla', async () => {

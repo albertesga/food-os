@@ -41,7 +41,16 @@ function Shelf({ title, items, onAll }: { title: string; items: RecipeSummary[];
   );
 }
 
-type Quick = 'fast' | 'video';
+type Quick = 'favorite' | 'fast' | 'simple' | 'asian' | 'video' | 'dislike';
+const QUICK: [Quick, string, (r: RecipeSummary) => boolean][] = [
+  ['favorite', 'Preferidas', (r) => r.preference === 'favorite'],
+  ['fast', '15 min', (r) => r.minutes <= 15],
+  ['simple', 'Pocos ingredientes', (r) => r.ingredientNames.length <= 5],
+  ['asian', 'Súper chino', (r) => r.tags.includes('súper-chino')],
+  ['video', 'Con vídeo', (r) => r.video != null],
+];
+/** Solo se ofrece si hay alguna: es la forma de recuperarlas. */
+const DISLIKED: (typeof QUICK)[number] = ['dislike', 'Descartadas', (r) => r.preference === 'dislike'];
 
 function Library() {
   const list = useRecipes();
@@ -56,7 +65,10 @@ function Library() {
     return { ok: data.filter((r) => r.fit.blocks.length === 0), hidden: data.filter((r) => r.fit.blocks.length > 0) };
   }, [list.data]);
   const pool = blocked ? [...ok, ...hidden] : ok;
-  const items = pool.filter((r) => (kind == null || r.kind === kind) && (quick !== 'fast' || r.minutes <= 15) && (quick !== 'video' || r.video) && matches(r, text));
+  const liked = ok.filter((r) => r.preference !== 'dislike');
+  const quicks = pool.some(DISLIKED[2]) || quick === 'dislike' ? [...QUICK, DISLIKED] : QUICK;
+  const quickMatch = quicks.find(([q]) => q === quick)?.[2];
+  const items = pool.filter((r) => (kind == null || r.kind === kind) && (quick === 'dislike' || r.preference !== 'dislike') && (!quickMatch || quickMatch(r)) && matches(r, text));
   const browsing = !text && kind == null && quick == null && !all;
 
   if (list.error) return <Notice tone="danger">{errorMessage(list.error)}</Notice>;
@@ -70,8 +82,9 @@ function Library() {
           <Input aria-label="Buscar recetas" placeholder="Busca un plato o un ingrediente: salmón, lentejas, aguacate…" value={text} onChange={(e) => setText(e.target.value)} className="h-13 rounded-2xl pl-12 text-base" />
         </div>
         <div role="group" aria-label="Filtros" className="flex flex-wrap gap-2">
-          <button type="button" aria-pressed={quick === 'fast'} onClick={() => setQuick(quick === 'fast' ? null : 'fast')} className={chip(quick === 'fast')}>15 min</button>
-          <button type="button" aria-pressed={quick === 'video'} onClick={() => setQuick(quick === 'video' ? null : 'video')} className={chip(quick === 'video')}>Con vídeo</button>
+          {quicks.map(([q, label]) => (
+            <button key={q} type="button" aria-pressed={quick === q} onClick={() => setQuick(quick === q ? null : q)} className={chip(quick === q)}>{label}</button>
+          ))}
           {(Object.keys(RECIPE_KINDS) as RecipeKind[]).map((k) => (
             <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(kind === k ? null : k)} className={chip(kind === k)}>{RECIPE_KINDS[k]}</button>
           ))}
@@ -79,12 +92,15 @@ function Library() {
       </div>
       {browsing ? (
         <>
-          <Shelf title="Para ti" items={ok.filter((r) => r.kind !== 'breakfast' && r.kind !== 'snack')} onAll={() => setAll(true)} />
-          <Shelf title="Aprende la técnica en vídeo" items={ok.filter((r) => r.video)} onAll={() => setQuick('video')} />
-          <Shelf title="Listas en 15 minutos" items={ok.filter((r) => r.minutes <= 15 && r.kind !== 'breakfast' && r.kind !== 'snack').sort((a, b) => Number(!!b.photo) - Number(!!a.photo))} onAll={() => setQuick('fast')} />
-          <Shelf title="Para empezar el día" items={ok.filter((r) => r.kind === 'breakfast')} onAll={() => setKind('breakfast')} />
-          <Shelf title="De cuchara" items={ok.filter((r) => r.kind === 'spoon')} onAll={() => setKind('spoon')} />
-          <Button variant="outline" size="lg" onClick={() => setAll(true)}>Ver las {ok.length} recetas</Button>
+          <Shelf title="Tus preferidas" items={liked.filter((r) => r.preference === 'favorite')} onAll={() => setQuick('favorite')} />
+          <Shelf title="Para ti" items={liked.filter((r) => r.kind !== 'breakfast' && r.kind !== 'snack')} onAll={() => setAll(true)} />
+          <Shelf title="Aprende la técnica en vídeo" items={liked.filter((r) => r.video)} onAll={() => setQuick('video')} />
+          <Shelf title="Listas en 15 minutos" items={liked.filter((r) => r.minutes <= 15 && r.kind !== 'breakfast' && r.kind !== 'snack').sort((a, b) => Number(!!b.photo) - Number(!!a.photo))} onAll={() => setQuick('fast')} />
+          <Shelf title="Para empezar el día" items={liked.filter((r) => r.kind === 'breakfast')} onAll={() => setKind('breakfast')} />
+          <Shelf title="Para merendar" items={liked.filter((r) => r.kind === 'snack')} onAll={() => setKind('snack')} />
+          <Shelf title="Del súper chino" items={liked.filter((r) => r.tags.includes('súper-chino'))} onAll={() => setQuick('asian')} />
+          <Shelf title="De cuchara" items={liked.filter((r) => r.kind === 'spoon')} onAll={() => setKind('spoon')} />
+          <Button variant="outline" size="lg" onClick={() => setAll(true)}>Ver las {liked.length} recetas</Button>
         </>
       ) : (
         <section aria-label="Resultados">
@@ -92,7 +108,7 @@ function Library() {
           <div className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-x-4 gap-y-6">
             {items.map((r) => <RecipeCard key={r.id} r={r} onOpen={() => open({ id: r.id })} />)}
           </div>
-          {items.length === 0 && <Notice>Nada con esos filtros. Prueba con otro ingrediente.</Notice>}
+          {items.length === 0 && <Notice>{quick === 'favorite' && !text && kind == null ? 'Aún no tienes preferidas: toca el corazón de una receta.' : 'Nada con esos filtros. Prueba con otro ingrediente.'}</Notice>}
         </section>
       )}
       {hidden.length > 0 && (

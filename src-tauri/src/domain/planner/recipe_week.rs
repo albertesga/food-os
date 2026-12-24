@@ -18,6 +18,8 @@ pub const REUSE_WINDOW_DAYS: usize = 2;
 pub const NEXT_DAY_PENALTY: f64 = 0.35;
 /// Empuje pequeño a las recetas con foto: ayudan a elegir. No es un criterio nutricional.
 pub const PHOTO_BONUS: f64 = 0.2;
+/// Recetas que el usuario ha marcado como preferidas. Criterio de producto, no nutricional.
+pub const FAVORITE_BONUS: f64 = 0.5;
 pub const SAME_PROTEIN_PENALTY: f64 = 0.2;
 pub const OVER_TIME_PENALTY: f64 = 0.8;
 /// Amplitud del desempate que cambia con la semilla («Otra propuesta»).
@@ -37,6 +39,7 @@ pub struct RecipeCandidate {
     /// Ingrediente proteico (o legumbre) de más peso, para no repetirlo dos días seguidos.
     pub main_protein: Option<String>,
     pub has_photo: bool,
+    pub favorite: bool,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -121,6 +124,9 @@ pub fn base_score(c: &RecipeCandidate, targets: &NutrientValues, rules: &WeekRul
         + W_AFFINITY * c.affinity_pct / 100.0;
     if c.has_photo {
         s += PHOTO_BONUS;
+    }
+    if c.favorite {
+        s += FAVORITE_BONUS;
     }
     if rules.max_minutes.is_some_and(|m| c.minutes > m) {
         s -= OVER_TIME_PENALTY;
@@ -249,6 +255,7 @@ mod tests {
             affinity_pct: 50.0,
             main_protein: Some(protein.into()),
             has_photo: false,
+            favorite: false,
         }
     }
     fn slot(position: usize, meal_type: MealType, kcal: f64) -> WeekSlot {
@@ -301,6 +308,29 @@ mod tests {
         max_minutes: None,
         seed: 1,
     };
+
+    #[test]
+    fn preferida_puntua_mas_que_una_equivalente() {
+        let a = cand("a", RecipeKind::Bowl, 500.0, "tofu");
+        let b = RecipeCandidate {
+            favorite: true,
+            ..a.clone()
+        };
+        let t = slot(1, MealType::MainMeal, 500.0).targets;
+        assert!(base_score(&b, &t, &RULES).0 > base_score(&a, &t, &RULES).0);
+        let days = vec![WeekDay::default()];
+        let fav = RecipeCandidate {
+            favorite: true,
+            ..cand("z-fav", RecipeKind::Bowl, 800.0, "tofu")
+        };
+        let mut all = pool();
+        all.push(fav);
+        for seed in 0..20 {
+            let rules = WeekRules { seed, ..RULES };
+            let (picks, _) = plan_week(&days, &slots3(), &all, &rules);
+            assert!(picks.iter().any(|p| p.recipe_id == "z-fav"), "{seed}");
+        }
+    }
 
     #[test]
     fn raciones_en_pasos_de_media_entre_media_y_dos() {

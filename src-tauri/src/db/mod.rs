@@ -71,6 +71,10 @@ const MIGRATIONS: &[(&str, &str)] = &[
         "0011_food_display_name",
         include_str!("../../migrations/0011_food_display_name.sql"),
     ),
+    (
+        "0012_recipe_preference",
+        include_str!("../../migrations/0012_recipe_preference.sql"),
+    ),
 ];
 
 pub fn schema_version() -> i64 {

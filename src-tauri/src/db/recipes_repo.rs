@@ -17,7 +17,7 @@ use crate::domain::recipes::advisor::{self, Adaptation, AdvisorItem, FocusItem, 
 use crate::domain::recipes::affinity::{self, RecipeFit, ScoredItem};
 use crate::domain::recipes::{
     self, catalog, Catalog, Difficulty, Recipe, RecipeIngredientDef, RecipeKind, RecipePhoto,
-    RecipeVideo, Substitution,
+    RecipePreference, RecipeVideo, Substitution,
 };
 use crate::error::{AppError, AppResult};
 
@@ -62,6 +62,8 @@ pub struct RecipeSummary {
     pub photo: Option<RecipePhoto>,
     pub video: Option<RecipeVideo>,
     pub focus_uses: Vec<String>,
+    /// Marca del usuario; `None` = sin marcar.
+    pub preference: Option<RecipePreference>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -105,6 +107,7 @@ pub struct RecipeDetail {
     pub video: Option<RecipeVideo>,
     pub adaptations: Vec<RecipeAdaptation>,
     pub focus_uses: Vec<String>,
+    pub preference: Option<RecipePreference>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -192,6 +195,10 @@ fn facts(
     })
 }
 
+/// Registro y veredicto por ingrediente del recetario: no cambian de una receta a otra, así que
+/// recorrer el catálogo entero los consulta una sola vez.
+type IngredientMemo = HashMap<String, (Option<String>, Verdict)>;
+
 struct Resolved {
     food_ids: Vec<Option<String>>,
     verdicts: Vec<Verdict>,
@@ -205,6 +212,7 @@ fn resolve_recipe(
     c: &Catalog,
     r: &Recipe,
     subs: &[Substitution],
+    memo: &mut IngredientMemo,
 ) -> AppResult<Resolved> {
     let mut out = Resolved {
         food_ids: Vec::new(),
@@ -228,9 +236,16 @@ fn resolve_recipe(
             out.substituted.push(true);
             continue;
         }
-        let id = resolve(conn, d)?;
-        let f = facts(conn, d, id.as_deref())?;
-        out.verdicts.push(evaluate(&f, ctx));
+        let (id, verdict) = match memo.get(&it.key) {
+            Some(x) => x.clone(),
+            None => {
+                let id = resolve(conn, d)?;
+                let x = (id.clone(), evaluate(&facts(conn, d, id.as_deref())?, ctx));
+                memo.insert(it.key.clone(), x.clone());
+                x
+            }
+        };
+        out.verdicts.push(verdict);
         out.names.push(d.name_es.clone());
         out.food_ids.push(id);
         out.substituted.push(false);
@@ -338,6 +353,41 @@ fn nutrition(
     };
     let ev = meals_repo::evaluate(conn, &recipes::draft(r, c, &ids))?;
     Ok(Some(summary_of(&ev.result)))
+}
+
+// ── Recetas preferidas y descartadas ─────────────────────────────────────────
+
+fn preferences(conn: &Connection) -> AppResult<HashMap<String, RecipePreference>> {
+    let rows = conn
+        .prepare_cached("SELECT recipe_id, level FROM recipe_preference")?
+        .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?
+        .collect::<Result<Vec<_>, _>>()?;
+    Ok(rows
+        .into_iter()
+        .filter_map(|(id, level)| Some((id, RecipePreference::parse(&level)?)))
+        .collect())
+}
+
+/// Marca una receta como preferida o descartada; `None` quita la marca.
+pub fn set_preference(
+    conn: &Connection,
+    recipe_id: &str,
+    preference: Option<RecipePreference>,
+) -> AppResult<()> {
+    catalog()?.recipe(recipe_id)?;
+    match preference {
+        Some(p) => conn.execute(
+            "INSERT INTO recipe_preference (recipe_id, level, updated_at)
+             VALUES (?1, ?2, strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+             ON CONFLICT (recipe_id) DO UPDATE SET level = excluded.level, updated_at = excluded.updated_at",
+            params![recipe_id, p.as_str()],
+        )?,
+        None => conn.execute(
+            "DELETE FROM recipe_preference WHERE recipe_id = ?1",
+            [recipe_id],
+        )?,
+    };
+    Ok(())
 }
 
 // ── Preferidos ───────────────────────────────────────────────────────────────
@@ -503,6 +553,7 @@ fn summary(
     res: &Resolved,
     nutrition: Option<NutritionSummary>,
     focus_uses: Vec<String>,
+    preference: Option<RecipePreference>,
 ) -> AppResult<RecipeSummary> {
     let plate = r
         .ingredients
@@ -530,6 +581,7 @@ fn summary(
         photo: c.photos.get(&r.id).cloned(),
         video: c.videos.get(&r.id).cloned(),
         focus_uses,
+        preference,
     })
 }
 
@@ -539,6 +591,7 @@ pub fn list(conn: &Connection) -> AppResult<Vec<RecipeSummary>> {
     let ctx = load_context(conn)?;
     let focus = focus_items(&focus_with(conn, &ctx)?);
     let stamp = data_stamp(conn)?;
+    let marks = preferences(conn)?;
     let mut cache = CACHE
         .lock()
         .map_err(|_| AppError::State("caché de recetas".into()))?;
@@ -547,8 +600,9 @@ pub fn list(conn: &Connection) -> AppResult<Vec<RecipeSummary>> {
     }
     let values = &mut cache.get_or_insert_with(|| (stamp, HashMap::new())).1;
     let mut out = Vec::with_capacity(c.recipes.len());
+    let mut memo = IngredientMemo::new();
     for r in &c.recipes {
-        let res = resolve_recipe(conn, &ctx, c, r, &[])?;
+        let res = resolve_recipe(conn, &ctx, c, r, &[], &mut memo)?;
         let n = match values.get(&r.id) {
             Some(v) => v.clone(),
             None => {
@@ -558,7 +612,7 @@ pub fn list(conn: &Connection) -> AppResult<Vec<RecipeSummary>> {
             }
         };
         let uses = advisor::advise(&advisor_items(c, r, &res), &focus, 50.0).uses;
-        out.push(summary(c, r, &res, n, uses)?);
+        out.push(summary(c, r, &res, n, uses, marks.get(&r.id).copied())?);
     }
     Ok(out)
 }
@@ -568,7 +622,7 @@ pub fn detail(conn: &Connection, id: &str, subs: &[Substitution]) -> AppResult<R
     let r = c.recipe(id)?;
     validate_subs(r, subs)?;
     let ctx = load_context(conn)?;
-    let res = resolve_recipe(conn, &ctx, c, r, subs)?;
+    let res = resolve_recipe(conn, &ctx, c, r, subs, &mut IngredientMemo::new())?;
     let evaluation = match res
         .food_ids
         .iter()
@@ -624,6 +678,7 @@ pub fn detail(conn: &Connection, id: &str, subs: &[Substitution]) -> AppResult<R
         video: c.videos.get(&r.id).cloned(),
         adaptations: with_records(conn, advice.adaptations, &res)?,
         focus_uses: advice.uses,
+        preference: preferences(conn)?.get(&r.id).copied(),
         fit,
         evaluation,
     })
@@ -639,12 +694,16 @@ pub fn recommend(conn: &Connection, limit: usize) -> AppResult<Vec<Recommendatio
     }
     let summaries = list(conn)?;
     let mut out = Vec::new();
+    let mut memo = IngredientMemo::new();
     for s in summaries {
         let Some(aff) = s.fit.affinity_pct else {
             continue;
         };
+        if s.preference == Some(RecipePreference::Dislike) {
+            continue;
+        }
         let r = c.recipe(&s.id)?;
-        let res = resolve_recipe(conn, &ctx, c, r, &[])?;
+        let res = resolve_recipe(conn, &ctx, c, r, &[], &mut memo)?;
         let a = advisor::advise(&advisor_items(c, r, &res), &focus, aff);
         if a.coverage <= 0.0 && a.adaptations.is_empty() {
             continue;
@@ -671,7 +730,14 @@ pub fn save_as_meal(conn: &mut Connection, input: SaveRecipeInput) -> AppResult<
     let r = c.recipe(&input.recipe_id)?;
     validate_subs(r, &input.substitutions)?;
     let ctx = load_context(conn)?;
-    let res = resolve_recipe(conn, &ctx, c, r, &input.substitutions)?;
+    let res = resolve_recipe(
+        conn,
+        &ctx,
+        c,
+        r,
+        &input.substitutions,
+        &mut IngredientMemo::new(),
+    )?;
     let Some(ids) = res
         .food_ids
         .iter()
@@ -740,7 +806,7 @@ pub fn builder_draft(
     let r = c.recipe(id)?;
     validate_subs(r, subs)?;
     let ctx = load_context(conn)?;
-    let res = resolve_recipe(conn, &ctx, c, r, subs)?;
+    let res = resolve_recipe(conn, &ctx, c, r, subs, &mut IngredientMemo::new())?;
     let ids = res
         .food_ids
         .iter()
