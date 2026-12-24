@@ -30,12 +30,12 @@ describe('recetas', () => {
     setup(<RecipesPage />, (cmd) => (cmd === 'list_recipes' ? [omelette, chickenBowl] : null));
     const user = userEvent.setup();
     await user.type(await screen.findByLabelText('Buscar recetas'), 'bowl sintetico');
-    expect(within(screen.getByRole('region', { name: 'Resultados' })).getAllByRole('button')).toHaveLength(1);
+    expect(within(screen.getByRole('region', { name: 'Resultados' })).getAllByRole('button', { name: /afinidad/ })).toHaveLength(1);
     expect(screen.getByText('Bowl sintético de pollo')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Con vídeo', pressed: false }));
     expect(screen.getByText(/Nada con esos filtros/)).toBeInTheDocument();
     await user.clear(screen.getByLabelText('Buscar recetas'));
-    expect(within(screen.getByRole('region', { name: 'Resultados' })).getAllByRole('button')).toHaveLength(1);
+    expect(within(screen.getByRole('region', { name: 'Resultados' })).getAllByRole('button', { name: /afinidad/ })).toHaveLength(1);
     await user.click(screen.getByRole('button', { name: /^Tortilla sintética/ }));
     expect(useNav.getState().recipe).toEqual({ id: 'syn-omelette' });
   });
