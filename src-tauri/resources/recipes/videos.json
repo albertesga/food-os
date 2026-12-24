@@ -1,0 +1,332 @@
+{
+  "videos": [
+    {
+      "id": "miso-soup",
+      "title": "Cómo se prepara una sopa de miso",
+      "file": "miso-soup.mp4",
+      "poster": "miso-soup.jpg",
+      "author": "Shironsilentpond",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Preparing_miso_soup_in_a_Japanese_kitchen_(July_2025).webm",
+      "showsAnimalFoods": false,
+      "recipes": [
+        "miso-soup-tofu"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    },
+    {
+      "id": "zucchini-oven",
+      "title": "Cortar, empanar y hornear calabacín",
+      "file": "zucchini-oven.mp4",
+      "poster": "zucchini-oven.jpg",
+      "author": "USDA",
+      "license": "Dominio público",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zucchini_Chips_Ages_6-18_English_Rd3_(52198008611).webm",
+      "showsAnimalFoods": true,
+      "recipes": [
+        "chicken-thigh-lemon-plate",
+        "zucchini-cream"
+      ]
+    },
+    {
+      "id": "white-fish-oven",
+      "title": "Pescado blanco al horno",
+      "file": "white-fish-oven.mp4",
+      "poster": "white-fish-oven.jpg",
+      "author": "USDA",
+      "license": "Dominio público",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baked_Tilapia_6-18_English_Final_(52198312039).webm",
+      "showsAnimalFoods": true,
+      "recipes": [
+        "cod-pisto",
+        "mediterranean-cod-bowl",
+        "sea-bass-plate",
+        "fish-tacos"
+      ]
+    },
+    {
+      "id": "guacamole",
+      "title": "Guacamole paso a paso",
+      "file": "guacamole.mp4",
+      "poster": "guacamole.jpg",
+      "author": "Moncha Motion",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guacamole_Stop_Motion_by_MonchaMotion.webm",
+      "showsAnimalFoods": false,
+      "recipes": [
+        "guacamole-greens",
+        "black-bean-tacos",
+        "tuna-avocado-wrap",
+        "egg-avocado-toast"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "tofu-oven",
+      "title": "Cortar, marinar y hornear tofu",
+      "file": "tofu-oven.mp4",
+      "poster": "tofu-oven.jpg",
+      "author": "USDA",
+      "license": "Dominio público",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baked_Tofu_Ages_6-18_English_Final_(52198305149).webm",
+      "showsAnimalFoods": false,
+      "recipes": [
+        "tofu-teriyaki-bowl",
+        "tofu-poke-bowl"
+      ]
+    },
+    {
+      "id": "banh-mi",
+      "title": "Encurtir zanahoria y nabo para un bocadillo vietnamita",
+      "file": "banh-mi.mp4",
+      "poster": "banh-mi.jpg",
+      "author": "Nick Blond",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Just_Inc._Recipe_Video_Sample_-_Portobello_Banh_Mi_(2016).webm",
+      "showsAnimalFoods": false,
+      "recipes": [
+        "tofu-banh-mi"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "bean-tostadas",
+      "title": "Tostadas de alubias con queso al horno",
+      "file": "bean-tostadas.mp4",
+      "poster": "bean-tostadas.jpg",
+      "author": "USDA",
+      "license": "Dominio público",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cheesy_Bean_Tostadas_Ages_6-18_English_Rd3_(52198046138).webm",
+      "showsAnimalFoods": true,
+      "recipes": [
+        "breakfast-burrito"
+      ]
+    },
+    {
+      "id": "fruit-smoothie",
+      "title": "Batido de fruta con yogur",
+      "file": "fruit-smoothie.mp4",
+      "poster": "fruit-smoothie.jpg",
+      "author": "USDA",
+      "license": "Dominio público",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peach_Yogurt_Smoothie_Ages_6-18_English_Rd3_(52197024312).webm",
+      "showsAnimalFoods": true,
+      "recipes": [
+        "protein-smoothie"
+      ]
+    },
+    {
+      "id": "tomato-salad",
+      "title": "Aliñar tomate con ajo y aceite de oliva",
+      "file": "tomato-salad.mp4",
+      "poster": "tomato-salad.jpg",
+      "author": "USDA",
+      "license": "Dominio público",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20160722-AMS-LSC-9000_(Farmers_Market-Food_Demo-Spanish_Tomato_Salad).webm",
+      "showsAnimalFoods": false,
+      "recipes": [
+        "salmorejo",
+        "gazpacho",
+        "spanish-tomato-toast",
+        "caprese-farro-salad"
+      ]
+    },
+    {
+      "id": "slice-beef",
+      "title": "Cortar ternera en tiras finas",
+      "file": "slice-beef.mp4",
+      "poster": "slice-beef.jpg",
+      "author": "Serious Eats",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Knife_Skills-_Slicing_Steak_For_Stir_Fry.webm",
+      "showsAnimalFoods": true,
+      "recipes": [
+        "beef-stir-fry",
+        "beef-bulgogi-style-bowl",
+        "thai-beef-salad"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "stuffed-eggplant",
+      "title": "Berenjenas al horno con tomate y queso",
+      "file": "stuffed-eggplant.mp4",
+      "poster": "stuffed-eggplant.jpg",
+      "author": "Delicious Adventures",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:How_To_Cook_Eggplant_In_Oven_-_The_Best_Stuffed_Eggplant.webm",
+      "showsAnimalFoods": true,
+      "recipes": [
+        "eggplant-parmigiana-light"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "roast-eggplant-slices",
+      "title": "Preparar berenjena para asarla",
+      "file": "roast-eggplant-slices.mp4",
+      "poster": "roast-eggplant-slices.jpg",
+      "author": "Delicious Adventures",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:How_To_Cook_Eggplant_In_Oven_-_The_Best_Stuffed_Eggplant.webm",
+      "showsAnimalFoods": false,
+      "recipes": [
+        "roasted-veg-couscous-salad"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "roasted-eggplant",
+      "title": "Crema de berenjena asada con tahini",
+      "file": "roasted-eggplant.mp4",
+      "poster": "roasted-eggplant.jpg",
+      "author": "USDA",
+      "license": "Dominio público",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20160805-AMS-LSC-9000-Farmers_Market-Food_Demo-Roasted_Eggplant_Dip.webm",
+      "showsAnimalFoods": false,
+      "recipes": [
+        "hummus-crudites",
+        "falafel-style-chickpea-bowl"
+      ]
+    },
+    {
+      "id": "chicken-rice",
+      "title": "Saltear pollo con brócoli y arroz",
+      "file": "chicken-rice.mp4",
+      "poster": "chicken-rice.jpg",
+      "author": "Alabama Extension",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cooking_Chicken_and_Rice.webm",
+      "showsAnimalFoods": true,
+      "recipes": [
+        "chicken-mushroom-cream",
+        "green-goddess-chicken-bowl",
+        "chicken-pesto-quinoa-bowl"
+      ],
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "grilled-chicken",
+      "title": "Pechuga de pollo a la plancha",
+      "file": "grilled-chicken.mp4",
+      "poster": "grilled-chicken.jpg",
+      "author": "Kathy Maister",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grilled_Chicken_Indoors.webm",
+      "showsAnimalFoods": true,
+      "recipes": [
+        "chicken-burrito-bowl",
+        "chicken-fajitas-plate",
+        "chicken-plate-veg",
+        "kale-caesar-chicken",
+        "chicken-caesar-wrap",
+        "chicken-pasta-salad",
+        "buffalo-chicken-salad",
+        "asian-chicken-crunch-salad"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    {
+      "id": "scrambled-eggs",
+      "title": "Huevos con champiñones en la sartén",
+      "file": "scrambled-eggs.mp4",
+      "poster": "scrambled-eggs.jpg",
+      "author": "Laila Alsabah",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scrambled_eggs_with_mushrooms_and_cheese.webm",
+      "showsAnimalFoods": true,
+      "recipes": [
+        "veggie-omelette",
+        "mushroom-barley-bowl"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": "pumpkin-soup",
+      "title": "Crema de calabaza asada",
+      "file": "pumpkin-soup.mp4",
+      "poster": "pumpkin-soup.jpg",
+      "author": "USDA",
+      "license": "Dominio público",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pumpkin_Curry_Soup_(20161021-AMS-LSC-9001).webm",
+      "showsAnimalFoods": false,
+      "recipes": [
+        "pumpkin-cream"
+      ]
+    },
+    {
+      "id": "salad-slowmo",
+      "title": "Montar una ensalada con pera, queso y nueces",
+      "file": "salad-slowmo.mp4",
+      "poster": "salad-slowmo.jpg",
+      "author": "Jack Whaley",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Slow_Motion_Salad_-_Sony_FS700.webm",
+      "showsAnimalFoods": true,
+      "recipes": [
+        "pear-walnut-endive-salad",
+        "beet-goat-cheese-salad",
+        "spinach-strawberry-salad"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "green-smoothie",
+      "title": "Batido verde con hojas, plátano y arándanos",
+      "file": "green-smoothie.mp4",
+      "poster": "green-smoothie.jpg",
+      "author": "The Daily Vitamin",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eat_Your_Greens_Smoothie.webm",
+      "showsAnimalFoods": false,
+      "recipes": [
+        "green-smoothie",
+        "acai-style-smoothie-bowl"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "stuffed-peppers",
+      "title": "Pimientos rellenos al horno",
+      "file": "stuffed-peppers.mp4",
+      "poster": "stuffed-peppers.jpg",
+      "author": "USDA",
+      "license": "Dominio público",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taco_Seasoned_Stuffed_Peppers_6-18_English_Final_(52198513290).webm",
+      "showsAnimalFoods": true,
+      "recipes": [
+        "stuffed-peppers"
+      ]
+    },
+    {
+      "id": "quinoa-salad",
+      "title": "Tabulé de quinoa",
+      "file": "quinoa-salad.mp4",
+      "poster": "quinoa-salad.jpg",
+      "author": "Ely",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ely_-_Quinoa_Salad.webm",
+      "showsAnimalFoods": false,
+      "recipes": [
+        "quinoa-tabbouleh"
+      ],
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "id": "sweet-potato",
+      "title": "Boniato en dados con especias",
+      "file": "sweet-potato.mp4",
+      "poster": "sweet-potato.jpg",
+      "author": "USDA",
+      "license": "Dominio público",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20160923-AMS-LSC-9001_(Food_Demo-Sweet_Potato).webm",
+      "showsAnimalFoods": false,
+      "recipes": [
+        "sweet-potato-black-bean-bowl",
+        "harvest-chicken-bowl",
+        "chicken-sweet-potato-power-bowl",
+        "tempeh-kale-salad"
+      ]
+    }
+  ]
+}

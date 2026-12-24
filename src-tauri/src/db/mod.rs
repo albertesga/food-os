@@ -3,6 +3,7 @@ pub mod calc_repo;
 pub mod catalog_links;
 pub mod data_import_repo;
 pub mod export_repo;
+pub mod food_names;
 pub mod foods_repo;
 pub mod generator_repo;
 pub mod interop_repo;
@@ -10,6 +11,7 @@ pub mod meals_repo;
 pub mod planner_repo;
 pub mod preferences_repo;
 pub mod prep_repo;
+pub mod recipe_week_repo;
 pub mod recipes_repo;
 pub mod repo;
 pub mod reports_repo;
@@ -65,6 +67,10 @@ const MIGRATIONS: &[(&str, &str)] = &[
         "0010_recipes",
         include_str!("../../migrations/0010_recipes.sql"),
     ),
+    (
+        "0011_food_display_name",
+        include_str!("../../migrations/0011_food_display_name.sql"),
+    ),
 ];
 
 pub fn schema_version() -> i64 {
@@ -94,6 +100,7 @@ pub fn migrate(conn: &mut Connection) -> AppResult<()> {
         tx.commit()?;
     }
     foods_repo::backfill_name_norm(conn)?;
+    food_names::apply(conn, None)?;
     Ok(())
 }
 

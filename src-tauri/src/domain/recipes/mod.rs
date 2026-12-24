@@ -14,11 +14,13 @@ use std::sync::OnceLock;
 use crate::domain::builder::{BuilderIngredient, MealDraft, PlateFormat};
 use crate::domain::engine::quantity::QuantityInput;
 use crate::domain::engine::CulinaryRole;
+use crate::domain::foods::{Allergen, Origin};
 use crate::error::{AppError, AppResult};
 
 const INGREDIENTS_JSON: &str = include_str!("../../../resources/recipes/ingredients.json");
 const RECIPES_JSON: &str = include_str!("../../../resources/recipes/recipes.json");
 const PHOTOS_JSON: &str = include_str!("../../../resources/recipes/photos.json");
+const VIDEOS_JSON: &str = include_str!("../../../resources/recipes/videos.json");
 
 /// Fuentes que la app incluye y que una receta puede citar.
 pub const SOURCES: &[&str] = &["usda-fdc-foundation", "usda-fdc-sr-legacy"];
@@ -33,6 +35,22 @@ pub struct RecipeIngredientDef {
     pub concept_id: Option<String>,
     pub role: CulinaryRole,
     pub name_es: String,
+    /// Origen y alérgenos por la naturaleza del alimento (Reglamento (UE) 1169/2011, anexo II),
+    /// para los que no tienen concepto en el catálogo. Sin dato en los elaborados cuya composición
+    /// depende de la marca. Es una propuesta para la revisión del usuario, nunca la sustituye.
+    #[serde(default)]
+    pub origin: Option<Origin>,
+    #[serde(default)]
+    pub allergens: Vec<Allergen>,
+    /// Otros conceptos del catálogo que lleva, de los que procede o que son la misma especie
+    /// (pimentón → pimiento, caldo → cebolla). Solo sirven para alergias, intolerancias y
+    /// exclusiones médicas o religiosas a un alimento concreto: añaden bloqueos, nunca los quitan.
+    #[serde(default)]
+    pub related_concept_ids: Vec<String>,
+    /// Elaborado cuya composición cambia con la marca (pan, hummus): en la revisión no sale
+    /// marcado aunque el catálogo tenga una propuesta.
+    #[serde(default)]
+    pub brand_dependent: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -77,7 +95,7 @@ pub struct Recipe {
     pub steps: Vec<String>,
 }
 
-/// Foto con licencia libre (Wikimedia Commons) y su atribución. Sin foto → ilustración.
+/// Foto con licencia libre (Wikimedia Commons o Flickr) y su atribución. Sin foto → ilustración.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RecipePhoto {
@@ -89,6 +107,37 @@ pub struct RecipePhoto {
     #[serde(default)]
     pub license_url: Option<String>,
     pub source_url: String,
+}
+
+/// Vídeo local con licencia libre (Wikimedia Commons) que ilustra una técnica de la receta
+/// (ADR 0005). Se sirve desde `public/recipe-videos/`: la app no se conecta a internet.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RecipeVideo {
+    pub id: String,
+    /// Qué se ve, en español.
+    pub title: String,
+    /// `<id>.mp4`; el fotograma de portada es `<id>.jpg`.
+    pub file: String,
+    pub poster: String,
+    pub author: String,
+    pub license: String,
+    #[serde(default)]
+    pub license_url: Option<String>,
+    pub source_url: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+struct VideoEntry {
+    #[serde(flatten)]
+    video: RecipeVideo,
+    /// Recetas en las que se muestra.
+    recipes: Vec<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct VideosFile {
+    videos: Vec<VideoEntry>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -111,6 +160,8 @@ pub struct Catalog {
     pub ingredients: HashMap<String, RecipeIngredientDef>,
     pub recipes: Vec<Recipe>,
     pub photos: HashMap<String, RecipePhoto>,
+    /// Por ID de receta.
+    pub videos: HashMap<String, RecipeVideo>,
 }
 
 impl Catalog {
@@ -128,6 +179,11 @@ impl Catalog {
 }
 
 pub const MIN_RECIPES: usize = 120;
+/// Sitios de los que proceden las fotos: página con autor y licencia.
+const PHOTO_SITES: [&str; 2] = [
+    "https://commons.wikimedia.org/",
+    "https://www.flickr.com/photos/",
+];
 pub const MAX_GRAMS: f64 = 1000.0;
 
 fn is_slug(s: &str) -> bool {
@@ -135,6 +191,10 @@ fn is_slug(s: &str) -> bool {
         && s.len() <= 120
         && s.bytes()
             .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+}
+
+fn is_web_url(u: &str) -> bool {
+    u.starts_with("https://") || u.starts_with("http://")
 }
 
 /// Comprueba la estructura del catálogo: IDs únicos, claves existentes, gramos y pasos.
@@ -170,12 +230,24 @@ pub fn validate(c: &Catalog) -> AppResult<()> {
             return err(format!("foto de receta inexistente: {id}"));
         }
         let file_ok = p.file.strip_suffix(".jpg").is_some_and(is_slug);
-        let url_ok = |u: &str| u.starts_with("https://") || u.starts_with("http://");
         if !file_ok
-            || !p.source_url.starts_with("https://commons.wikimedia.org/")
-            || p.license_url.as_deref().is_some_and(|u| !url_ok(u))
+            || !PHOTO_SITES.iter().any(|s| p.source_url.starts_with(s))
+            || p.license_url.as_deref().is_some_and(|u| !is_web_url(u))
         {
             return err(format!("foto de {id} con fichero o URL no válidos"));
+        }
+    }
+    for (id, v) in &c.videos {
+        if !ids.contains(id.as_str()) {
+            return err(format!("vídeo de receta inexistente: {id}"));
+        }
+        if !is_slug(&v.id)
+            || v.file != format!("{}.mp4", v.id)
+            || v.poster != format!("{}.jpg", v.id)
+            || !v.source_url.starts_with("https://commons.wikimedia.org/")
+            || v.license_url.as_deref().is_some_and(|u| !is_web_url(u))
+        {
+            return err(format!("vídeo {} con fichero o URL no válidos", v.id));
         }
     }
     Ok(())
@@ -186,6 +258,7 @@ fn parse() -> AppResult<Catalog> {
     let ing: IngredientsFile = serde_json::from_str(INGREDIENTS_JSON).map_err(bad)?;
     let rec: RecipesFile = serde_json::from_str(RECIPES_JSON).map_err(bad)?;
     let photos: HashMap<String, RecipePhoto> = serde_json::from_str(PHOTOS_JSON).map_err(bad)?;
+    let videos: VideosFile = serde_json::from_str(VIDEOS_JSON).map_err(bad)?;
     if ing.catalog_version != rec.catalog_version {
         return Err(AppError::State(
             "catálogo de recetas: versiones distintas".into(),
@@ -200,6 +273,14 @@ fn parse() -> AppResult<Catalog> {
             .collect(),
         recipes: rec.recipes,
         photos,
+        videos: videos
+            .videos
+            .into_iter()
+            .flat_map(|e| {
+                let video = e.video;
+                e.recipes.into_iter().map(move |r| (r, video.clone()))
+            })
+            .collect(),
     };
     validate(&c)?;
     Ok(c)
@@ -212,6 +293,26 @@ pub fn catalog() -> AppResult<&'static Catalog> {
         .get_or_init(|| parse().map_err(|e| e.to_string()))
         .as_ref()
         .map_err(|e| AppError::State(e.clone()))
+}
+
+/// Ingredientes del recetario que citan un registro (fuente + ID en la fuente).
+pub fn defs_for_source(
+    source_id: &str,
+    fdc_id: &str,
+) -> AppResult<&'static [&'static RecipeIngredientDef]> {
+    type ById = HashMap<&'static str, Vec<&'static RecipeIngredientDef>>;
+    static INDEX: OnceLock<HashMap<&'static str, ById>> = OnceLock::new();
+    let c = catalog()?;
+    let index = INDEX.get_or_init(|| {
+        let mut m: HashMap<&str, ById> = HashMap::new();
+        for d in c.ingredients.values() {
+            let by_id = m.entry(&d.source_id).or_default();
+            by_id.entry(&d.fdc_id).or_default().push(d);
+        }
+        m
+    });
+    let found = index.get(source_id).and_then(|m| m.get(fdc_id));
+    Ok(found.map_or(&[], Vec::as_slice))
 }
 
 /// Ingrediente de una receta, quizá adaptado (sustituido por otro registro del mismo rol).
@@ -289,11 +390,37 @@ mod tests {
         assert_eq!(kinds.len(), 7);
     }
 
+    /// Los elaborados cuya composición depende de la marca se dejan sin datos a propósito: los
+    /// rellena el usuario. El resto lleva concepto del catálogo o datos propios, nunca ambos.
+    #[test]
+    fn alergenos_propios_solo_donde_no_hay_concepto() {
+        let c = catalog().unwrap();
+        let mut unknown: Vec<&str> = vec![];
+        for d in c.ingredients.values() {
+            assert!(
+                d.origin.is_none() || d.concept_id.is_none(),
+                "{} con datos duplicados",
+                d.key
+            );
+            assert!(d.origin.is_some() || d.allergens.is_empty(), "{}", d.key);
+            if d.origin.is_none() && d.concept_id.is_none() {
+                unknown.push(&d.key);
+            }
+        }
+        assert!(unknown.len() <= 17, "{unknown:?}");
+        assert_eq!(
+            c.def("barley-cooked").allergens,
+            vec![Allergen::GlutenCereals]
+        );
+        assert!(c.def("rice-noodles-cooked").allergens.is_empty());
+        assert_eq!(c.def("feta").allergens, vec![Allergen::Milk]);
+    }
+
     #[test]
     fn conceptos_citados_existen_en_el_catalogo() {
         let conn = crate::db::open_in_memory();
         for d in catalog().unwrap().ingredients.values() {
-            if let Some(cid) = &d.concept_id {
+            for cid in d.concept_id.iter().chain(&d.related_concept_ids) {
                 let kind: String = conn
                     .query_row("SELECT kind FROM food WHERE id = ?1", [cid], |r| r.get(0))
                     .unwrap_or_else(|_| panic!("concepto inexistente {cid}"));
@@ -310,12 +437,77 @@ mod tests {
             ingredients: c.ingredients.clone(),
             recipes: vec![c.recipes[0].clone()],
             photos: HashMap::new(),
+            videos: HashMap::new(),
         };
         bad.recipes[0].ingredients[0].grams = 0.0;
         assert!(validate(&bad).is_err());
         bad.recipes[0].ingredients[0].grams = 10.0;
         bad.recipes[0].ingredients[0].key = "no-existe".into();
         assert!(validate(&bad).is_err());
+    }
+
+    /// Duración en segundos según la cabecera `mvhd` (versión 0) de un MP4.
+    fn mp4_seconds(bytes: &[u8]) -> f64 {
+        let at = bytes.windows(4).position(|w| w == b"mvhd").expect("mvhd") + 4;
+        assert_eq!(bytes[at], 0, "mvhd de versión distinta de 0");
+        let u32_at = |o: usize| u32::from_be_bytes(bytes[at + o..at + o + 4].try_into().unwrap());
+        f64::from(u32_at(16)) / f64::from(u32_at(12))
+    }
+
+    #[test]
+    fn videos_incluidos_breves_y_sin_recetas_repetidas() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../public/recipe-videos");
+        let credits = std::fs::read_to_string(dir.join("ATTRIBUTION.md")).unwrap();
+        let file: VideosFile = serde_json::from_str(VIDEOS_JSON).unwrap();
+        let mut recipes = HashSet::new();
+        for e in &file.videos {
+            let v = &e.video;
+            let mp4 =
+                std::fs::read(dir.join(&v.file)).unwrap_or_else(|_| panic!("falta {}", v.file));
+            assert!(mp4_seconds(&mp4) < 60.0, "{} dura 60 s o más", v.file);
+            assert!(dir.join(&v.poster).is_file(), "falta {}", v.poster);
+            assert!(
+                !v.author.trim().is_empty() && !v.license.trim().is_empty(),
+                "{}",
+                v.id
+            );
+            assert!(credits.contains(&v.source_url), "{} sin crédito", v.id);
+            assert!(!e.recipes.is_empty(), "{} sin recetas", v.id);
+            for r in &e.recipes {
+                assert!(recipes.insert(r), "{r} tiene más de un vídeo");
+            }
+        }
+    }
+
+    /// `showsAnimalFoods` marca los vídeos en los que se ve carne, pescado, huevo o lácteos.
+    #[test]
+    fn recetas_vegetales_sin_videos_con_alimentos_animales() {
+        let conn = crate::db::open_in_memory();
+        let c = catalog().unwrap();
+        let has_animal = |recipe: &str| {
+            c.recipe(recipe).unwrap().ingredients.iter().any(|i| {
+                let d = c.def(&i.key);
+                let concept_origin = d.concept_id.as_ref().and_then(|cid| {
+                    conn.query_row("SELECT origin FROM food WHERE id = ?1", [cid], |r| {
+                        r.get::<_, Option<String>>(0)
+                    })
+                    .unwrap()
+                });
+                d.origin.is_some_and(|o| o != Origin::Plant)
+                    || concept_origin.is_some_and(|o| o != "plant")
+            })
+        };
+        assert!(has_animal("chicken-plate-veg") && !has_animal("black-bean-tacos"));
+        let file: serde_json::Value = serde_json::from_str(VIDEOS_JSON).unwrap();
+        for v in file["videos"].as_array().unwrap() {
+            let shows = v["showsAnimalFoods"]
+                .as_bool()
+                .unwrap_or_else(|| panic!("{} sin showsAnimalFoods", v["id"]));
+            for r in v["recipes"].as_array().unwrap() {
+                let r = r.as_str().unwrap();
+                assert!(!shows || has_animal(r), "{r} es vegetal y {} no", v["id"]);
+            }
+        }
     }
 
     #[test]

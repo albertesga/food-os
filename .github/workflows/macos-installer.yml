@@ -1,0 +1,36 @@
+# Genera el instalador de macOS (.dmg universal: Apple Silicon + Intel) y lo deja
+# como artefacto descargable de la ejecución. Sin firma de Apple ni notarización:
+# se firma ad hoc (identidad "-"), que en Apple Silicon es obligatorio para que
+# una app descargada arranque. https://v2.tauri.app/distribute/sign/macos/
+name: Instalador macOS
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: [".github/workflows/macos-installer.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  dmg:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: "aarch64-apple-darwin,x86_64-apple-darwin" }
+      - run: npm ci
+      - name: Construir .dmg universal
+        env:
+          APPLE_SIGNING_IDENTITY: "-"
+        run: npm run tauri build -- --target universal-apple-darwin --bundles dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FOOD-OS-macOS
+          path: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          if-no-files-found: error
+          retention-days: 30

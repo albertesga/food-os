@@ -1,7 +1,7 @@
 //! Mapeo curado de conceptos del catálogo FOOD OS a registros USDA FoodData Central por FDC ID
 //! (`resources/concept-links-usda.csv`). Cada fila cita la fuente y el ID: nunca se vincula por
 //! similitud de nombre (spec food-provenance). Solo rellena vínculos vacíos: no pisa uno del usuario.
-use rusqlite::{params, Connection};
+use rusqlite::{params, Connection, OptionalExtension};
 
 use crate::error::{AppError, AppResult};
 
@@ -48,15 +48,30 @@ pub fn apply(conn: &Connection, jobs: Option<&[i64]>) -> AppResult<usize> {
     Ok(n)
 }
 
-/// La búsqueda encuentra un registro también por el nombre (en español) de su concepto vinculado.
+/// La búsqueda encuentra un registro también por el nombre (en español) de su concepto vinculado y,
+/// si tiene nombre traducido para mostrar, por su nombre original de la fuente.
 pub fn refresh_search_aliases(conn: &Connection, id: &str) -> AppResult<()> {
-    conn.execute(
-        "UPDATE food_fts SET aliases = trim(
+    let row: Option<i64> = conn
+        .prepare_cached("SELECT rowid FROM food_fts WHERE food_id = ?1")?
+        .query_row([id], |r| r.get(0))
+        .optional()?;
+    row.map_or(Ok(()), |row| refresh_search_row(conn, id, row))
+}
+
+/// Como `refresh_search_aliases`, con la fila ya localizada. `food_fts` no tiene índice por
+/// alimento: al actualizar miles, buscar cada uno recorrería la tabla entera cada vez.
+pub(super) fn refresh_search_row(conn: &Connection, id: &str, row: i64) -> AppResult<()> {
+    conn.prepare_cached(
+        "UPDATE food_fts SET
+            name = COALESCE((SELECT COALESCE(display_name_es, name_es) FROM food WHERE id = ?1), name),
+            aliases = trim(
             COALESCE((SELECT group_concat(alias, ' ') FROM food_alias WHERE food_id = ?1), '') || ' ' ||
-            COALESCE((SELECT c.name_es FROM food f JOIN food c ON c.id = f.concept_id WHERE f.id = ?1), ''))
-         WHERE food_id = ?1",
-        [id],
-    )?;
+            COALESCE((SELECT c.name_es FROM food f JOIN food c ON c.id = f.concept_id WHERE f.id = ?1), '') || ' ' ||
+            COALESCE((SELECT name_es FROM food WHERE id = ?1 AND display_name_es IS NOT NULL
+                        AND display_name_es <> name_es), ''))
+         WHERE rowid = ?2",
+    )?
+    .execute(params![id, row])?;
     Ok(())
 }
 

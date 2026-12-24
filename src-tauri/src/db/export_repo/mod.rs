@@ -60,7 +60,7 @@ fn foods(conn: &Connection, custom_only: bool, emit: &mut Emit) -> AppResult<()>
                 f.subcategory_id, f.food_group_id, f.scientific_name, f.edible_portion_pct, f.notes,
                 f.kind, f.source_id, s.name, s.license, s.attribution, f.import_job_id, f.obtained_at,
                 f.created_at, f.verification_status, f.quality, f.confidence,
-                f.derived_from_food_id, f.superseded_by_food_id, f.source_name
+                f.derived_from_food_id, f.superseded_by_food_id, f.source_name, f.display_name_es
          FROM food f JOIN food_source s ON s.id = f.source_id
          WHERE f.kind <> 'concept' {}
          ORDER BY f.id",
@@ -110,6 +110,8 @@ fn foods(conn: &Connection, custom_only: bool, emit: &mut Emit) -> AppResult<()>
         emit(json!({
             "food_id": id,
             "name": r.get::<_, String>(1)?,
+            // Nombre en español para mostrar (traducción curada); `name` es el original de la fuente.
+            "display_name_es": r.get::<_, Option<String>>(25)?,
             "source_food_id": r.get::<_, Option<String>>(2)?,
             "preparation_state": r.get::<_, String>(3)?,
             "basis": r.get::<_, String>(4)?,
@@ -157,9 +159,10 @@ fn meals(conn: &Connection, emit: &mut Emit) -> AppResult<()> {
          FROM meal_version WHERE meal_id = ?1 ORDER BY version_no",
     )?;
     let mut ist = conn.prepare_cached(
-        "SELECT i.position, i.food_id, f.name_es, f.source_id, f.source_food_id, f.preparation_state,
-                f.basis, i.role, q.amount, q.unit, q.portion_label, q.measured_as, q.weighed_state,
-                q.edible_amount, i.locked, q.user_yield_pct, q.label_net_g, q.label_drained_g
+        "SELECT i.position, i.food_id, COALESCE(f.display_name_es, f.name_es), f.source_id, f.source_food_id,
+                f.preparation_state, f.basis, i.role, q.amount, q.unit, q.portion_label, q.measured_as,
+                q.weighed_state, q.edible_amount, i.locked, q.user_yield_pct, q.label_net_g, q.label_drained_g,
+                f.name_es
          FROM meal_ingredient i
          JOIN meal_ingredient_quantity q ON q.version_id = i.version_id AND q.position = i.position
          JOIN food f ON f.id = i.food_id
@@ -214,6 +217,7 @@ fn meals(conn: &Connection, emit: &mut Emit) -> AppResult<()> {
                         "position": r.get::<_, i64>(0)?,
                         "food_id": r.get::<_, String>(1)?,
                         "food_name": r.get::<_, String>(2)?,
+                        "food_name_original": r.get::<_, String>(18)?,
                         "source_id": r.get::<_, String>(3)?,
                         "source_food_id": r.get::<_, Option<String>>(4)?,
                         "preparation_state": r.get::<_, String>(5)?,
@@ -511,6 +515,7 @@ fn csv_spec(d: Dataset) -> CsvSpec {
                 "item.position",
                 "item.food_id",
                 "item.food_name",
+                "item.food_name_original",
                 "item.source_id",
                 "item.source_food_id",
                 "item.preparation_state",

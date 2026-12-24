@@ -17,7 +17,7 @@ use crate::domain::recipes::advisor::{self, Adaptation, AdvisorItem, FocusItem, 
 use crate::domain::recipes::affinity::{self, RecipeFit, ScoredItem};
 use crate::domain::recipes::{
     self, catalog, Catalog, Difficulty, Recipe, RecipeIngredientDef, RecipeKind, RecipePhoto,
-    Substitution,
+    RecipeVideo, Substitution,
 };
 use crate::error::{AppError, AppResult};
 
@@ -33,14 +33,16 @@ pub struct NutritionSummary {
     pub fiber_g: Option<f64>,
 }
 
-#[derive(Debug, Clone, Serialize)]
+/// Ingrediente para la ilustración del plato (nombre, rol y peso).
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct RoleGrams {
+pub struct PlateBit {
+    pub name: String,
     pub role: CulinaryRole,
     pub grams: f64,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RecipeSummary {
     pub id: String,
@@ -51,13 +53,14 @@ pub struct RecipeSummary {
     pub difficulty: Difficulty,
     pub tags: Vec<String>,
     pub ingredient_names: Vec<String>,
-    /// Gramos por rol (de la receta), para la ilustración.
-    pub roles: Vec<RoleGrams>,
+    /// Ingredientes de la receta, para la ilustración cuando no hay foto.
+    pub plate: Vec<PlateBit>,
     pub fit: RecipeFit,
     /// `None` si falta importar algún registro citado.
     pub per_serving: Option<NutritionSummary>,
     pub missing_sources: Vec<String>,
     pub photo: Option<RecipePhoto>,
+    pub video: Option<RecipeVideo>,
     pub focus_uses: Vec<String>,
 }
 
@@ -99,6 +102,7 @@ pub struct RecipeDetail {
     pub evaluation: Option<MealEvaluation>,
     pub missing_sources: Vec<String>,
     pub photo: Option<RecipePhoto>,
+    pub video: Option<RecipeVideo>,
     pub adaptations: Vec<RecipeAdaptation>,
     pub focus_uses: Vec<String>,
 }
@@ -161,35 +165,29 @@ fn facts(
     food_id: Option<&str>,
 ) -> AppResult<FoodFacts> {
     if let Some(id) = food_id {
+        // `food_facts` ya une lo que el recetario sabe del registro (alérgenos, origen, parentesco).
         let mut f = food_facts(conn, id)?;
         if f.concept_id.is_none() {
-            if let Some(c) = &d.concept_id {
-                f.concept_id = Some(c.clone());
-                // Hereda alérgenos y origen del concepto citado por la receta.
-                let cf = food_facts(conn, c)?;
-                f.allergens.extend(cf.allergens);
-                f.allergens.sort_by_key(|a| a.as_str());
-                f.allergens.dedup();
-                if f.origin.is_none() {
-                    f.origin = cf.origin;
-                }
-            }
+            f.concept_id.clone_from(&d.concept_id);
         }
         return Ok(f);
     }
     if let Some(c) = &d.concept_id {
-        return food_facts(conn, c);
+        let mut f = food_facts(conn, c)?;
+        f.related.extend(d.related_concept_ids.iter().cloned());
+        return Ok(f);
     }
     Ok(FoodFacts {
         id: format!("recipe-ingredient:{}", d.key),
         name: d.name_es.clone(),
         concept_id: None,
+        related: d.related_concept_ids.clone(),
         category: None,
         food_group_id: None,
         brand: None,
         preparation_state: "unspecified".into(),
-        allergens: Vec::new(),
-        origin: None,
+        allergens: d.allergens.clone(),
+        origin: d.origin,
         data_status: DataStatus::Unverified,
     })
 }
@@ -500,25 +498,22 @@ fn with_records(
 // ── Consultas ────────────────────────────────────────────────────────────────
 
 fn summary(
-    conn: &Connection,
     c: &Catalog,
     r: &Recipe,
     res: &Resolved,
     nutrition: Option<NutritionSummary>,
     focus_uses: Vec<String>,
 ) -> AppResult<RecipeSummary> {
-    let mut roles: Vec<RoleGrams> = Vec::new();
-    for it in &r.ingredients {
-        let role = c.def(&it.key).role;
-        match roles.iter_mut().find(|g| g.role == role) {
-            Some(g) => g.grams += it.grams,
-            None => roles.push(RoleGrams {
-                role,
-                grams: it.grams,
-            }),
-        }
-    }
-    let _ = conn;
+    let plate = r
+        .ingredients
+        .iter()
+        .zip(&res.names)
+        .map(|(it, name)| PlateBit {
+            name: name.clone(),
+            role: c.def(&it.key).role,
+            grams: it.grams,
+        })
+        .collect();
     Ok(RecipeSummary {
         id: r.id.clone(),
         name: r.name.clone(),
@@ -528,11 +523,12 @@ fn summary(
         difficulty: r.difficulty,
         tags: r.tags.clone(),
         ingredient_names: res.names.clone(),
-        roles,
+        plate,
         fit: fit_of(c, r, res),
         per_serving: nutrition,
         missing_sources: missing_sources(c, r, res),
         photo: c.photos.get(&r.id).cloned(),
+        video: c.videos.get(&r.id).cloned(),
         focus_uses,
     })
 }
@@ -562,7 +558,7 @@ pub fn list(conn: &Connection) -> AppResult<Vec<RecipeSummary>> {
             }
         };
         let uses = advisor::advise(&advisor_items(c, r, &res), &focus, 50.0).uses;
-        out.push(summary(conn, c, r, &res, n, uses)?);
+        out.push(summary(c, r, &res, n, uses)?);
     }
     Ok(out)
 }
@@ -595,9 +591,11 @@ pub fn detail(conn: &Connection, id: &str, subs: &[Substitution]) -> AppResult<R
         let food_id = res.food_ids[i].clone();
         let source_description = match &food_id {
             Some(fid) => conn
-                .query_row("SELECT name_es FROM food WHERE id = ?1", [fid], |r| {
-                    r.get(0)
-                })
+                .query_row(
+                    "SELECT COALESCE(display_name_es, name_es) FROM food WHERE id = ?1",
+                    [fid],
+                    |r| r.get(0),
+                )
                 .optional()?,
             None => None,
         };
@@ -623,6 +621,7 @@ pub fn detail(conn: &Connection, id: &str, subs: &[Substitution]) -> AppResult<R
         ingredients,
         missing_sources: missing_sources(c, r, &res),
         photo: c.photos.get(&r.id).cloned(),
+        video: c.videos.get(&r.id).cloned(),
         adaptations: with_records(conn, advice.adaptations, &res)?,
         focus_uses: advice.uses,
         fit,
@@ -760,4 +759,4 @@ pub fn builder_draft(
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

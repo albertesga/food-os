@@ -7,7 +7,7 @@ Encontrar alimentos rápido por texto, clasificación, código de barras, marca 
 ## Requirements
 
 ### Requirement: Búsqueda por texto
-El sistema SHALL buscar por nombre, alias, marca y nombre del concepto del catálogo vinculado, sin distinguir mayúsculas ni tildes, con coincidencia por prefijo de palabra, y ordenar los resultados por relevancia y prioridad de fuente.
+El sistema SHALL buscar por nombre, nombre original de la fuente, alias, marca y nombre del concepto del catálogo vinculado, sin distinguir mayúsculas ni tildes, con coincidencia por prefijo de palabra, y ordenar los resultados por relevancia y prioridad de fuente.
 
 #### Scenario: Alias sin tilde
 - **WHEN** el usuario busca "platano" y "banana" es alias de "Plátano"
@@ -16,7 +16,12 @@ El sistema SHALL buscar por nombre, alias, marca y nombre del concepto del catá
 #### Scenario: Nombre del catálogo en español
 - **GIVEN** FDC 2646170 vinculado al concepto «Pechuga de pollo»
 - **WHEN** el usuario busca "pechuga pollo"
-- **THEN** aparece «Chicken, breast, boneless, skinless, raw»
+- **THEN** aparece el registro FDC 2646170, mostrado con su nombre en español
+
+#### Scenario: Nombre original en inglés
+- **GIVEN** FDC 2646170 con nombre original «Chicken, breast, boneless, skinless, raw»
+- **WHEN** el usuario busca "chicken breast"
+- **THEN** aparece el registro FDC 2646170
 
 ### Requirement: Búsqueda por clasificación, código de barras y marca
 El sistema SHALL filtrar por categoría, subcategoría, grupo de alimentos, estado de preparación, tipo de registro, fuente y marca, y SHALL encontrar un alimento por código de barras exacto.

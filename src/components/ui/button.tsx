@@ -9,8 +9,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-brand text-white hover:bg-brand/90 shadow-sm',
-        accent: 'bg-accent text-white hover:bg-accent/90 shadow-sm',
+        default: 'bg-brand text-white hover:brightness-110 shadow-sm',
+        accent: 'bg-accent text-white hover:brightness-92 shadow-sm',
         outline: 'border border-line bg-card hover:bg-brand-soft',
         ghost: 'hover:bg-brand-soft',
         danger: 'bg-danger text-white hover:bg-danger/90',

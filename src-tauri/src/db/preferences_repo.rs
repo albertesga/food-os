@@ -25,6 +25,7 @@ use crate::domain::preferences::{
     check_level_allowed, evaluate, Availability, DataStatus, ExclusionRule, FoodFacts,
     PreferenceContext, PreferenceRule, PrepStyle, RuleScope, Verdict, MAX_VALUE_LEN,
 };
+use crate::domain::recipes::defs_for_source;
 use crate::error::{AppError, AppResult};
 
 pub const MAX_BULK: usize = 500;
@@ -155,11 +156,13 @@ pub fn food_facts(conn: &Connection, id: &str) -> AppResult<FoodFacts> {
         Option<String>,
         Option<String>,
         Option<String>,
+        String,
+        Option<String>,
     );
     let row: Row = conn
         .prepare_cached(
-            "SELECT f.name_es, f.kind, f.concept_id, f.category, f.food_group_id, f.brand, f.preparation_state,
-                    f.origin, c.origin, rv.origin, rv.allergens_json
+            "SELECT COALESCE(f.display_name_es, f.name_es), f.kind, f.concept_id, f.category, f.food_group_id, f.brand, f.preparation_state,
+                    f.origin, c.origin, rv.origin, rv.allergens_json, f.source_id, f.source_food_id
              FROM food f LEFT JOIN food c ON c.id = f.concept_id
              LEFT JOIN food_restriction_review rv ON rv.food_id = f.id WHERE f.id = ?1",
         )?
@@ -176,6 +179,8 @@ pub fn food_facts(conn: &Connection, id: &str) -> AppResult<FoodFacts> {
                 r.get(8)?,
                 r.get(9)?,
                 r.get(10)?,
+                r.get(11)?,
+                r.get(12)?,
             ))
         })
         .optional()?
@@ -192,8 +197,31 @@ pub fn food_facts(conn: &Connection, id: &str) -> AppResult<FoodFacts> {
         c_origin,
         rv_origin,
         rv_json,
+        source_id,
+        source_food_id,
     ) = row;
+    // Lo que el recetario sabe del registro que cita vale en toda la app, no solo en la receta.
+    let defs = match &source_food_id {
+        Some(fdc) if kind != "concept" => defs_for_source(&source_id, fdc)?,
+        _ => &[],
+    };
     let mut allergens = allergens_of(conn, id)?;
+    let mut related: Vec<String> = Vec::new();
+    let mut def_origin: Option<Origin> = None;
+    for d in defs {
+        allergens.extend(&d.allergens);
+        related.extend(d.related_concept_ids.iter().cloned());
+        def_origin = def_origin.or(d.origin);
+        if let Some(c) = &d.concept_id {
+            allergens.extend(allergens_of(conn, c)?);
+            related.push(c.clone());
+            if def_origin.is_none() {
+                def_origin = concept_origin(conn, c)?;
+            }
+        }
+    }
+    related.sort();
+    related.dedup();
     if let Some(c) = &concept_id {
         allergens.extend(allergens_of(conn, c)?);
     }
@@ -207,7 +235,8 @@ pub fn food_facts(conn: &Connection, id: &str) -> AppResult<FoodFacts> {
         .as_deref()
         .or((own_origin != "unknown").then_some(own_origin.as_str()))
         .or(c_origin.as_deref())
-        .and_then(enum_parse::<Origin>);
+        .and_then(enum_parse::<Origin>)
+        .or(def_origin);
     let data_status = if kind == "concept" {
         DataStatus::Catalog
     } else if rv_origin.is_some() {
@@ -219,6 +248,7 @@ pub fn food_facts(conn: &Connection, id: &str) -> AppResult<FoodFacts> {
         id: id.to_string(),
         name,
         concept_id,
+        related,
         category: (category != UNCATEGORIZED).then_some(category),
         food_group_id: group,
         brand,
@@ -227,6 +257,14 @@ pub fn food_facts(conn: &Connection, id: &str) -> AppResult<FoodFacts> {
         origin,
         data_status,
     })
+}
+
+fn concept_origin(conn: &Connection, id: &str) -> AppResult<Option<Origin>> {
+    let o: Option<String> = conn
+        .prepare_cached("SELECT origin FROM food WHERE id = ?1")?
+        .query_row([id], |r| r.get(0))
+        .optional()?;
+    Ok(o.as_deref().and_then(enum_parse::<Origin>))
 }
 
 pub fn verdict(conn: &Connection, ctx: &PreferenceContext, id: &str) -> AppResult<Verdict> {
@@ -587,6 +625,16 @@ pub fn clear_review(conn: &Connection, id: &str) -> AppResult<()> {
         [id],
     )?;
     Ok(())
+}
+
+/// Nombre (en inglés) del grupo de la fuente, usado para proponer alérgenos probables.
+pub fn group_name_of(conn: &Connection, id: &str) -> AppResult<Option<String>> {
+    Ok(conn
+        .prepare_cached(
+            "SELECT g.name FROM food f JOIN food_group g ON g.id = f.food_group_id WHERE f.id = ?1",
+        )?
+        .query_row([id], |r| r.get(0))
+        .optional()?)
 }
 
 pub fn get_review_hint(conn: &Connection, id: &str) -> AppResult<ReviewHint> {

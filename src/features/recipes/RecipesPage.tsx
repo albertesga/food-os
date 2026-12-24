@@ -7,71 +7,100 @@ import { Notice } from '@/components/ui/notice';
 import { api, errorMessage, qk } from '@/lib/ipc';
 import { MAX_FOCUS, MIN_FOCUS_HINT, RECIPE_KINDS, recipeApi, rk, type RecipeKind, type RecipeSummary } from '@/lib/recipes';
 import { cn, normalize } from '@/lib/utils';
+import { useNav } from '@/lib/nav';
+import { useRecipes } from './queries';
 import { RecipeCard } from './RecipeCard';
-import { RecipeDetail } from './RecipeDetail';
+import { RecipeImage } from './RecipeImage';
 
 type Tab = 'library' | 'advisor';
-type Sort = 'affinity' | 'time' | 'kcal' | 'name';
 
 function matches(r: RecipeSummary, text: string): boolean {
   if (!text) return true;
   const t = normalize(text);
   return normalize(r.name).includes(t) || r.ingredientNames.some((n) => normalize(n).includes(t)) || r.tags.some((g) => normalize(g).includes(t));
 }
+/** Más afines primero; a igualdad, las que tienen foto. */
+function byAffinity(a: RecipeSummary, b: RecipeSummary): number {
+  return (b.fit.affinityPct ?? -1) - (a.fit.affinityPct ?? -1) || Number(!!b.photo) - Number(!!a.photo) || a.name.localeCompare(b.name);
+}
 
-function Library({ selected, onOpen }: { selected: string | null; onOpen: (id: string) => void }) {
-  const list = useQuery({ queryKey: rk.list, queryFn: recipeApi.list });
+/** Fila horizontal con unas pocas recetas y acceso al resto. */
+function Shelf({ title, items, onAll }: { title: string; items: RecipeSummary[]; onAll?: () => void }) {
+  const open = useNav((s) => s.openRecipe);
+  if (items.length === 0) return null;
+  return (
+    <section aria-label={title}>
+      <div className="mb-3 flex items-baseline justify-between">
+        <h2 className="text-xl font-bold">{title}</h2>
+        {onAll && <button type="button" onClick={onAll} className="cursor-pointer text-sm text-brand underline-offset-4 hover:underline">Ver todas</button>}
+      </div>
+      <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4">
+        {items.slice(0, 4).map((r) => <RecipeCard key={r.id} r={r} onOpen={() => open({ id: r.id })} />)}
+      </div>
+    </section>
+  );
+}
+
+type Quick = 'fast' | 'video';
+
+function Library() {
+  const list = useRecipes();
+  const open = useNav((s) => s.openRecipe);
   const [text, setText] = useState('');
-  const [kind, setKind] = useState<RecipeKind | 'all'>('all');
-  const [onlySuitable, setOnlySuitable] = useState(false);
-  const [maxMin, setMaxMin] = useState<number | null>(null);
-  const [sort, setSort] = useState<Sort>('affinity');
-  const items = useMemo(() => {
-    const out = (list.data ?? []).filter((r) => (kind === 'all' || r.kind === kind) && (!onlySuitable || r.fit.suitable) && (maxMin == null || r.minutes <= maxMin) && matches(r, text));
-    const aff = (r: RecipeSummary) => (r.fit.blocks.length ? -1 : r.fit.affinityPct ?? 0);
-    return out.sort((a, b) =>
-      sort === 'affinity' ? aff(b) - aff(a) || a.name.localeCompare(b.name)
-        : sort === 'time' ? a.minutes - b.minutes
-          : sort === 'kcal' ? (a.perServing?.energyKcal ?? 1e9) - (b.perServing?.energyKcal ?? 1e9)
-            : a.name.localeCompare(b.name));
-  }, [list.data, kind, onlySuitable, maxMin, text, sort]);
+  const [kind, setKind] = useState<RecipeKind | null>(null);
+  const [quick, setQuick] = useState<Quick | null>(null);
+  const [all, setAll] = useState(false);
+  const [blocked, setBlocked] = useState(false);
+  const { ok, hidden } = useMemo(() => {
+    const data = [...(list.data ?? [])].sort(byAffinity);
+    return { ok: data.filter((r) => r.fit.blocks.length === 0), hidden: data.filter((r) => r.fit.blocks.length > 0) };
+  }, [list.data]);
+  const pool = blocked ? [...ok, ...hidden] : ok;
+  const items = pool.filter((r) => (kind == null || r.kind === kind) && (quick !== 'fast' || r.minutes <= 15) && (quick !== 'video' || r.video) && matches(r, text));
+  const browsing = !text && kind == null && quick == null && !all;
 
   if (list.error) return <Notice tone="danger">{errorMessage(list.error)}</Notice>;
-  if (!list.data) return <div className="flex h-40 items-center justify-center text-muted"><Loader2 className="animate-spin" /> <span className="ml-2 text-sm">Calculando recetas…</span></div>;
-  const missing = list.data.some((r) => r.missingSources.length > 0);
+  if (!list.data) return <div className="flex h-60 items-center justify-center text-muted"><Loader2 className="animate-spin" /> <span className="ml-2 text-sm">Calculando recetas…</span></div>;
+  const chip = (on: boolean) => cn('h-9 cursor-pointer rounded-full border px-3 text-sm transition-colors', on ? 'border-brand bg-brand text-white' : 'border-line bg-card hover:border-brand/50');
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="relative min-w-56 flex-1">
-          <Search className="absolute left-3 top-3 size-4 text-muted" aria-hidden />
-          <Input aria-label="Buscar recetas" placeholder="Buscar por nombre, ingrediente o etiqueta" value={text} onChange={(e) => setText(e.target.value)} className="pl-9" />
+    <div className="space-y-7">
+      <div className="space-y-3">
+        <div className="relative">
+          <Search className="absolute top-4 left-4 size-5 text-muted" aria-hidden />
+          <Input aria-label="Buscar recetas" placeholder="Busca un plato o un ingrediente: salmón, lentejas, aguacate…" value={text} onChange={(e) => setText(e.target.value)} className="h-13 rounded-2xl pl-12 text-base" />
         </div>
-        <select aria-label="Tiempo máximo" className="h-11 rounded-xl border border-line bg-card px-3 text-sm" value={maxMin ?? ''} onChange={(e) => setMaxMin(e.target.value ? Number(e.target.value) : null)}>
-          <option value="">Cualquier tiempo</option>
-          <option value="15">≤ 15 min</option>
-          <option value="30">≤ 30 min</option>
-          <option value="45">≤ 45 min</option>
-        </select>
-        <select aria-label="Ordenar" className="h-11 rounded-xl border border-line bg-card px-3 text-sm" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-          <option value="affinity">Más afines primero</option>
-          <option value="time">Más rápidas</option>
-          <option value="kcal">Menos energía</option>
-          <option value="name">Nombre</option>
-        </select>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={onlySuitable} onChange={(e) => setOnlySuitable(e.target.checked)} /> Solo aptas</label>
+        <div role="group" aria-label="Filtros" className="flex flex-wrap gap-2">
+          <button type="button" aria-pressed={quick === 'fast'} onClick={() => setQuick(quick === 'fast' ? null : 'fast')} className={chip(quick === 'fast')}>15 min</button>
+          <button type="button" aria-pressed={quick === 'video'} onClick={() => setQuick(quick === 'video' ? null : 'video')} className={chip(quick === 'video')}>Con vídeo</button>
+          {(Object.keys(RECIPE_KINDS) as RecipeKind[]).map((k) => (
+            <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(kind === k ? null : k)} className={chip(kind === k)}>{RECIPE_KINDS[k]}</button>
+          ))}
+        </div>
       </div>
-      <div role="group" aria-label="Tipo de receta" className="flex flex-wrap gap-1.5">
-        {(['all', ...Object.keys(RECIPE_KINDS)] as (RecipeKind | 'all')[]).map((k) => (
-          <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)} className={cn('rounded-full border px-3 py-1 text-xs', kind === k ? 'border-brand bg-brand-soft font-semibold text-brand' : 'border-line hover:bg-line/40')}>
-            {k === 'all' ? `Todas (${list.data.length})` : RECIPE_KINDS[k]}
-          </button>
-        ))}
-      </div>
-      {missing && <Notice>Algunas recetas no muestran energía porque falta importar USDA Foundation o SR Legacy (Alimentos › Fuentes).</Notice>}
-      <p className="text-xs text-muted">{items.length} recetas. Afinidad = estimación de FOOD OS según tus preferencias; no es una valoración nutricional.</p>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(190px,1fr))] gap-3">
-        {items.map((r) => <RecipeCard key={r.id} r={r} selected={selected === r.id} onOpen={() => onOpen(r.id)} />)}
-      </div>
+      {browsing ? (
+        <>
+          <Shelf title="Para ti" items={ok.filter((r) => r.kind !== 'breakfast' && r.kind !== 'snack')} onAll={() => setAll(true)} />
+          <Shelf title="Aprende la técnica en vídeo" items={ok.filter((r) => r.video)} onAll={() => setQuick('video')} />
+          <Shelf title="Listas en 15 minutos" items={ok.filter((r) => r.minutes <= 15 && r.kind !== 'breakfast' && r.kind !== 'snack').sort((a, b) => Number(!!b.photo) - Number(!!a.photo))} onAll={() => setQuick('fast')} />
+          <Shelf title="Para empezar el día" items={ok.filter((r) => r.kind === 'breakfast')} onAll={() => setKind('breakfast')} />
+          <Shelf title="De cuchara" items={ok.filter((r) => r.kind === 'spoon')} onAll={() => setKind('spoon')} />
+          <Button variant="outline" size="lg" onClick={() => setAll(true)}>Ver las {ok.length} recetas</Button>
+        </>
+      ) : (
+        <section aria-label="Resultados">
+          <p className="mb-3 text-sm text-muted" aria-live="polite">{items.length} {items.length === 1 ? 'receta' : 'recetas'}{all && <button type="button" onClick={() => setAll(false)} className="ml-3 cursor-pointer text-brand underline-offset-4 hover:underline">Volver a la portada</button>}</p>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-x-4 gap-y-6">
+            {items.map((r) => <RecipeCard key={r.id} r={r} onOpen={() => open({ id: r.id })} />)}
+          </div>
+          {items.length === 0 && <Notice>Nada con esos filtros. Prueba con otro ingrediente.</Notice>}
+        </section>
+      )}
+      {hidden.length > 0 && (
+        <p className="text-sm text-muted">
+          {blocked ? 'Se muestran también' : 'Ocultas:'} {hidden.length} {hidden.length === 1 ? 'receta que no encaja' : 'recetas que no encajan'} con tus restricciones.{' '}
+          <button type="button" onClick={() => { setBlocked(!blocked); if (!blocked) setAll(true); }} className="cursor-pointer text-brand underline-offset-4 hover:underline">{blocked ? 'Ocultarlas' : 'Mostrarlas'}</button>
+        </p>
+      )}
     </div>
   );
 }
@@ -121,7 +150,8 @@ function FocusEditor() {
   );
 }
 
-function Advisor({ selected, onOpen }: { selected: string | null; onOpen: (id: string) => void }) {
+function Advisor() {
+  const open = useNav((s) => s.openRecipe);
   const focus = useQuery({ queryKey: rk.focus, queryFn: recipeApi.listFocus });
   const recs = useQuery({ queryKey: [...rk.recommend, focus.data?.map((f) => f.conceptId).join(',')], queryFn: recipeApi.recommend, enabled: !!focus.data?.length });
   return (
@@ -133,20 +163,18 @@ function Advisor({ selected, onOpen }: { selected: string | null; onOpen: (id: s
       {recs.data && (
         <section aria-label="Qué preparo" className="space-y-2">
           <h2 className="text-base font-semibold">Qué preparo</h2>
-          <p className="text-xs text-muted">Orden de FOOD OS: 60 % cuánto de la receta (en peso, sin condimentos) son tus ingredientes y 40 % afinidad con tus preferencias. Abre una receta para ver los pasos y las adaptaciones propuestas.</p>
+          <p className="text-xs text-muted">Primero las que más usan lo que has elegido (60 %) y más encajan con tus gustos (40 %).</p>
           {recs.data.length === 0 && <Notice>No hay recetas aptas con estos ingredientes.</Notice>}
-          <ol className="space-y-2">
-            {recs.data.map((x, i) => (
+          <ol className="grid gap-3 lg:grid-cols-2">
+            {recs.data.map((x) => (
               <li key={x.recipe.id}>
-                <button type="button" onClick={() => onOpen(x.recipe.id)} aria-pressed={selected === x.recipe.id} className={cn('flex w-full items-start gap-3 rounded-2xl border bg-card p-3 text-left hover:shadow-sm', selected === x.recipe.id ? 'border-brand' : 'border-line')}>
-                  <span className="mt-0.5 w-5 text-right text-sm font-semibold text-muted">{i + 1}</span>
+                <button type="button" onClick={() => open({ id: x.recipe.id })} className="flex w-full cursor-pointer items-center gap-4 rounded-2xl bg-card p-3 text-left hover:shadow-md">
+                  <RecipeImage photo={x.recipe.photo} plate={x.recipe.plate} format={x.recipe.format} className="h-24 w-28 shrink-0 rounded-xl" thumb />
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold">{x.recipe.name}</p>
-                    <p className="text-xs text-muted">
-                      {Math.round(x.coverage * 100)} % de la receta con tus ingredientes · Afinidad {x.recipe.fit.affinityPct == null ? '—' : `${Math.round(x.recipe.fit.affinityPct)} %`} · {x.recipe.minutes} min
-                    </p>
-                    {x.recipe.focusUses.length > 0 && <p className="text-xs text-brand">Usa: {x.recipe.focusUses.join(', ')}</p>}
-                    {x.adaptations.length > 0 && <p className="text-xs text-muted">Puedes adaptarla: {x.adaptations.map((a) => `${a.fromName} → ${a.toName}`).join('; ')}</p>}
+                    <p className="leading-snug font-semibold">{x.recipe.name}</p>
+                    <p className="mt-0.5 text-xs text-muted">{Math.round(x.coverage * 100)} % con tus ingredientes · {x.recipe.minutes} min</p>
+                    {x.recipe.focusUses.length > 0 && <p className="mt-0.5 text-xs text-brand">Usa: {x.recipe.focusUses.join(', ')}</p>}
+                    {x.adaptations.length > 0 && <p className="mt-0.5 text-xs text-muted">Puedes adaptarla: {x.adaptations.map((a) => `${a.toName} en vez de ${a.fromName.toLowerCase()}`).join('; ')}</p>}
                   </div>
                 </button>
               </li>
@@ -158,30 +186,19 @@ function Advisor({ selected, onOpen }: { selected: string | null; onOpen: (id: s
   );
 }
 
-export function RecipesPage({ onOpenBuilder, onOpenPlanner }: { onOpenBuilder: () => void; onOpenPlanner: () => void }) {
+export function RecipesPage() {
   const [tab, setTab] = useState<Tab>('library');
-  const [selected, setSelected] = useState<string | null>(null);
   return (
-    <div className={cn('grid h-full min-h-0', selected ? 'grid-cols-[minmax(0,1fr)_minmax(380px,520px)]' : 'grid-cols-1')}>
-      <div className="min-h-0 space-y-4 overflow-y-auto p-5">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="text-xl font-semibold">Recetas</h1>
-            <p className="text-sm text-muted">Bowls, ensaladas, platos de cuchara y más, con valores del motor nutricional y tu afinidad.</p>
-          </div>
-          <div role="tablist" aria-label="Vista de recetas" className="flex gap-1 rounded-full bg-line/50 p-1">
-            {([['library', 'Biblioteca'], ['advisor', 'Qué preparo']] as const).map(([t, l]) => (
-              <Button key={t} role="tab" aria-selected={tab === t} size="sm" variant={tab === t ? 'default' : 'ghost'} onClick={() => setTab(t)}>{l}</Button>
-            ))}
-          </div>
+    <div className="mx-auto max-w-6xl space-y-6 px-8 py-7">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h1 className="text-4xl font-extrabold">¿Qué te apetece?</h1>
+        <div role="tablist" aria-label="Vista de recetas" className="flex rounded-full bg-line/60 p-1">
+          {([['library', 'Recetas'], ['advisor', 'Con lo que tengo']] as const).map(([t, l]) => (
+            <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={cn('h-9 cursor-pointer rounded-full px-5 text-sm', tab === t ? 'bg-card font-semibold shadow-sm' : 'text-muted')}>{l}</button>
+          ))}
         </div>
-        {tab === 'library' ? <Library selected={selected} onOpen={setSelected} /> : <Advisor selected={selected} onOpen={setSelected} />}
       </div>
-      {selected && (
-        <aside className="min-h-0 overflow-y-auto border-l border-line bg-card" aria-label="Receta seleccionada">
-          <RecipeDetail key={selected} id={selected} onClose={() => setSelected(null)} onOpenBuilder={onOpenBuilder} onOpenPlanner={onOpenPlanner} />
-        </aside>
-      )}
+      {tab === 'library' ? <Library /> : <Advisor />}
     </div>
   );
 }

@@ -1,12 +1,12 @@
-import { Clock, ShieldAlert } from 'lucide-react';
-import { affinityLabel, RECIPE_KINDS, type RecipeSummary } from '@/lib/recipes';
-import { cn } from '@/lib/utils';
+import { Clock, Play, ShieldAlert } from 'lucide-react';
+import { affinityLabel, type RecipeSummary } from '@/lib/recipes';
+import { cn, fmt } from '@/lib/utils';
 import { RecipeImage } from './RecipeImage';
 
 export function AffinityBadge({ fit, className }: { fit: RecipeSummary['fit']; className?: string }) {
   const blocked = fit.blocks.length > 0;
   const pct = fit.affinityPct;
-  const tone = blocked ? 'bg-danger-soft text-danger' : pct == null ? 'bg-line text-ink' : pct >= 70 ? 'bg-accent text-white' : pct >= 50 ? 'bg-brand text-white' : 'bg-warn-soft text-warn';
+  const tone = blocked ? 'bg-danger-soft text-danger' : pct != null && pct >= 60 ? 'bg-brand text-white' : 'bg-line text-ink';
   return (
     <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold', tone, className)} title="Afinidad estimada por FOOD OS según tus preferencias">
       {blocked && <ShieldAlert className="size-3" aria-hidden />}
@@ -15,34 +15,24 @@ export function AffinityBadge({ fit, className }: { fit: RecipeSummary['fit']; c
   );
 }
 
-const fmt0 = (v: number | null | undefined) => (v == null ? '—' : Math.round(v).toString());
-
-export function RecipeCard({ r, selected, onOpen }: { r: RecipeSummary; selected: boolean; onOpen: () => void }) {
+/** Tarjeta de receta: foto grande, nombre y los dos datos que ayudan a elegir (tiempo y energía). */
+export function RecipeCard({ r, onOpen, className }: { r: RecipeSummary; onOpen: () => void; className?: string }) {
   return (
     <button
       type="button"
       onClick={onOpen}
-      aria-pressed={selected}
-      aria-label={`${r.name}, ${r.fit.blocks.length ? 'no apta' : `afinidad ${affinityLabel(r.fit)}`}`}
-      className={cn('flex flex-col overflow-hidden rounded-2xl border bg-card text-left transition-shadow hover:shadow-md', selected ? 'border-brand ring-2 ring-brand/30' : 'border-line')}
+      aria-label={`${r.name}, ${r.minutes} min, ${r.fit.blocks.length ? 'no apta' : `afinidad ${affinityLabel(r.fit)}`}`}
+      className={cn('group flex cursor-pointer flex-col text-left', className)}
     >
-      <RecipeImage photo={r.photo} roles={r.roles} names={r.ingredientNames} className="aspect-[4/3] w-full" />
-      <div className="flex flex-1 flex-col gap-1.5 p-3">
-        <div className="flex items-center justify-between gap-2 text-[11px] text-muted">
-          <span>{RECIPE_KINDS[r.kind]}</span>
-          <span className="inline-flex items-center gap-1"><Clock className="size-3" aria-hidden />{r.minutes} min</span>
-        </div>
-        <h3 className="line-clamp-2 text-sm font-semibold leading-snug">{r.name}</h3>
-        <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-1">
-          <AffinityBadge fit={r.fit} />
-          {r.perServing ? (
-            <span className="text-xs text-muted">{fmt0(r.perServing.energyKcal)} kcal · {fmt0(r.perServing.proteinG)} g prot.</span>
-          ) : (
-            <span className="text-xs text-muted">Sin calcular</span>
-          )}
-        </div>
-        {r.focusUses.length > 0 && <p className="text-[11px] text-brand">Usa {r.focusUses.length} de tus ingredientes</p>}
-      </div>
+      <span className="relative block w-full overflow-hidden rounded-2xl">
+        <RecipeImage photo={r.photo} plate={r.plate} format={r.format} className="aspect-[4/3] w-full transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none" />
+        {r.video && <span className="absolute right-2 bottom-2 flex items-center gap-1 rounded-full bg-ink/75 px-2 py-1 text-[11px] font-medium text-white"><Play className="size-3 fill-current" aria-hidden /> Vídeo</span>}
+        {r.fit.blocks.length > 0 && <AffinityBadge fit={r.fit} className="absolute top-2 left-2" />}
+      </span>
+      <span className="mt-2.5 line-clamp-2 text-[15px] leading-snug font-semibold">{r.name}</span>
+      <span className="mt-1 flex items-center gap-1 text-xs text-muted">
+        <Clock className="size-3.5" aria-hidden /> {r.minutes} min{r.perServing && ` · ${fmt(r.perServing.energyKcal)} kcal`}
+      </span>
     </button>
   );
 }

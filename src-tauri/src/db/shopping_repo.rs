@@ -12,6 +12,7 @@ use super::repo::now;
 use crate::domain::composition::{enum_parse, Basis, PreparationState};
 use crate::domain::engine::meal::MealResult;
 use crate::domain::planner::dates;
+use crate::domain::recipes::catalog;
 use crate::domain::shopping::cost::{
     compare_metrics, cost_of, CostSum, MealCostComparison, Price, PricePer, PriceSource,
 };
@@ -190,7 +191,7 @@ const UNCATEGORIZED: &str = "uncategorized";
 pub fn load_food_info(conn: &Connection, id: &str) -> AppResult<FoodInfo> {
     let row = conn
         .prepare_cached(
-            "SELECT f.id, f.name_es, f.concept_id, c.name_es, f.category, c.category, g.name,
+            "SELECT f.id, COALESCE(f.display_name_es, f.name_es), f.concept_id, c.name_es, f.category, c.category, g.name,
                     f.preparation_state, f.basis, f.edible_portion_pct, p.group_code, p.preferred_unit,
                     a.prep_minutes
              FROM food f
@@ -578,7 +579,7 @@ pub struct PantryMovementView {
 pub fn list_movements(conn: &Connection, limit: u32) -> AppResult<Vec<PantryMovementView>> {
     let rows = conn
         .prepare(
-            "SELECT m.id, m.food_id, f.name_es, m.delta_g, m.kind, m.created_at
+            "SELECT m.id, m.food_id, COALESCE(f.display_name_es, f.name_es), m.delta_g, m.kind, m.created_at
              FROM pantry_movement m JOIN food f ON f.id = m.food_id ORDER BY m.id DESC LIMIT ?1",
         )?
         .query_map([limit.min(1000)], |r| {
@@ -785,6 +786,9 @@ pub struct ItemView {
     pub id: i64,
     pub food_id: Option<String>,
     pub label: String,
+    /// Nombre corto para la lista sencilla: el de la receta o el del concepto del catálogo.
+    pub short_name: Option<String>,
+    pub emoji: Option<String>,
     pub group: ShoppingGroup,
     pub measure: Measure,
     pub required_qty: Option<f64>,
@@ -962,10 +966,16 @@ pub fn get_list(conn: &Connection, id: i64) -> AppResult<ListView> {
             (None, m) => (None, m.base_unit().to_string()),
         };
         let cost = rem.to_buy.and_then(|q| cost_of(measure, q, price.as_ref()));
+        let (short_name, emoji) = match &row.1 {
+            Some(fid) => short_name(conn, fid)?,
+            None => (None, None),
+        };
         let item = ItemView {
             id: row.0,
             food_id: row.1,
             label: row.2,
+            short_name,
+            emoji,
             group: ShoppingGroup::parse(&row.3).unwrap_or(ShoppingGroup::Other),
             measure,
             required_qty: row.5,
@@ -1005,6 +1015,42 @@ pub fn get_list(conn: &Connection, id: i64) -> AppResult<ListView> {
         (a.group, a.label.to_lowercase(), a.id).cmp(&(b.group, b.label.to_lowercase(), b.id))
     });
     Ok(v)
+}
+
+/// Nombre corto y emoji de un registro importado. El registro completo sigue en `label`.
+fn short_name(conn: &Connection, food_id: &str) -> AppResult<(Option<String>, Option<String>)> {
+    let Some((source, fdc, concept, emoji)) = conn
+        .prepare_cached(
+            "SELECT f.source_id, f.source_food_id, c.name_es, c.emoji
+             FROM food f LEFT JOIN food c ON c.id = f.concept_id WHERE f.id = ?1",
+        )?
+        .query_row([food_id], |r| {
+            Ok((
+                r.get::<_, Option<String>>(0)?,
+                r.get::<_, Option<String>>(1)?,
+                r.get::<_, Option<String>>(2)?,
+                r.get::<_, Option<String>>(3)?,
+            ))
+        })
+        .optional()?
+    else {
+        return Ok((None, None));
+    };
+    let in_recipes = catalog()?
+        .ingredients
+        .values()
+        .filter(|d| Some(&d.source_id) == source.as_ref() && Some(&d.fdc_id) == fdc.as_ref())
+        .min_by(|a, b| a.key.cmp(&b.key));
+    let emoji = match (emoji, in_recipes.and_then(|d| d.concept_id.as_ref())) {
+        (Some(e), _) => Some(e),
+        (None, Some(c)) => conn
+            .prepare_cached("SELECT emoji FROM food WHERE id = ?1")?
+            .query_row([c], |r| r.get(0))
+            .optional()?
+            .flatten(),
+        _ => None,
+    };
+    Ok((in_recipes.map(|d| d.name_es.clone()).or(concept), emoji))
 }
 
 fn list_exists(conn: &Connection, id: i64) -> AppResult<()> {

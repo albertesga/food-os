@@ -15,6 +15,7 @@ import {
   costText, GROUP_LABEL, GROUPS, manualItemSchema, MEASURE_HINT, MEASURE_LABEL, money, PRICE_SOURCE_LABEL, priceSchema, qtyText,
   shk, shoppingApi, STATUS_LABEL, type ExportFormat, type ItemStatus, type ItemView, type ListView, type PlanScope, type RefreshPreview, type ShoppingGroup,
 } from '@/lib/shopping';
+import { copyText } from './copy';
 
 type ScopeKind = PlanScope['kind'];
 const SCOPES: [ScopeKind, string][] = [['day', 'Día'], ['week', 'Semana'], ['entries', 'Comidas elegidas'], ['plan', 'Plan entero']];
@@ -27,20 +28,6 @@ function useInvalidate() {
 function num(s: string): number | null {
   const v = Number(s.replace(',', '.'));
   return s.trim() === '' || !Number.isFinite(v) ? null : v;
-}
-
-/** Copia texto: API del portapapeles y, si falla, selección + copiar. */
-async function copyText(text: string): Promise<void> {
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    ta.remove();
-  }
 }
 
 // ── Generar ────────────────────────────────────────────────────────────────

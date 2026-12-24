@@ -58,6 +58,7 @@ export interface MealDetail {
   favorite: boolean;
   tags: string[];
   image: string | null;
+  recipeId: string | null;
   version: { id: number; versionNo: number; createdAt: string; draft: MealDraft; snapshot: MealEvaluation; groups: GroupSnapshotRow[] };
   versions: VersionSummary[];
 }
@@ -73,6 +74,7 @@ export interface MealSummary {
   favorite: boolean;
   tags: string[];
   hasImage: boolean;
+  recipeId: string | null;
   updatedAt: string;
 }
 export interface MealQuery { text?: string | null; tag?: string | null; favoritesOnly?: boolean }

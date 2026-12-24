@@ -1,242 +1,1106 @@
 {
- "beef-bulgogi-style-bowl": {
-  "file": "beef-bulgogi-style-bowl.jpg",
-  "title": "Korean Beef Bulgogi Rice Bowl (34817154336)",
-  "author": "A Healthier Michigan from Detroit, United States",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_Beef_Bulgogi_Rice_Bowl_(34817154336).jpg"
- },
- "beef-chili": {
-  "file": "beef-chili.jpg",
-  "title": "Bowl of chili",
-  "author": "Carstor",
-  "license": "CC BY-SA 2.5",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bowl_of_chili.jpg"
- },
- "beef-stir-fry": {
-  "file": "beef-stir-fry.jpg",
-  "title": "Beef and broccoli stir fry",
-  "author": "Joy",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beef_and_broccoli_stir_fry.jpg"
- },
- "black-bean-tacos": {
-  "file": "black-bean-tacos.jpg",
-  "title": "Vegetables and Black Bean Tacos (7212559656)",
-  "author": "Jennifer from Vancouver, Canada",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vegetables_and_Black_Bean_Tacos_(7212559656).jpg"
- },
- "chicken-fajitas-plate": {
-  "file": "chicken-fajitas-plate.jpg",
-  "title": "Chicken fajitas - La Hacienda - Sarah Stierch",
-  "author": "Missvain",
-  "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_fajitas_-_La_Hacienda_-_Sarah_Stierch.jpg"
- },
- "chicken-mushroom-cream": {
-  "file": "chicken-mushroom-cream.jpg",
-  "title": "Flickr preppybyday 4843102799--Chicken marsala",
-  "author": "Evan Joshua Swigart (TheCulinaryGeek) from Chicago, Illinois, USA; hometown of Ames, Iowa, USA",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_preppybyday_4843102799--Chicken_marsala.jpg"
- },
- "chicken-shawarma-bowl": {
-  "file": "chicken-shawarma-bowl.jpg",
-  "title": "Nasi ayam, Emado's Shawarma Embong Malang, Surabaya, 2025 (01)",
-  "author": "Bahnfrend",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nasi_ayam,_Emado%27s_Shawarma_Embong_Malang,_Surabaya,_2025_(01).jpg"
- },
- "chicken-shawarma-pita": {
-  "file": "chicken-shawarma-pita.jpg",
-  "title": "Chicken Shawarma Roll",
-  "author": "Sannidhishetty",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Roll.jpg"
- },
- "edamame-snack": {
-  "file": "edamame-snack.jpg",
-  "title": "Edamame in a tray",
-  "author": "Jiafei Slay Queen",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edamame_in_a_tray.jpg"
- },
- "egg-asparagus-salad": {
-  "file": "egg-asparagus-salad.jpg",
-  "title": "Salad of romaine lettuce, warm kipper herring and pickled asparagus, blue cheese, and hard-boiled eggs, with olive oil, vinegar, and black pepper - Massachusetts",
-  "author": "Daderot",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salad_of_romaine_lettuce,_warm_kipper_herring_and_pickled_asparagus,_blue_cheese,_and_hard-boiled_eggs,_with_olive_oil,_vinegar,_and_black_pepper_-_Massachusetts.jpg"
- },
- "egg-avocado-toast": {
-  "file": "egg-avocado-toast.jpg",
-  "title": "Fresh Avocado Toast with Egg",
-  "author": "Asramsey",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fresh_Avocado_Toast_with_Egg.jpg"
- },
- "falafel-style-chickpea-bowl": {
-  "file": "falafel-style-chickpea-bowl.jpg",
-  "title": "Liat Portal for Foodie Disorder - Hummus with spiced chickpeas",
-  "author": "HaJunkiyada",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Hummus_with_spiced_chickpeas.jpg"
- },
- "fish-tacos": {
-  "file": "fish-tacos.jpg",
-  "title": "001 Tacos de carnitas, carne asada y al pastor",
-  "author": "Larry Miller",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg"
- },
- "greek-salad-chickpeas": {
-  "file": "greek-salad-chickpeas.jpg",
-  "title": "Greek salad and Tzatziki",
-  "author": "Paasikivi",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greek_salad_and_Tzatziki.jpg"
- },
- "green-pea-mint-soup": {
-  "file": "green-pea-mint-soup.jpg",
-  "title": "Andersens Pea Soup",
-  "author": "Eric Polk",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andersens_Pea_Soup.jpg"
- },
- "guacamole-greens": {
-  "file": "guacamole-greens.jpg",
-  "title": "Cobb salad from Silver Diner",
-  "author": "Ser Amantio di Nicolao",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cobb_salad_from_Silver_Diner.jpg"
- },
- "minestrone": {
-  "file": "minestrone.jpg",
-  "title": "Minestrone soup",
-  "author": "Katrin Morenz from Aachen, Deutschland",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minestrone_soup.jpg"
- },
- "miso-soup-tofu": {
-  "file": "miso-soup-tofu.jpg",
-  "title": "Pholiota microspora miso soup 001",
-  "author": "Ocdp",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pholiota_microspora_miso_soup_001.jpg"
- },
- "portobello-steak-plate": {
-  "file": "portobello-steak-plate.jpg",
-  "title": "Portobello with goats' cheese, bacon and thym",
-  "author": "FotoosVanRobin",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portobello_with_goats%27_cheese,_bacon_and_thym.jpg"
- },
- "quinoa-tabbouleh": {
-  "file": "quinoa-tabbouleh.jpg",
-  "title": "Banh Mi Burger & Quinoa Tabbouleh (15839231859)",
-  "author": "Mack Male from Edmonton, AB, Canada",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banh_Mi_Burger_%26_Quinoa_Tabbouleh_(15839231859).jpg"
- },
- "roasted-chickpeas-snack": {
-  "file": "roasted-chickpeas-snack.jpg",
-  "title": "Leblebi",
-  "author": "Physicistjedi",
-  "license": "Public domain",
-  "licenseUrl": null,
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leblebi.jpg"
- },
- "salmon-poke-bowl": {
-  "file": "salmon-poke-bowl.jpg",
-  "title": "Salmon Poke",
-  "author": "Pokebros",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salmon_Poke.jpg"
- },
- "salmon-soba-bowl": {
-  "file": "salmon-soba-bowl.jpg",
-  "title": "Zaru Bento",
-  "author": "Godfrey Ong",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zaru_Bento.jpg"
- },
- "salmorejo": {
-  "file": "salmorejo.jpg",
-  "title": "Salmorejo cordouan",
-  "author": "P.Lechien",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salmorejo_cordouan.JPG"
- },
- "shakshuka": {
-  "file": "shakshuka.jpg",
-  "title": "Shakshuka by Calliopejen1",
-  "author": "Calliopejen1",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg"
- },
- "steak-chimichurri-bowl": {
-  "file": "steak-chimichurri-bowl.jpg",
-  "title": "Steak with Chimichurri Sauce (13316528445)",
-  "author": "Dominic Lockyer",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steak_with_Chimichurri_Sauce_(13316528445).jpg"
- },
- "summer-peach-burrata-salad": {
-  "file": "summer-peach-burrata-salad.jpg",
-  "title": "Mozzarella ball with Italian ham and peaches salad from Pizza Express Hong Kong",
-  "author": "Peachyeung316",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mozzarella_ball_with_Italian_ham_and_peaches_salad_from_Pizza_Express_Hong_Kong.jpg"
- },
- "tofu-poke-bowl": {
-  "file": "tofu-poke-bowl.jpg",
-  "title": "Fried Tofu Poke Bowl (S) with kimchi sauce - Kitokito",
-  "author": "Andy Li",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fried_Tofu_Poke_Bowl_(S)_with_kimchi_sauce_-_Kitokito.jpg"
- },
- "yogurt-berries-snack": {
-  "file": "yogurt-berries-snack.jpg",
-  "title": "Yogurt layers with fruit in tall personalized glasses raspberries blueberries strawberries in bowls on table (16380437271)",
-  "author": "Personal Creations",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yogurt_layers_with_fruit_in_tall_personalized_glasses_raspberries_blueberries_strawberries_in_bowls_on_table_(16380437271).jpg"
- },
- "zucchini-cream": {
-  "file": "zucchini-cream.jpg",
-  "title": "Zucchini soup",
-  "author": "Sb2s3",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zucchini_soup.JPG"
- }
+  "acai-style-smoothie-bowl": {
+    "file": "acai-style-smoothie-bowl.jpg",
+    "title": "Muesli for Breakfast, with BLUE milk",
+    "author": "David Blaikie",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/nikonvscanon/412416958"
+  },
+  "apple-cheese-snack": {
+    "file": "apple-cheese-snack.jpg",
+    "title": "fresh sliced green Granny Smith apples and cheese on wood cutting board",
+    "author": "Shari's Berries",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/sharisberries/17047772758"
+  },
+  "asian-chicken-crunch-salad": {
+    "file": "asian-chicken-crunch-salad.jpg",
+    "title": "Asian Chicken Salad",
+    "author": "Adam S",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/firsttubedotcom/2199514759"
+  },
+  "beef-bolognese": {
+    "file": "beef-bolognese.jpg",
+    "title": "Giorgio's Trattoria - Spaghetti Bolognese",
+    "author": "Elsie Hui",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/elsiehui/15401247156"
+  },
+  "beef-bulgogi-style-bowl": {
+    "file": "beef-bulgogi-style-bowl.jpg",
+    "title": "Korean Beef Bulgogi Rice Bowl (34817154336)",
+    "author": "A Healthier Michigan from Detroit, United States",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Korean_Beef_Bulgogi_Rice_Bowl_(34817154336).jpg"
+  },
+  "beef-chili": {
+    "file": "beef-chili.jpg",
+    "title": "Bowl of chili",
+    "author": "Carstor",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bowl_of_chili.jpg"
+  },
+  "beef-stir-fry": {
+    "file": "beef-stir-fry.jpg",
+    "title": "Beef and broccoli stir fry",
+    "author": "Joy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beef_and_broccoli_stir_fry.jpg"
+  },
+  "beet-goat-cheese-salad": {
+    "file": "beet-goat-cheese-salad.jpg",
+    "title": "Salad of grilled peach, beets, arugula, pine nuts, and goat cheese with a honey-vinaigrette reduction",
+    "author": "Naotake Murayama",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/naotakem/7666614708"
+  },
+  "black-bean-soup": {
+    "file": "black-bean-soup.jpg",
+    "title": "Creamy Tortilla Soup",
+    "author": "kae71463",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/75231152@N00/8362378037"
+  },
+  "black-bean-tacos": {
+    "file": "black-bean-tacos.jpg",
+    "title": "Vegetables and Black Bean Tacos (7212559656)",
+    "author": "Jennifer from Vancouver, Canada",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vegetables_and_Black_Bean_Tacos_(7212559656).jpg"
+  },
+  "breakfast-burrito": {
+    "file": "breakfast-burrito.jpg",
+    "title": "Breakfast Burrito Chez Mamou French Cafe & Bakery",
+    "author": "Steven Depolo",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/stevendepolo/14833770118"
+  },
+  "broad-beans-ham": {
+    "file": "broad-beans-ham.jpg",
+    "title": "broad bean pesto-4",
+    "author": "jules",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/stone-soup/8137728016"
+  },
+  "broccoli-crunch-salad": {
+    "file": "broccoli-crunch-salad.jpg",
+    "title": "raw broccoli salad5",
+    "author": "jules",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/stone-soup/5997114974"
+  },
+  "buffalo-chicken-salad": {
+    "file": "buffalo-chicken-salad.jpg",
+    "title": "141113 Oakland House -Buffalo Chicken Salad 1111",
+    "author": "P Maillet",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/pmailletblogs/15598943448"
+  },
+  "caprese-farro-salad": {
+    "file": "caprese-farro-salad.jpg",
+    "title": "Salad Caprese at Squeeze Marfa",
+    "author": "Sheila Scarborough",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/sheilascarborough/7462279120/"
+  },
+  "cauliflower-cream": {
+    "file": "cauliflower-cream.jpg",
+    "title": "Cream of Potato Soup",
+    "author": "Robert Judge",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/bobjudge/4124631741"
+  },
+  "cauliflower-curry-bowl": {
+    "file": "cauliflower-curry-bowl.jpg",
+    "title": "Curried cauliflower and chickpea stew",
+    "author": "Jim Reynolds from Cleveland, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curried_cauliflower_and_chickpea_stew.jpg"
+  },
+  "chicken-burrito-bowl": {
+    "file": "chicken-burrito-bowl.jpg",
+    "title": "Mi Pueblito El Centro - December 2022 - Sarah Stierch 05",
+    "author": "Missvain",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mi_Pueblito_El_Centro_-_December_2022_-_Sarah_Stierch_05.jpg"
+  },
+  "chicken-caesar-wrap": {
+    "file": "chicken-caesar-wrap.jpg",
+    "title": "Crispy Chicken Wrap (1)",
+    "author": "Hungry Dudes",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/twohungrydudes/5573152776/"
+  },
+  "chicken-fajitas-plate": {
+    "file": "chicken-fajitas-plate.jpg",
+    "title": "Chicken fajitas - La Hacienda - Sarah Stierch",
+    "author": "Missvain",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_fajitas_-_La_Hacienda_-_Sarah_Stierch.jpg"
+  },
+  "chicken-mushroom-cream": {
+    "file": "chicken-mushroom-cream.jpg",
+    "title": "Flickr preppybyday 4843102799--Chicken marsala",
+    "author": "Evan Joshua Swigart (TheCulinaryGeek) from Chicago, Illinois, USA; hometown of Ames, Iowa, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_preppybyday_4843102799--Chicken_marsala.jpg"
+  },
+  "chicken-noodle-soup": {
+    "file": "chicken-noodle-soup.jpg",
+    "title": "Creamy Chicken Noodle Soup",
+    "author": "kae71463",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/75231152@N00/5352118371"
+  },
+  "chicken-pasta-salad": {
+    "file": "chicken-pasta-salad.jpg",
+    "title": "Pasta Salad",
+    "author": "Cristiano Betta",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/cristiano_betta/2475892009"
+  },
+  "chicken-pesto-quinoa-bowl": {
+    "file": "chicken-pesto-quinoa-bowl.jpg",
+    "title": "Quinoa, Broccoli, and Feta Salad",
+    "author": "Rooey202",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/rooey/7352855628"
+  },
+  "chicken-plate-veg": {
+    "file": "chicken-plate-veg.jpg",
+    "title": "Mmm... mojo roast chicken",
+    "author": "jeffreyw",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/jeffreyww/19174480539"
+  },
+  "chicken-shawarma-bowl": {
+    "file": "chicken-shawarma-bowl.jpg",
+    "title": "Nasi ayam, Emado's Shawarma Embong Malang, Surabaya, 2025 (01)",
+    "author": "Bahnfrend",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nasi_ayam,_Emado%27s_Shawarma_Embong_Malang,_Surabaya,_2025_(01).jpg"
+  },
+  "chicken-shawarma-pita": {
+    "file": "chicken-shawarma-pita.jpg",
+    "title": "Chicken Shawarma Roll",
+    "author": "Sannidhishetty",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Roll.jpg"
+  },
+  "chicken-sweet-potato-power-bowl": {
+    "file": "chicken-sweet-potato-power-bowl.jpg",
+    "title": "South-West Chicken Salad",
+    "author": "Prayitno / Thank you for (9 millions +) views",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/prayitnophotography/16776892660"
+  },
+  "chicken-thigh-lemon-plate": {
+    "file": "chicken-thigh-lemon-plate.jpg",
+    "title": "Finished - rosemary roast chicken legs with kohlrabi, yellow carrots, onions, and garlic",
+    "author": "Naotake Murayama",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/naotakem/8574009864"
+  },
+  "chicken-tikka-bowl": {
+    "file": "chicken-tikka-bowl.jpg",
+    "title": "Chicken Tikka Masala KellySue",
+    "author": "Kelly Sue",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Tikka_Masala_KellySue.JPG"
+  },
+  "chickpea-cod-stew": {
+    "file": "chickpea-cod-stew.jpg",
+    "title": "Chickpea stew, cous cous, harissa, and huacatay pesto",
+    "author": "T.Tseng",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/68147320@N02/15514378590"
+  },
+  "chickpea-spinach-stew": {
+    "file": "chickpea-spinach-stew.jpg",
+    "title": "Quick Chickpea Stew with Swiss Chard and Tomatoes",
+    "author": "Rooey202",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/rooey/4919326955"
+  },
+  "chorizo-chickpea-bowl": {
+    "file": "chorizo-chickpea-bowl.jpg",
+    "title": "Plato de guiso de garbanzos con chorizo (gourmet)",
+    "author": "Horacio Cambeiro",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plato_de_guiso_de_garbanzos_con_chorizo_%28gourmet%29.jpg"
+  },
+  "cobb-salad": {
+    "file": "cobb-salad.jpg",
+    "title": "Cobb Salad",
+    "author": "Ted Kerwin",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/tedkerwin/4825218228"
+  },
+  "cod-pisto": {
+    "file": "cod-pisto.jpg",
+    "title": "Halibut Cheeks with Vegetable Curry",
+    "author": "kslee",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/leeks/5126785547"
+  },
+  "cottage-pancakes": {
+    "file": "cottage-pancakes.jpg",
+    "title": "Lemon chestnut ricotta pancakes, berries",
+    "author": "T.Tseng",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/68147320@N02/9862751965"
+  },
+  "cottage-pineapple": {
+    "file": "cottage-pineapple.jpg",
+    "title": "10. cottage cheese with blackberries & cashews",
+    "author": "jules",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/stone-soup/6902905454"
+  },
+  "edamame-snack": {
+    "file": "edamame-snack.jpg",
+    "title": "Edamame in a tray",
+    "author": "Jiafei Slay Queen",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edamame_in_a_tray.jpg"
+  },
+  "egg-asparagus-salad": {
+    "file": "egg-asparagus-salad.jpg",
+    "title": "Salad of romaine lettuce, warm kipper herring and pickled asparagus, blue cheese, and hard-boiled eggs, with olive oil, vinegar, and black pepper - Massachusetts",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salad_of_romaine_lettuce,_warm_kipper_herring_and_pickled_asparagus,_blue_cheese,_and_hard-boiled_eggs,_with_olive_oil,_vinegar,_and_black_pepper_-_Massachusetts.jpg"
+  },
+  "egg-avocado-toast": {
+    "file": "egg-avocado-toast.jpg",
+    "title": "Fresh Avocado Toast with Egg",
+    "author": "Asramsey",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fresh_Avocado_Toast_with_Egg.jpg"
+  },
+  "egg-fried-rice-bowl": {
+    "file": "egg-fried-rice-bowl.jpg",
+    "title": "TO Food Tour - Fantasy Fried Rice",
+    "author": "snowpea&bokchoi",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/bokchoi-snowpea/4330601137"
+  },
+  "egg-veg-snack": {
+    "file": "egg-veg-snack.jpg",
+    "title": "Hard boiled eggs",
+    "author": "Lisa Williams",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/pixellou/5923330134"
+  },
+  "eggplant-parmigiana-light": {
+    "file": "eggplant-parmigiana-light.jpg",
+    "title": "Tofu Parmigiana",
+    "author": "Scott Veg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/thrivingveg/11497330254"
+  },
+  "falafel-hummus-wrap": {
+    "file": "falafel-hummus-wrap.jpg",
+    "title": "A delicious falafel wrap in Vancouver, BC",
+    "author": "Jennifer",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/sweetonveg/8561341670"
+  },
+  "falafel-style-chickpea-bowl": {
+    "file": "falafel-style-chickpea-bowl.jpg",
+    "title": "Liat Portal for Foodie Disorder - Hummus with spiced chickpeas",
+    "author": "HaJunkiyada",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Hummus_with_spiced_chickpeas.jpg"
+  },
+  "fennel-orange-salad": {
+    "file": "fennel-orange-salad.jpg",
+    "title": "Salmon with oranges and fennel",
+    "author": "Khairil Zhafri",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/poppacket/4577528809"
+  },
+  "fish-tacos": {
+    "file": "fish-tacos.jpg",
+    "title": "Fish Tacos, Zocalos #mexican #food",
+    "author": "Ray Bouknight",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/raybouk/15737968131"
+  },
+  "gazpacho": {
+    "file": "gazpacho.jpg",
+    "title": "Gazpacho",
+    "author": "Scott Veg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/thrivingveg/9687541069"
+  },
+  "greek-lamb-bowl": {
+    "file": "greek-lamb-bowl.jpg",
+    "title": "Grilled lamb chops on a pilaf of brown rice and grains",
+    "author": "Naotake Murayama",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/naotakem/8475565780"
+  },
+  "greek-salad-chickpeas": {
+    "file": "greek-salad-chickpeas.jpg",
+    "title": "Greek salad and Tzatziki",
+    "author": "Paasikivi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Greek_salad_and_Tzatziki.jpg"
+  },
+  "greek-yogurt-granola-bowl": {
+    "file": "greek-yogurt-granola-bowl.jpg",
+    "title": "Granola, yogurt, fruit.",
+    "author": "Arnold Gatilao",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/arndog/16696981528"
+  },
+  "green-goddess-chicken-bowl": {
+    "file": "green-goddess-chicken-bowl.jpg",
+    "title": "Green Goddess Salad",
+    "author": "Noodles and Beef",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/ekigyuu/17871258319"
+  },
+  "green-pea-mint-soup": {
+    "file": "green-pea-mint-soup.jpg",
+    "title": "Andersens Pea Soup",
+    "author": "Eric Polk",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andersens_Pea_Soup.jpg"
+  },
+  "green-smoothie": {
+    "file": "green-smoothie.jpg",
+    "title": "morning green smoothie",
+    "author": "thedabblist",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/64636759@N07/11040165954"
+  },
+  "guacamole-greens": {
+    "file": "guacamole-greens.jpg",
+    "title": "Cobb salad from Silver Diner",
+    "author": "Ser Amantio di Nicolao",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cobb_salad_from_Silver_Diner.jpg"
+  },
+  "harvest-chicken-bowl": {
+    "file": "harvest-chicken-bowl.jpg",
+    "title": "Roast butternut squash, rocket and sugared pecans salad",
+    "author": "Elin B",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/beckmann/3256890386"
+  },
+  "hummus-crudites": {
+    "file": "hummus-crudites.jpg",
+    "title": "may10 004 crudite",
+    "author": "apium",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/apium/4673065525"
+  },
+  "kale-caesar-chicken": {
+    "file": "kale-caesar-chicken.jpg",
+    "title": "Wonderful Caesar salad",
+    "author": "Geoff Peters",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/gpeters/4465745783"
+  },
+  "lentil-bolognese": {
+    "file": "lentil-bolognese.jpg",
+    "title": "#Vegan Spaghetti Bolognese",
+    "author": "Stephan Mosel",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/moe/8636421655"
+  },
+  "lentil-chicken-stew": {
+    "file": "lentil-chicken-stew.jpg",
+    "title": "$2 lentil stew",
+    "author": "jules",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/stone-soup/4814875742"
+  },
+  "lentil-feta-salad": {
+    "file": "lentil-feta-salad.jpg",
+    "title": "Lentil Salad with Peas and Green Beans",
+    "author": "Rooey202",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/rooey/6087449978"
+  },
+  "lentil-roasted-veg-bowl": {
+    "file": "lentil-roasted-veg-bowl.jpg",
+    "title": "Salt baked carrot salad, roasted garlic, lentils, harissa",
+    "author": "T.Tseng",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/68147320@N02/9115384818"
+  },
+  "lentil-stew": {
+    "file": "lentil-stew.jpg",
+    "title": "Vegan lentils / Lentejas viudas",
+    "author": "Lablascovegmenu",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/lablasco/6678823259"
+  },
+  "mackerel-potato-salad": {
+    "file": "mackerel-potato-salad.jpg",
+    "title": "lemon-cured sardines, rye toast, house butter, radishes",
+    "author": "Sonny Abesamis",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/enerva/13813748743"
+  },
+  "mediterranean-cod-bowl": {
+    "file": "mediterranean-cod-bowl.jpg",
+    "title": "Cod tagine with preserved lemon, olives, fennel, sun dried tomatoes and couscous",
+    "author": "cheeseslave",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/ammichaels/8810076959/"
+  },
+  "mexican-bean-salad": {
+    "file": "mexican-bean-salad.jpg",
+    "title": "Bean salad",
+    "author": "Christine Rondeau",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/crondeau/7484011000"
+  },
+  "minestrone": {
+    "file": "minestrone.jpg",
+    "title": "Minestrone soup",
+    "author": "Katrin Morenz from Aachen, Deutschland",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minestrone_soup.jpg"
+  },
+  "miso-salmon-bowl": {
+    "file": "miso-salmon-bowl.jpg",
+    "title": "Salmon Poke Bowl (S) with Spicy mayo sauce - Kitokito",
+    "author": "Andy Li",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salmon_Poke_Bowl_%28S%29_with_Spicy_mayo_sauce_-_Kitokito.jpg"
+  },
+  "miso-soup-tofu": {
+    "file": "miso-soup-tofu.jpg",
+    "title": "Pholiota microspora miso soup 001",
+    "author": "Ocdp",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pholiota_microspora_miso_soup_001.jpg"
+  },
+  "muesli-bircher": {
+    "file": "muesli-bircher.jpg",
+    "title": "Muesli / Müsli",
+    "author": "Christian Schnettelker",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/manoftaste-de/14631458790"
+  },
+  "mushroom-barley-bowl": {
+    "file": "mushroom-barley-bowl.jpg",
+    "title": "inoteca soft polenta with roasted mushrooms, poached egg & parmigiano",
+    "author": "Krista",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/scaredykat/4289953284"
+  },
+  "mussels-tomato": {
+    "file": "mussels-tomato.jpg",
+    "title": "Mussels",
+    "author": "Peter Alfred Hess",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/peterhess/5827682604"
+  },
+  "nicoise-salad": {
+    "file": "nicoise-salad.jpg",
+    "title": "Salade nicoise",
+    "author": "Canterel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salade_nicoise.jpg"
+  },
+  "octopus-potato-salad": {
+    "file": "octopus-potato-salad.jpg",
+    "title": "NeptuneOyster Octopus Salad",
+    "author": "snowpea&bokchoi",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/bokchoi-snowpea/4557509925"
+  },
+  "overnight-oats-berries": {
+    "file": "overnight-oats-berries.jpg",
+    "title": "Oatmeal with Blueberries",
+    "author": "TheCulinaryGeek",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/preppybyday/5076894938"
+  },
+  "pasta-pesto-veg": {
+    "file": "pasta-pesto-veg.jpg",
+    "title": "penne with basil pesto, green beans, and potatoes",
+    "author": "Rachel Hathaway",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/rachelhathaway/6113031911"
+  },
+  "peanut-banana-oats": {
+    "file": "peanut-banana-oats.jpg",
+    "title": "Wholegrain Barley and Oat Banana Porridge with Brown Sugar and Date Compote",
+    "author": "insatiablemunch",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/insatiablemunchies/16608633972"
+  },
+  "pear-walnut-endive-salad": {
+    "file": "pear-walnut-endive-salad.jpg",
+    "title": "Pear salad at Red House, Renton, Wash.",
+    "author": "Tu",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/tuey/332375151"
+  },
+  "pork-apple-plate": {
+    "file": "pork-apple-plate.jpg",
+    "title": "baked pork chops with asparagus, apples",
+    "author": "Timothy Vollmer",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/sixteenmilesofstring/2181365061"
+  },
+  "pork-pineapple-bowl": {
+    "file": "pork-pineapple-bowl.jpg",
+    "title": "tropical pork pineapple kebabs",
+    "author": "kae71463",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/75231152@N00/7729338808"
+  },
+  "portobello-steak-plate": {
+    "file": "portobello-steak-plate.jpg",
+    "title": "Portobello with goats' cheese, bacon and thym",
+    "author": "FotoosVanRobin",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portobello_with_goats%27_cheese,_bacon_and_thym.jpg"
+  },
+  "prawn-garlic-rice": {
+    "file": "prawn-garlic-rice.jpg",
+    "title": "chile garlic shrimp",
+    "author": "Krista",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/scaredykat/2529028087"
+  },
+  "prawn-lettuce-wraps": {
+    "file": "prawn-lettuce-wraps.jpg",
+    "title": "Fresh spring roll, shrimp, bbq pork, rice noodle, lettuce, mint, mayo and peanut sauce",
+    "author": "T.Tseng",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/68147320@N02/14870401256"
+  },
+  "prawn-noodle-bowl": {
+    "file": "prawn-noodle-bowl.jpg",
+    "title": "King prawn udon noodles",
+    "author": "Ben Sutherland",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/bensutherland/6263671408"
+  },
+  "protein-smoothie": {
+    "file": "protein-smoothie.jpg",
+    "title": "Smoothies",
+    "author": "Gabriel Garcia Marengo",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/gabrielgm/14691266280"
+  },
+  "pumpkin-cream": {
+    "file": "pumpkin-cream.jpg",
+    "title": "Pumpkin Soup",
+    "author": "insatiablemunch",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/insatiablemunchies/14719094669"
+  },
+  "quinoa-tabbouleh": {
+    "file": "quinoa-tabbouleh.jpg",
+    "title": "Banh Mi Burger & Quinoa Tabbouleh (15839231859)",
+    "author": "Mack Male from Edmonton, AB, Canada",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banh_Mi_Burger_%26_Quinoa_Tabbouleh_(15839231859).jpg"
+  },
+  "rabbit-garlic": {
+    "file": "rabbit-garlic.jpg",
+    "title": "Conejo rustido al cava",
+    "author": "demi",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/vaionnoth/7557579908"
+  },
+  "red-lentil-dal": {
+    "file": "red-lentil-dal.jpg",
+    "title": "Red Lentil and colorful vegetable soup",
+    "author": "Rooey202",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/rooey/5255877895"
+  },
+  "rice-cake-pb-banana": {
+    "file": "rice-cake-pb-banana.jpg",
+    "title": "banana on a wheat tortilla wrap with fruit and nut mix and peanut butter",
+    "author": "Personal Creations",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/personalcreations/15093563857"
+  },
+  "ricotta-fig-toast": {
+    "file": "ricotta-fig-toast.jpg",
+    "title": "Baked goat cheese and figs 焼きイチジクとゴートチーズ",
+    "author": "Naotake Murayama",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/naotakem/21364757922"
+  },
+  "roasted-chickpeas-snack": {
+    "file": "roasted-chickpeas-snack.jpg",
+    "title": "Leblebi",
+    "author": "Physicistjedi",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leblebi.jpg"
+  },
+  "roasted-veg-couscous-salad": {
+    "file": "roasted-veg-couscous-salad.jpg",
+    "title": "Couscous Roasted Veggie Salad",
+    "author": "Scatteredmom",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/cookienotes/3997369768"
+  },
+  "salmon-asparagus-plate": {
+    "file": "salmon-asparagus-plate.jpg",
+    "title": "salmon with asparagus & dill mayo",
+    "author": "jules",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/stone-soup/15008361037"
+  },
+  "salmon-avocado-salad": {
+    "file": "salmon-avocado-salad.jpg",
+    "title": "Salmon avocado salad",
+    "author": "Christine Rondeau",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/crondeau/7967727282"
+  },
+  "salmon-poke-bowl": {
+    "file": "salmon-poke-bowl.jpg",
+    "title": "Salmon Poke",
+    "author": "Pokebros",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salmon_Poke.jpg"
+  },
+  "salmon-rye-open-sandwich": {
+    "file": "salmon-rye-open-sandwich.jpg",
+    "title": "Irish smoked salmon, cream cheese, tomato, onion, and capers on a homemade bagel.",
+    "author": "Jeremy Keith",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/adactio/16154209571"
+  },
+  "salmon-soba-bowl": {
+    "file": "salmon-soba-bowl.jpg",
+    "title": "Zaru Bento",
+    "author": "Godfrey Ong",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zaru_Bento.jpg"
+  },
+  "salmon-teriyaki-plate": {
+    "file": "salmon-teriyaki-plate.jpg",
+    "title": "B-Dama's Salmon Teriyaki Bowl. a.k.a. The anti-sisig. :)",
+    "author": "Arnold Gatilao",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/arndog/14954283259"
+  },
+  "salmorejo": {
+    "file": "salmorejo.jpg",
+    "title": "Salmorejo cordouan",
+    "author": "P.Lechien",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salmorejo_cordouan.JPG"
+  },
+  "scrambled-tofu": {
+    "file": "scrambled-tofu.jpg",
+    "title": "Tofu Scramble",
+    "author": "Dan4th Nicholas",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/dan4th/5699613615"
+  },
+  "sea-bass-plate": {
+    "file": "sea-bass-plate.jpg",
+    "title": "Sea Bass",
+    "author": "Ella Mullins",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/stincodiporco/2184258956"
+  },
+  "seafood-soup": {
+    "file": "seafood-soup.jpg",
+    "title": "Seafood Soup Tierra Mar in Liberia",
+    "author": "tommy chheng",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/tommychheng/16092379368"
+  },
+  "shakshuka": {
+    "file": "shakshuka.jpg",
+    "title": "Shakshuka by Calliopejen1",
+    "author": "Calliopejen1",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg"
+  },
+  "shrimp-avocado-salad": {
+    "file": "shrimp-avocado-salad.jpg",
+    "title": "spinach shrimp and avocado salad",
+    "author": "Amy Selleck",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/amyselleck/6036104368"
+  },
+  "shrimp-mango-bowl": {
+    "file": "shrimp-mango-bowl.jpg",
+    "title": "grilled brined shrimp with mango salsa",
+    "author": "46137",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/wolfworld/150720836"
+  },
+  "spanish-tomato-toast": {
+    "file": "spanish-tomato-toast.jpg",
+    "title": "Bruschetta",
+    "author": "Salvadonica Borgo del Chianti",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/salvadonica/9059307136"
+  },
+  "spinach-strawberry-salad": {
+    "file": "spinach-strawberry-salad.jpg",
+    "title": "Strawberry-Spinach Salad",
+    "author": "NatalieMaynor",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/nataliemaynor/146129544"
+  },
+  "squid-rice-plate": {
+    "file": "squid-rice-plate.jpg",
+    "title": "Grilled squid rings",
+    "author": "Praveen",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/praveenpn4u/6166558994"
+  },
+  "steak-chimichurri-bowl": {
+    "file": "steak-chimichurri-bowl.jpg",
+    "title": "Steak with Chimichurri Sauce (13316528445)",
+    "author": "Dominic Lockyer",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steak_with_Chimichurri_Sauce_(13316528445).jpg"
+  },
+  "stuffed-peppers": {
+    "file": "stuffed-peppers.jpg",
+    "title": "Stuffed Bell Peppers",
+    "author": "Global Reactions",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/lmlienau/216493713"
+  },
+  "summer-peach-burrata-salad": {
+    "file": "summer-peach-burrata-salad.jpg",
+    "title": "Mozzarella ball with Italian ham and peaches salad from Pizza Express Hong Kong",
+    "author": "Peachyeung316",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mozzarella_ball_with_Italian_ham_and_peaches_salad_from_Pizza_Express_Hong_Kong.jpg"
+  },
+  "sweet-potato-black-bean-bowl": {
+    "file": "sweet-potato-black-bean-bowl.jpg",
+    "title": "BURRITO BOWL // the little red house",
+    "author": "the little red house",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/sheenajibson/13071017625"
+  },
+  "tempeh-kale-salad": {
+    "file": "tempeh-kale-salad.jpg",
+    "title": "Kale salad",
+    "author": "Jessica Spengler",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/wordridden/8030060269"
+  },
+  "tempeh-peanut-bowl": {
+    "file": "tempeh-peanut-bowl.jpg",
+    "title": "Vegan Bun (With Spicy Tempeh and Curried Peanuts)",
+    "author": "Kari Sullivan",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/ilovemypit/2221246075"
+  },
+  "thai-beef-salad": {
+    "file": "thai-beef-salad.jpg",
+    "title": "Steak Salad",
+    "author": "Rool Paap",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/roolrool/4700651585"
+  },
+  "tofu-banh-mi": {
+    "file": "tofu-banh-mi.jpg",
+    "title": "Lemongrass sriracha tofu banh mi",
+    "author": "Andrea Nguyen",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/andrea_nguyen/16472841203"
+  },
+  "tofu-poke-bowl": {
+    "file": "tofu-poke-bowl.jpg",
+    "title": "Fried Tofu Poke Bowl (S) with kimchi sauce - Kitokito",
+    "author": "Andy Li",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fried_Tofu_Poke_Bowl_(S)_with_kimchi_sauce_-_Kitokito.jpg"
+  },
+  "tofu-teriyaki-bowl": {
+    "file": "tofu-teriyaki-bowl.jpg",
+    "title": "Vietnamese Rice Noodle Salad with Tofu",
+    "author": "tomatoes and friends",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/tomatoesandfriends/7242348804"
+  },
+  "tofu-veg-curry": {
+    "file": "tofu-veg-curry.jpg",
+    "title": "veggie red curry",
+    "author": "Karen",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/misbehave/6142483417"
+  },
+  "trail-mix": {
+    "file": "trail-mix.jpg",
+    "title": "Posh trail mix",
+    "author": "Ruth Hartnup",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/ruthanddave/2485963047"
+  },
+  "trout-almond-plate": {
+    "file": "trout-almond-plate.jpg",
+    "title": "Mountain Trout with Almonds at Easter Lunch",
+    "author": "Ralph Daily",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/ralphandjenny/2368348611"
+  },
+  "trout-beet-bowl": {
+    "file": "trout-beet-bowl.jpg",
+    "title": "Beet salad, new potatoes, smoked trout, komatsuna, 5-minute egg, mustard vinaigrette",
+    "author": "T.Tseng",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/68147320@N02/11247738414"
+  },
+  "tuna-avocado-wrap": {
+    "file": "tuna-avocado-wrap.jpg",
+    "title": "Lunchtime salad wrap",
+    "author": "Jessica Spengler",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/wordridden/1080528765"
+  },
+  "tuna-poke-bowl": {
+    "file": "tuna-poke-bowl.jpg",
+    "title": "Tuna Poke",
+    "author": "Sam Howzit",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/aloha75/7111585647"
+  },
+  "tuna-quinoa-salad": {
+    "file": "tuna-quinoa-salad.jpg",
+    "title": "Avocado and Tuna Salad",
+    "author": "The Marmot",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/38142119@N00/19588718359"
+  },
+  "tuna-steak-plate": {
+    "file": "tuna-steak-plate.jpg",
+    "title": "Seared Tuna",
+    "author": "hindyg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/hindyg/8711818151"
+  },
+  "turkey-meatball-bowl": {
+    "file": "turkey-meatball-bowl.jpg",
+    "title": "Turkey Meatballs with Fragrant Lemony Rice",
+    "author": "Foodista",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/foodista/17064684216"
+  },
+  "turkey-meatballs-tomato": {
+    "file": "turkey-meatballs-tomato.jpg",
+    "title": "Chipotle meatballs",
+    "author": "scott feldstein",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/scottfeldstein/239488447"
+  },
+  "turkey-pesto-sandwich": {
+    "file": "turkey-pesto-sandwich.jpg",
+    "title": "Turkey sandwich",
+    "author": "Nathan Borror",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/sketch22/3087579567"
+  },
+  "vegetable-chili": {
+    "file": "vegetable-chili.jpg",
+    "title": "Spicy Veggie Chili",
+    "author": "Scott Veg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/thrivingveg/8486074459"
+  },
+  "veggie-omelette": {
+    "file": "veggie-omelette.jpg",
+    "title": "Spanish omelette",
+    "author": "Rae Allen",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/raeallen/16602584388"
+  },
+  "veggie-pita": {
+    "file": "veggie-pita.jpg",
+    "title": "homemade falafel",
+    "author": "Stacy Spensley",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/notahipster/4873884885"
+  },
+  "watermelon-feta-salad": {
+    "file": "watermelon-feta-salad.jpg",
+    "title": "Watermelon and feta salad",
+    "author": "Fiona Henderson",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/fifikins/2250588188"
+  },
+  "white-bean-chorizo-stew": {
+    "file": "white-bean-chorizo-stew.jpg",
+    "title": "butter beans with chorizo & tomato",
+    "author": "jules",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/stone-soup/4726256067"
+  },
+  "white-bean-tuna-salad": {
+    "file": "white-bean-tuna-salad.jpg",
+    "title": "Tuna salad",
+    "author": "Jessica Spengler",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/wordridden/478683867"
+  },
+  "yogurt-berries-snack": {
+    "file": "yogurt-berries-snack.jpg",
+    "title": "Yogurt layers with fruit in tall personalized glasses raspberries blueberries strawberries in bowls on table (16380437271)",
+    "author": "Personal Creations",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yogurt_layers_with_fruit_in_tall_personalized_glasses_raspberries_blueberries_strawberries_in_bowls_on_table_(16380437271).jpg"
+  },
+  "zucchini-cream": {
+    "file": "zucchini-cream.jpg",
+    "title": "Zucchini soup",
+    "author": "Sb2s3",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zucchini_soup.JPG"
+  }
 }

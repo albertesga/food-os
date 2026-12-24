@@ -6,6 +6,7 @@
 pub mod dates;
 pub mod generate;
 pub mod model;
+pub mod recipe_week;
 pub mod summary;
 pub mod totals;
 pub mod variety;

@@ -238,7 +238,9 @@ pub fn first_run_import(conn: &rusqlite::Connection, datasets: &[&str]) -> AppRe
         .copied()
         .filter(|d| pending.contains(d))
         .collect();
-    let mut created = Vec::new();
+    // Se registran todos antes de empezar: mientras quede alguno pendiente hay un trabajo en curso y
+    // la interfaz sabe que los datos aún no están completos (también entre un dataset y el siguiente).
+    let mut jobs = Vec::new();
     for id in datasets {
         let d = bundled::find(id)?;
         let job = foods_repo::create_job(
@@ -252,7 +254,11 @@ pub fn first_run_import(conn: &rusqlite::Connection, datasets: &[&str]) -> AppRe
                 license_accepted: true,
             },
         )?;
-        created.push(job);
+        jobs.push((d, job));
+    }
+    let mut failure = None;
+    for (d, job) in &jobs {
+        let (d, job) = (*d, *job);
         let read = |sink: &mut import::Sink| {
             bundled::with_reader(d, |r| import::read(ImportFormat::UsdaFdcJson, r, sink))
         };
@@ -262,14 +268,25 @@ pub fn first_run_import(conn: &rusqlite::Connection, datasets: &[&str]) -> AppRe
                 rusqlite::params![e.to_string(), job],
             );
         }
-        // Lo que dejó un trabajo interrumpido de este mismo dataset también recibe el mapeo curado.
-        let earlier: Vec<i64> = conn
-            .prepare("SELECT id FROM food_import_job WHERE file_name = ?1")?
-            .query_map([d.file_name], |r| r.get(0))?
-            .collect::<Result<_, _>>()?;
-        crate::db::catalog_links::apply(conn, Some(&earlier))?;
+        // Un fallo al vincular no debe dejar los demás trabajos sin ejecutar («en curso» para siempre).
+        if let Err(e) = link_imported(conn, d.file_name) {
+            failure.get_or_insert(e);
+        }
     }
-    Ok(created)
+    match failure {
+        Some(e) => Err(e),
+        None => Ok(jobs.into_iter().map(|(_, job)| job).collect()),
+    }
+}
+
+/// Aplica el mapeo curado a lo importado de `file`, incluido lo que dejó un trabajo interrumpido.
+fn link_imported(conn: &rusqlite::Connection, file: &str) -> AppResult<()> {
+    let jobs: Vec<i64> = conn
+        .prepare("SELECT id FROM food_import_job WHERE file_name = ?1")?
+        .query_map([file], |r| r.get(0))?
+        .collect::<Result<_, _>>()?;
+    crate::db::catalog_links::apply(conn, Some(&jobs))?;
+    Ok(())
 }
 
 /// Último estado de los trabajos de un fichero incluido: (completado alguna vez, último fallo).

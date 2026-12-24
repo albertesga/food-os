@@ -7,7 +7,10 @@
    "fdcId": "168878",
    "conceptId": "white-rice",
    "role": "carbohydrate",
-   "nameEs": "Arroz blanco cocido"
+   "nameEs": "Arroz blanco cocido",
+   "relatedConceptIds": [
+    "brown-rice"
+   ]
   },
   {
    "key": "brown-rice-cooked",
@@ -15,14 +18,19 @@
    "fdcId": "169704",
    "conceptId": "brown-rice",
    "role": "carbohydrate",
-   "nameEs": "Arroz integral cocido"
+   "nameEs": "Arroz integral cocido",
+   "relatedConceptIds": [
+    "white-rice"
+   ]
   },
   {
    "key": "wild-rice-cooked",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "168897",
    "role": "carbohydrate",
-   "nameEs": "Arroz salvaje cocido"
+   "nameEs": "Arroz salvaje cocido",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "quinoa-cooked",
@@ -69,14 +77,22 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "170285",
    "role": "carbohydrate",
-   "nameEs": "Cebada perlada cocida"
+   "nameEs": "Cebada perlada cocida",
+   "origin": "plant",
+   "allergens": [
+    "gluten_cereals"
+   ]
   },
   {
    "key": "spelt-cooked",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "169746",
    "role": "carbohydrate",
-   "nameEs": "Espelta cocida"
+   "nameEs": "Espelta cocida",
+   "origin": "plant",
+   "allergens": [
+    "gluten_cereals"
+   ]
   },
   {
    "key": "pasta-cooked",
@@ -99,14 +115,26 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "168907",
    "role": "carbohydrate",
-   "nameEs": "Fideos soba cocidos"
+   "nameEs": "Fideos soba cocidos",
+   "origin": "plant",
+   "allergens": [
+    "gluten_cereals"
+   ],
+   "relatedConceptIds": [
+    "buckwheat"
+   ]
   },
   {
    "key": "rice-noodles-cooked",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "168914",
    "role": "carbohydrate",
-   "nameEs": "Fideos de arroz cocidos"
+   "nameEs": "Fideos de arroz cocidos",
+   "origin": "plant",
+   "allergens": [],
+   "relatedConceptIds": [
+    "white-rice"
+   ]
   },
   {
    "key": "rolled-oats",
@@ -122,7 +150,11 @@
    "fdcId": "172688",
    "conceptId": "wholegrain-bread",
    "role": "carbohydrate",
-   "nameEs": "Pan integral"
+   "nameEs": "Pan integral",
+   "relatedConceptIds": [
+    "wheat-bread"
+   ],
+   "brandDependent": true
   },
   {
    "key": "sourdough-bread",
@@ -130,7 +162,8 @@
    "fdcId": "172675",
    "conceptId": "wheat-bread",
    "role": "carbohydrate",
-   "nameEs": "Pan de masa madre"
+   "nameEs": "Pan de masa madre",
+   "brandDependent": true
   },
   {
    "key": "rye-bread",
@@ -138,14 +171,18 @@
    "fdcId": "172684",
    "conceptId": "rye-bread",
    "role": "carbohydrate",
-   "nameEs": "Pan de centeno"
+   "nameEs": "Pan de centeno",
+   "brandDependent": true
   },
   {
    "key": "pita-wholewheat",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "174916",
    "role": "carbohydrate",
-   "nameEs": "Pan de pita integral"
+   "nameEs": "Pan de pita integral",
+   "relatedConceptIds": [
+    "wheat-bread"
+   ]
   },
   {
    "key": "wheat-tortilla",
@@ -153,7 +190,8 @@
    "fdcId": "175037",
    "conceptId": "wheat-tortilla",
    "role": "carbohydrate",
-   "nameEs": "Tortilla de trigo"
+   "nameEs": "Tortilla de trigo",
+   "brandDependent": true
   },
   {
    "key": "corn-tortilla",
@@ -161,7 +199,11 @@
    "fdcId": "175036",
    "conceptId": "corn-tortilla",
    "role": "carbohydrate",
-   "nameEs": "Tortilla de maíz"
+   "nameEs": "Tortilla de maíz",
+   "relatedConceptIds": [
+    "sweet-corn"
+   ],
+   "brandDependent": true
   },
   {
    "key": "rice-cakes",
@@ -169,7 +211,11 @@
    "fdcId": "170250",
    "conceptId": "rice-cakes",
    "role": "carbohydrate",
-   "nameEs": "Tortitas de arroz"
+   "nameEs": "Tortitas de arroz",
+   "relatedConceptIds": [
+    "brown-rice",
+    "white-rice"
+   ]
   },
   {
    "key": "potato-boiled",
@@ -216,21 +262,32 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "171646",
    "role": "carbohydrate",
-   "nameEs": "Granola casera"
+   "nameEs": "Granola casera",
+   "relatedConceptIds": [
+    "rolled-oats",
+    "almonds",
+    "honey"
+   ]
   },
   {
    "key": "croutons",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "172751",
    "role": "carbohydrate",
-   "nameEs": "Picatostes"
+   "nameEs": "Picatostes",
+   "relatedConceptIds": [
+    "wheat-bread"
+   ]
   },
   {
    "key": "breadcrumbs",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "174928",
    "role": "carbohydrate",
-   "nameEs": "Pan rallado"
+   "nameEs": "Pan rallado",
+   "relatedConceptIds": [
+    "wheat-bread"
+   ]
   },
   {
    "key": "lentils-cooked",
@@ -277,7 +334,9 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "175200",
    "role": "legume_mixed",
-   "nameEs": "Alubias pintas cocidas"
+   "nameEs": "Alubias pintas cocidas",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "green-peas-cooked",
@@ -309,7 +368,15 @@
    "fdcId": "321358",
    "conceptId": "hummus",
    "role": "legume_mixed",
-   "nameEs": "Hummus"
+   "nameEs": "Hummus",
+   "relatedConceptIds": [
+    "chickpeas",
+    "sesame-seeds",
+    "tahini",
+    "garlic",
+    "lemon"
+   ],
+   "brandDependent": true
   },
   {
    "key": "chicken-breast-roasted",
@@ -317,7 +384,10 @@
    "fdcId": "171477",
    "conceptId": "chicken-breast",
    "role": "protein",
-   "nameEs": "Pechuga de pollo asada"
+   "nameEs": "Pechuga de pollo asada",
+   "relatedConceptIds": [
+    "chicken-thigh"
+   ]
   },
   {
    "key": "chicken-thigh-roasted",
@@ -325,14 +395,23 @@
    "fdcId": "172388",
    "conceptId": "chicken-thigh",
    "role": "protein",
-   "nameEs": "Muslo de pollo asado"
+   "nameEs": "Muslo de pollo asado",
+   "relatedConceptIds": [
+    "chicken-breast"
+   ]
   },
   {
    "key": "chicken-ground-cooked",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "171117",
    "role": "protein",
-   "nameEs": "Pollo picado cocinado"
+   "nameEs": "Pollo picado cocinado",
+   "origin": "meat",
+   "allergens": [],
+   "relatedConceptIds": [
+    "chicken-breast",
+    "chicken-thigh"
+   ]
   },
   {
    "key": "turkey-breast",
@@ -348,7 +427,10 @@
    "fdcId": "170633",
    "conceptId": "lean-beef",
    "role": "protein",
-   "nameEs": "Ternera magra asada"
+   "nameEs": "Ternera magra asada",
+   "relatedConceptIds": [
+    "beef-mince"
+   ]
   },
   {
    "key": "beef-mince-cooked",
@@ -356,7 +438,10 @@
    "fdcId": "171794",
    "conceptId": "beef-mince",
    "role": "protein",
-   "nameEs": "Carne picada de vacuno cocinada"
+   "nameEs": "Carne picada de vacuno cocinada",
+   "relatedConceptIds": [
+    "lean-beef"
+   ]
   },
   {
    "key": "pork-tenderloin-roasted",
@@ -387,7 +472,12 @@
    "sourceId": "usda-fdc-foundation",
    "fdcId": "746781",
    "role": "protein",
-   "nameEs": "Chorizo cocinado"
+   "nameEs": "Chorizo cocinado",
+   "relatedConceptIds": [
+    "pork-loin",
+    "bell-pepper",
+    "garlic"
+   ]
   },
   {
    "key": "salmon-cooked",
@@ -403,7 +493,10 @@
    "fdcId": "172006",
    "conceptId": "fresh-tuna",
    "role": "protein",
-   "nameEs": "Atún fresco a la plancha"
+   "nameEs": "Atún fresco a la plancha",
+   "relatedConceptIds": [
+    "canned-tuna"
+   ]
   },
   {
    "key": "canned-tuna",
@@ -411,7 +504,10 @@
    "fdcId": "334194",
    "conceptId": "canned-tuna",
    "role": "protein",
-   "nameEs": "Atún al natural escurrido"
+   "nameEs": "Atún al natural escurrido",
+   "relatedConceptIds": [
+    "fresh-tuna"
+   ]
   },
   {
    "key": "cod-cooked",
@@ -450,7 +546,11 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "173718",
    "role": "protein",
-   "nameEs": "Trucha cocinada"
+   "nameEs": "Trucha cocinada",
+   "origin": "fish_seafood",
+   "allergens": [
+    "fish"
+   ]
   },
   {
    "key": "prawns-cooked",
@@ -498,7 +598,10 @@
    "fdcId": "173424",
    "conceptId": "egg",
    "role": "protein",
-   "nameEs": "Huevo cocido"
+   "nameEs": "Huevo cocido",
+   "relatedConceptIds": [
+    "egg-white"
+   ]
   },
   {
    "key": "egg-poached",
@@ -506,7 +609,10 @@
    "fdcId": "172186",
    "conceptId": "egg",
    "role": "protein",
-   "nameEs": "Huevo poché"
+   "nameEs": "Huevo poché",
+   "relatedConceptIds": [
+    "egg-white"
+   ]
   },
   {
    "key": "egg-scrambled",
@@ -514,7 +620,10 @@
    "fdcId": "172187",
    "conceptId": "egg",
    "role": "protein",
-   "nameEs": "Huevo revuelto"
+   "nameEs": "Huevo revuelto",
+   "relatedConceptIds": [
+    "egg-white"
+   ]
   },
   {
    "key": "egg-raw",
@@ -522,7 +631,10 @@
    "fdcId": "748967",
    "conceptId": "egg",
    "role": "protein",
-   "nameEs": "Huevo"
+   "nameEs": "Huevo",
+   "relatedConceptIds": [
+    "egg-white"
+   ]
   },
   {
    "key": "egg-white",
@@ -530,7 +642,10 @@
    "fdcId": "747997",
    "conceptId": "egg-white",
    "role": "protein",
-   "nameEs": "Clara de huevo"
+   "nameEs": "Clara de huevo",
+   "relatedConceptIds": [
+    "egg"
+   ]
   },
   {
    "key": "tofu-firm",
@@ -554,7 +669,10 @@
    "fdcId": "330137",
    "conceptId": "greek-yogurt",
    "role": "protein",
-   "nameEs": "Yogur griego natural 0 %"
+   "nameEs": "Yogur griego natural 0 %",
+   "relatedConceptIds": [
+    "milk"
+   ]
   },
   {
    "key": "plain-yogurt",
@@ -562,7 +680,10 @@
    "fdcId": "2259793",
    "conceptId": "plain-yogurt",
    "role": "protein",
-   "nameEs": "Yogur natural"
+   "nameEs": "Yogur natural",
+   "relatedConceptIds": [
+    "milk"
+   ]
   },
   {
    "key": "cottage-cheese",
@@ -570,7 +691,10 @@
    "fdcId": "328841",
    "conceptId": "cottage-cheese",
    "role": "protein",
-   "nameEs": "Queso cottage"
+   "nameEs": "Queso cottage",
+   "relatedConceptIds": [
+    "milk"
+   ]
   },
   {
    "key": "ricotta",
@@ -578,21 +702,40 @@
    "fdcId": "170851",
    "conceptId": "cottage-cheese",
    "role": "protein",
-   "nameEs": "Ricotta"
+   "nameEs": "Ricotta",
+   "relatedConceptIds": [
+    "milk"
+   ]
   },
   {
    "key": "feta",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "173420",
    "role": "protein",
-   "nameEs": "Queso feta"
+   "nameEs": "Queso feta",
+   "origin": "dairy",
+   "allergens": [
+    "milk"
+   ],
+   "relatedConceptIds": [
+    "milk",
+    "fresh-cheese"
+   ]
   },
   {
    "key": "goat-cheese",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "173435",
    "role": "protein",
-   "nameEs": "Queso de cabra"
+   "nameEs": "Queso de cabra",
+   "origin": "dairy",
+   "allergens": [
+    "milk"
+   ],
+   "relatedConceptIds": [
+    "milk",
+    "fresh-cheese"
+   ]
   },
   {
    "key": "fresh-cheese",
@@ -600,7 +743,10 @@
    "fdcId": "2647442",
    "conceptId": "fresh-cheese",
    "role": "protein",
-   "nameEs": "Queso fresco"
+   "nameEs": "Queso fresco",
+   "relatedConceptIds": [
+    "milk"
+   ]
   },
   {
    "key": "mozzarella",
@@ -608,7 +754,10 @@
    "fdcId": "170845",
    "conceptId": "mozzarella",
    "role": "protein",
-   "nameEs": "Mozzarella"
+   "nameEs": "Mozzarella",
+   "relatedConceptIds": [
+    "milk"
+   ]
   },
   {
    "key": "parmesan",
@@ -616,14 +765,21 @@
    "fdcId": "170848",
    "conceptId": "cured-cheese",
    "role": "protein",
-   "nameEs": "Parmesano"
+   "nameEs": "Parmesano",
+   "relatedConceptIds": [
+    "milk"
+   ]
   },
   {
    "key": "cheddar",
    "sourceId": "usda-fdc-foundation",
    "fdcId": "328637",
+   "conceptId": "cured-cheese",
    "role": "protein",
-   "nameEs": "Queso cheddar"
+   "nameEs": "Queso cheddar",
+   "relatedConceptIds": [
+    "milk"
+   ]
   },
   {
    "key": "milk",
@@ -709,6 +865,7 @@
    "key": "crushed-tomato",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "170501",
+   "conceptId": "tomato",
    "role": "vegetable",
    "nameEs": "Tomate triturado"
   },
@@ -717,7 +874,10 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "168567",
    "role": "vegetable",
-   "nameEs": "Tomate seco"
+   "nameEs": "Tomate seco",
+   "relatedConceptIds": [
+    "tomato"
+   ]
   },
   {
    "key": "cucumber",
@@ -812,7 +972,12 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "170005",
    "role": "vegetable",
-   "nameEs": "Cebolleta"
+   "nameEs": "Cebolleta",
+   "origin": "plant",
+   "allergens": [],
+   "relatedConceptIds": [
+    "onion"
+   ]
   },
   {
    "key": "garlic",
@@ -843,12 +1008,18 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "168437",
    "role": "vegetable",
-   "nameEs": "Shiitake cocinado"
+   "nameEs": "Shiitake cocinado",
+   "origin": "plant",
+   "allergens": [],
+   "relatedConceptIds": [
+    "mushrooms"
+   ]
   },
   {
    "key": "portobello-grilled",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "169243",
+   "conceptId": "mushrooms",
    "role": "vegetable",
    "nameEs": "Portobello a la plancha"
   },
@@ -889,7 +1060,12 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "169977",
    "role": "vegetable",
-   "nameEs": "Lombarda"
+   "nameEs": "Lombarda",
+   "origin": "plant",
+   "allergens": [],
+   "relatedConceptIds": [
+    "cabbage"
+   ]
   },
   {
    "key": "asparagus-cooked",
@@ -968,119 +1144,177 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "170068",
    "role": "vegetable",
-   "nameEs": "Berros"
+   "nameEs": "Berros",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "endive",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "168412",
    "role": "vegetable",
-   "nameEs": "Endivia"
+   "nameEs": "Endivia",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "radish",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "169276",
    "role": "vegetable",
-   "nameEs": "Rábano"
+   "nameEs": "Rábano",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "fennel",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "169385",
    "role": "vegetable",
-   "nameEs": "Hinojo"
+   "nameEs": "Hinojo",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "brussels-sprouts-cooked",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "169971",
    "role": "vegetable",
-   "nameEs": "Coles de Bruselas"
+   "nameEs": "Coles de Bruselas",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "jalapeno",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "168576",
    "role": "vegetable",
-   "nameEs": "Jalapeño"
+   "nameEs": "Jalapeño",
+   "origin": "plant",
+   "allergens": [],
+   "relatedConceptIds": [
+    "bell-pepper"
+   ]
   },
   {
    "key": "pickles",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "168558",
    "role": "vegetable",
-   "nameEs": "Pepinillos"
+   "nameEs": "Pepinillos",
+   "relatedConceptIds": [
+    "cucumber"
+   ]
   },
   {
    "key": "sauerkraut",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "169279",
    "role": "vegetable",
-   "nameEs": "Chucrut"
+   "nameEs": "Chucrut",
+   "relatedConceptIds": [
+    "cabbage"
+   ]
   },
   {
    "key": "wakame",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "170496",
    "role": "vegetable",
-   "nameEs": "Alga wakame"
+   "nameEs": "Alga wakame",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "cilantro",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "169997",
    "role": "condiment",
-   "nameEs": "Cilantro fresco"
+   "nameEs": "Cilantro fresco",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "parsley",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "170416",
    "role": "condiment",
-   "nameEs": "Perejil fresco"
+   "nameEs": "Perejil fresco",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "mint",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "173475",
    "role": "condiment",
-   "nameEs": "Hierbabuena"
+   "nameEs": "Hierbabuena",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "basil",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "172232",
    "role": "condiment",
-   "nameEs": "Albahaca fresca"
+   "nameEs": "Albahaca fresca",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "ginger",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "169231",
    "role": "condiment",
-   "nameEs": "Jengibre fresco"
+   "nameEs": "Jengibre fresco",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "vegetable-broth",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "171583",
    "role": "other",
-   "nameEs": "Caldo de verduras"
+   "nameEs": "Caldo de verduras",
+   "relatedConceptIds": [
+    "onion",
+    "carrot",
+    "celery",
+    "leek",
+    "garlic",
+    "tomato"
+   ]
   },
   {
    "key": "chicken-broth",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "174536",
    "role": "other",
-   "nameEs": "Caldo de pollo"
+   "nameEs": "Caldo de pollo",
+   "relatedConceptIds": [
+    "chicken-breast",
+    "chicken-thigh",
+    "onion",
+    "carrot",
+    "celery",
+    "garlic"
+   ]
   },
   {
    "key": "fish-stock",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "172885",
    "role": "other",
-   "nameEs": "Fumet de pescado"
+   "nameEs": "Fumet de pescado",
+   "relatedConceptIds": [
+    "cod",
+    "hake",
+    "sea-bass",
+    "onion",
+    "carrot",
+    "celery",
+    "leek"
+   ]
   },
   {
    "key": "apple",
@@ -1143,7 +1377,9 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "167755",
    "role": "fruit",
-   "nameEs": "Frambuesas"
+   "nameEs": "Frambuesas",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "grapes",
@@ -1198,7 +1434,9 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "169134",
    "role": "fruit",
-   "nameEs": "Granada"
+   "nameEs": "Granada",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "dates",
@@ -1214,7 +1452,10 @@
    "fdcId": "2758980",
    "conceptId": "raisins",
    "role": "fruit",
-   "nameEs": "Pasas"
+   "nameEs": "Pasas",
+   "relatedConceptIds": [
+    "grapes"
+   ]
   },
   {
    "key": "dried-cranberries",
@@ -1228,7 +1469,11 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "173941",
    "role": "fruit",
-   "nameEs": "Orejones"
+   "nameEs": "Orejones",
+   "origin": "plant",
+   "allergens": [
+    "sulphites"
+   ]
   },
   {
    "key": "lemon-juice",
@@ -1243,7 +1488,9 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "168156",
    "role": "condiment",
-   "nameEs": "Zumo de lima"
+   "nameEs": "Zumo de lima",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "avocado",
@@ -1307,7 +1554,10 @@
    "fdcId": "172470",
    "conceptId": "peanut-butter",
    "role": "added_fat",
-   "nameEs": "Crema de cacahuete"
+   "nameEs": "Crema de cacahuete",
+   "relatedConceptIds": [
+    "peanuts"
+   ]
   },
   {
    "key": "chia-seeds",
@@ -1362,14 +1612,23 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "171016",
    "role": "added_fat",
-   "nameEs": "Aceite de sésamo"
+   "nameEs": "Aceite de sésamo",
+   "origin": "plant",
+   "allergens": [
+    "sesame"
+   ],
+   "relatedConceptIds": [
+    "sesame-seeds"
+   ]
   },
   {
    "key": "coconut-milk",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "170173",
    "role": "added_fat",
-   "nameEs": "Leche de coco"
+   "nameEs": "Leche de coco",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "butter",
@@ -1377,7 +1636,10 @@
    "fdcId": "789828",
    "conceptId": "butter",
    "role": "added_fat",
-   "nameEs": "Mantequilla"
+   "nameEs": "Mantequilla",
+   "relatedConceptIds": [
+    "milk"
+   ]
   },
   {
    "key": "olives",
@@ -1393,7 +1655,10 @@
    "fdcId": "168604",
    "conceptId": "tahini",
    "role": "added_fat",
-   "nameEs": "Tahini"
+   "nameEs": "Tahini",
+   "relatedConceptIds": [
+    "sesame-seeds"
+   ]
   },
   {
    "key": "mayonnaise",
@@ -1401,7 +1666,12 @@
    "fdcId": "2758986",
    "conceptId": "mayonnaise",
    "role": "added_fat",
-   "nameEs": "Mayonesa"
+   "nameEs": "Mayonesa",
+   "relatedConceptIds": [
+    "egg",
+    "egg-white"
+   ],
+   "brandDependent": true
   },
   {
    "key": "soy-sauce",
@@ -1424,28 +1694,50 @@
    "fdcId": "326698",
    "conceptId": "mustard",
    "role": "condiment",
-   "nameEs": "Mostaza"
+   "nameEs": "Mostaza",
+   "brandDependent": true
   },
   {
    "key": "balsamic",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "172241",
    "role": "condiment",
-   "nameEs": "Vinagre balsámico"
+   "nameEs": "Vinagre balsámico",
+   "origin": "plant",
+   "allergens": [
+    "sulphites"
+   ],
+   "relatedConceptIds": [
+    "grapes"
+   ]
   },
   {
    "key": "cider-vinegar",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "173469",
    "role": "condiment",
-   "nameEs": "Vinagre de manzana"
+   "nameEs": "Vinagre de manzana",
+   "origin": "plant",
+   "allergens": [
+    "sulphites"
+   ],
+   "relatedConceptIds": [
+    "apple"
+   ]
   },
   {
    "key": "red-wine-vinegar",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "172240",
    "role": "condiment",
-   "nameEs": "Vinagre de vino tinto"
+   "nameEs": "Vinagre de vino tinto",
+   "origin": "plant",
+   "allergens": [
+    "sulphites"
+   ],
+   "relatedConceptIds": [
+    "grapes"
+   ]
   },
   {
    "key": "honey",
@@ -1460,63 +1752,93 @@
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "169661",
    "role": "condiment",
-   "nameEs": "Sirope de arce"
+   "nameEs": "Sirope de arce",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "sriracha",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "171186",
    "role": "condiment",
-   "nameEs": "Salsa sriracha"
+   "nameEs": "Salsa sriracha",
+   "relatedConceptIds": [
+    "bell-pepper",
+    "garlic"
+   ]
   },
   {
    "key": "salsa",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "174524",
    "role": "condiment",
-   "nameEs": "Salsa de tomate picante (salsa)"
+   "nameEs": "Salsa de tomate picante (salsa)",
+   "relatedConceptIds": [
+    "tomato",
+    "onion",
+    "bell-pepper",
+    "garlic"
+   ]
   },
   {
    "key": "paprika",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "171329",
    "role": "condiment",
-   "nameEs": "Pimentón"
+   "nameEs": "Pimentón",
+   "origin": "plant",
+   "allergens": [],
+   "relatedConceptIds": [
+    "bell-pepper"
+   ]
   },
   {
    "key": "cumin",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "170923",
    "role": "condiment",
-   "nameEs": "Comino"
+   "nameEs": "Comino",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "curry-powder",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "170924",
    "role": "condiment",
-   "nameEs": "Curry en polvo"
+   "nameEs": "Curry en polvo",
+   "relatedConceptIds": [
+    "bell-pepper",
+    "mustard"
+   ]
   },
   {
    "key": "turmeric",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "172231",
    "role": "condiment",
-   "nameEs": "Cúrcuma"
+   "nameEs": "Cúrcuma",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "cocoa",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "169593",
    "role": "condiment",
-   "nameEs": "Cacao puro en polvo"
+   "nameEs": "Cacao puro en polvo",
+   "origin": "plant",
+   "allergens": []
   },
   {
    "key": "tomato-sauce",
    "sourceId": "usda-fdc-sr-legacy",
    "fdcId": "170054",
    "role": "condiment",
-   "nameEs": "Salsa de tomate natural"
+   "nameEs": "Salsa de tomate natural",
+   "relatedConceptIds": [
+    "tomato"
+   ]
   }
  ]
 }

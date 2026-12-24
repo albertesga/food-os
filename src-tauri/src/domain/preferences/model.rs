@@ -207,6 +207,9 @@ pub struct FoodFacts {
     pub id: String,
     pub name: String,
     pub concept_id: Option<String>,
+    /// Otros conceptos que lleva o de los que procede (`recipes::RecipeIngredientDef`).
+    #[serde(default)]
+    pub related: Vec<String>,
     pub category: Option<String>,
     pub food_group_id: Option<String>,
     pub brand: Option<String>,
@@ -221,6 +224,11 @@ pub struct FoodFacts {
 impl FoodFacts {
     fn is(&self, id: &str) -> bool {
         self.id == id || self.concept_id.as_deref() == Some(id)
+    }
+
+    /// Es ese alimento, lo lleva o procede de él. Para restricciones de salud o religiosas.
+    fn involves(&self, id: &str) -> bool {
+        self.is(id) || self.related.iter().any(|r| r == id)
     }
 }
 
@@ -310,7 +318,11 @@ fn eq_ci(a: &str, b: &str) -> bool {
 
 fn exclusion_matches(r: &ExclusionRule, f: &FoodFacts) -> bool {
     match r.scope {
-        ExclusionScope::Food => f.is(&r.value),
+        ExclusionScope::Food => match r.kind {
+            ExclusionKind::Medical | ExclusionKind::ReligiousEthical => f.involves(&r.value),
+            // Un gusto o una pausa se refieren al alimento, no a todo lo que lo lleva.
+            ExclusionKind::Personal | ExclusionKind::Temporary => f.is(&r.value),
+        },
         ExclusionScope::Category => f.category.as_deref() == Some(r.value.as_str()),
         ExclusionScope::FoodGroup => f.food_group_id.as_deref() == Some(r.value.as_str()),
         ExclusionScope::Brand => f.brand.as_deref().is_some_and(|b| eq_ci(b, &r.value)),
@@ -325,17 +337,19 @@ fn exclusion_matches(r: &ExclusionRule, f: &FoodFacts) -> bool {
     }
 }
 
-/// ¿Depende alguna restricción activa de los alérgenos u origen del registro?
+/// ¿Depende alguna restricción activa de saber qué lleva el registro? También la alergia a un
+/// alimento concreto: un registro sin revisar puede llevarlo sin decirlo.
 pub fn needs_verified_data(ctx: &PreferenceContext) -> bool {
     let r = &ctx.restrictions;
     !r.allergies.allergens.is_empty()
+        || !r.allergies.food_ids.is_empty()
         || !matches!(
             r.pattern.pattern,
             DietaryPattern::Omnivore | DietaryPattern::Other
         )
         || r.intolerances
             .iter()
-            .any(|i| i.strict && i.allergen.is_some())
+            .any(|i| i.strict && (i.allergen.is_some() || i.food_id.is_some()))
         || ctx.exclusions.iter().any(|e| {
             e.active_on(&ctx.today)
                 && matches!(e.scope, ExclusionScope::Allergen | ExclusionScope::Origin)
@@ -417,14 +431,16 @@ pub fn evaluate(f: &FoodFacts, ctx: &PreferenceContext) -> Verdict {
             });
         }
     }
-    for id in &r.allergies.food_ids {
-        if f.is(id) {
-            blocks.push(Block {
-                kind: BlockKind::Allergy,
-                message: format!("Alergia declarada a {}", f.name.to_lowercase()),
-            });
-            break;
-        }
+    if r.allergies.food_ids.iter().any(|id| f.is(id)) {
+        blocks.push(Block {
+            kind: BlockKind::Allergy,
+            message: format!("Alergia declarada a {}", f.name.to_lowercase()),
+        });
+    } else if r.allergies.food_ids.iter().any(|id| f.involves(id)) {
+        blocks.push(Block {
+            kind: BlockKind::Allergy,
+            message: "Lleva o puede llevar un alimento al que tienes alergia".into(),
+        });
     }
     if f.data_status == DataStatus::Unverified && needs_verified_data(ctx) {
         blocks.push(Block {
@@ -438,7 +454,7 @@ pub fn evaluate(f: &FoodFacts, ctx: &PreferenceContext) -> Verdict {
     let mut warnings = Vec::new();
     for it in &r.intolerances {
         let hit = it.allergen.is_some_and(|a| f.allergens.contains(&a))
-            || it.food_id.as_deref().is_some_and(|id| f.is(id));
+            || it.food_id.as_deref().is_some_and(|id| f.involves(id));
         if !hit {
             continue;
         }
@@ -534,6 +550,7 @@ pub(crate) mod tests {
             id: id.into(),
             name: id.into(),
             concept_id: None,
+            related: vec![],
             category: None,
             food_group_id: None,
             brand: None,
@@ -585,6 +602,34 @@ pub(crate) mod tests {
         assert_eq!(v.level, PreferenceLevel::Love);
         assert!(check_level_allowed(&f, &v, PreferenceLevel::Love).is_err());
         assert!(check_level_allowed(&f, &v, PreferenceLevel::Exclude).is_ok());
+    }
+
+    #[test]
+    fn lo_que_lleva_un_alimento_solo_cuenta_para_salud_o_religion() {
+        let mut paprika = facts("usda:paprika", Some(Origin::Plant), &[]);
+        paprika.related = vec!["bell-pepper".into()];
+        let mut c = ctx();
+        c.restrictions.allergies.food_ids = vec!["bell-pepper".into()];
+        let v = evaluate(&paprika, &c);
+        assert!(!v.allowed && v.allergy_blocked);
+
+        let rule = |kind| ExclusionRule {
+            id: None,
+            kind,
+            scope: ExclusionScope::Food,
+            value: "bell-pepper".into(),
+            ends_on: None,
+            note: None,
+        };
+        for (kind, blocked) in [
+            (ExclusionKind::Medical, true),
+            (ExclusionKind::ReligiousEthical, true),
+            (ExclusionKind::Personal, false),
+        ] {
+            let mut c = ctx();
+            c.exclusions = vec![rule(kind)];
+            assert_eq!(!evaluate(&paprika, &c).allowed, blocked, "{kind:?}");
+        }
     }
 
     #[test]

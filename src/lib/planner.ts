@@ -48,6 +48,8 @@ export interface EntryView {
   timeHhmm: string;
   mealId: number;
   mealName: string;
+  /** Receta de la biblioteca de la que se guardó la comida, si la hay. */
+  recipeId: string | null;
   mealVersionId: number;
   versionNo: number;
   latestVersionNo: number;

@@ -13,7 +13,7 @@ const purchase = (entryId: number, date: string, qty: number) => ({
 
 function item(p: Partial<ItemView> & Pick<ItemView, 'id' | 'label' | 'group'>): ItemView {
   return {
-    foodId: `syn:${p.id}`, measure: 'raw_edible', requiredQty: 450, manualQty: null, freeUnit: null, uses: 3,
+    foodId: `syn:${p.id}`, shortName: null, emoji: null, measure: 'raw_edible', requiredQty: 450, manualQty: null, freeUnit: null, uses: 3,
     useDetails: [purchase(1, '2026-12-14', 150), purchase(2, '2026-12-15', 180), purchase(3, '2026-12-18', 120)], warnings: [], status: 'need',
     purchasedQty: null, checked: false, removed: false, origin: 'plan', notes: null, pantry: { kind: 'quantity', qty: 200 },
     remaining: { needed: 450, fromPantry: 200, toBuy: 250, pantryNotApplied: false }, preferredUnit: null, displayQty: 250, displayUnit: 'g',
