@@ -1,3 +1,7 @@
+## Purpose
+
+Define cómo el usuario marca una receta como preferida o descartada y qué efecto tiene esa marca en Recetas y en la semana propuesta.
+
 ## ADDED Requirements
 
 ### Requirement: Decidir si una receta es preferida

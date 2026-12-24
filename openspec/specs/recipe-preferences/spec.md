@@ -2,7 +2,7 @@
 
 ## Purpose
 
-TBD - created by archiving change expand-healthy-recipes. Update Purpose after archive.
+Define cómo el usuario marca una receta como preferida o descartada y qué efecto tiene esa marca en Recetas y en la semana propuesta.
 
 ## Requirements
 
