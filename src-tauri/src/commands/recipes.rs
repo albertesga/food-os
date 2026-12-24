@@ -7,7 +7,7 @@ use crate::db::recipes_repo::{
     self, FocusIngredient, RecipeDetail, RecipeSummary, Recommendation, SaveRecipeInput,
 };
 use crate::domain::builder::MealDraft;
-use crate::domain::recipes::Substitution;
+use crate::domain::recipes::{RecipePreference, Substitution};
 use crate::error::{AppError, AppResult};
 
 const MAX_RECOMMENDATIONS: usize = 60;
@@ -71,6 +71,17 @@ pub async fn save_recipe_as_meal(
     check_id("recipeId", &input.recipe_id)?;
     check_subs(&input.substitutions)?;
     recipes_repo::save_as_meal(&mut lock(&state)?.db, input)
+}
+
+/// `preference`: `favorite`, `dislike` o nada para quitar la marca.
+#[tauri::command]
+pub async fn set_recipe_preference(
+    state: State<'_, AppState>,
+    id: String,
+    preference: Option<RecipePreference>,
+) -> AppResult<()> {
+    check_id("id", &id)?;
+    recipes_repo::set_preference(&lock(&state)?.db, &id, preference)
 }
 
 #[tauri::command]

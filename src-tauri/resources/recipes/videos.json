@@ -25,7 +25,8 @@
       "showsAnimalFoods": true,
       "recipes": [
         "chicken-thigh-lemon-plate",
-        "zucchini-cream"
+        "zucchini-cream",
+        "snack-zucchini-chips"
       ]
     },
     {
@@ -39,9 +40,9 @@
       "showsAnimalFoods": true,
       "recipes": [
         "cod-pisto",
-        "mediterranean-cod-bowl",
         "sea-bass-plate",
-        "fish-tacos"
+        "fish-tacos",
+        "hake-tomato-oven"
       ]
     },
     {
@@ -57,7 +58,9 @@
         "guacamole-greens",
         "black-bean-tacos",
         "tuna-avocado-wrap",
-        "egg-avocado-toast"
+        "egg-avocado-toast",
+        "snack-pepper-guacamole",
+        "toast-avocado-tomato"
       ],
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
     },
@@ -72,7 +75,7 @@
       "showsAnimalFoods": false,
       "recipes": [
         "tofu-teriyaki-bowl",
-        "tofu-poke-bowl"
+        "tofu-pumpkin-millet-bowl"
       ]
     },
     {
@@ -112,7 +115,10 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peach_Yogurt_Smoothie_Ages_6-18_English_Rd3_(52197024312).webm",
       "showsAnimalFoods": true,
       "recipes": [
-        "protein-smoothie"
+        "protein-smoothie",
+        "smoothie-strawberry-kefir",
+        "smoothie-blueberry-oat",
+        "snack-smoothie-peach-kefir"
       ]
     },
     {
@@ -128,7 +134,8 @@
         "salmorejo",
         "gazpacho",
         "spanish-tomato-toast",
-        "caprese-farro-salad"
+        "caprese-farro-salad",
+        "tomato-anchovy-olive-salad"
       ]
     },
     {
@@ -143,7 +150,9 @@
       "recipes": [
         "beef-stir-fry",
         "beef-bulgogi-style-bowl",
-        "thai-beef-salad"
+        "thai-beef-salad",
+        "cn-gai-lan-beef",
+        "beef-pepper-tacos"
       ],
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
     },
@@ -157,7 +166,8 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:How_To_Cook_Eggplant_In_Oven_-_The_Best_Stuffed_Eggplant.webm",
       "showsAnimalFoods": true,
       "recipes": [
-        "eggplant-parmigiana-light"
+        "eggplant-parmigiana-light",
+        "beef-eggplant-tomato"
       ],
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
     },
@@ -186,7 +196,8 @@
       "showsAnimalFoods": false,
       "recipes": [
         "hummus-crudites",
-        "falafel-style-chickpea-bowl"
+        "falafel-style-chickpea-bowl",
+        "snack-eggplant-dip"
       ]
     },
     {
@@ -201,7 +212,8 @@
       "recipes": [
         "chicken-mushroom-cream",
         "green-goddess-chicken-bowl",
-        "chicken-pesto-quinoa-bowl"
+        "chicken-pesto-quinoa-bowl",
+        "chicken-broccoli-tray"
       ],
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
@@ -219,10 +231,11 @@
         "chicken-fajitas-plate",
         "chicken-plate-veg",
         "kale-caesar-chicken",
-        "chicken-caesar-wrap",
         "chicken-pasta-salad",
         "buffalo-chicken-salad",
-        "asian-chicken-crunch-salad"
+        "asian-chicken-crunch-salad",
+        "chicken-yogurt-cucumber",
+        "peach-chicken-arugula-salad"
       ],
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     },
@@ -237,7 +250,9 @@
       "showsAnimalFoods": true,
       "recipes": [
         "veggie-omelette",
-        "mushroom-barley-bowl"
+        "mushroom-barley-bowl",
+        "mushroom-egg-toast",
+        "egg-mushroom-scramble"
       ],
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     },
@@ -266,7 +281,8 @@
       "recipes": [
         "pear-walnut-endive-salad",
         "beet-goat-cheese-salad",
-        "spinach-strawberry-salad"
+        "spinach-strawberry-salad",
+        "turkey-pear-spinach-salad"
       ],
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
     },
@@ -281,7 +297,9 @@
       "showsAnimalFoods": false,
       "recipes": [
         "green-smoothie",
-        "acai-style-smoothie-bowl"
+        "acai-style-smoothie-bowl",
+        "smoothie-pear-spinach",
+        "snack-smoothie-apple-celery"
       ],
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
     },
@@ -324,8 +342,9 @@
       "recipes": [
         "sweet-potato-black-bean-bowl",
         "harvest-chicken-bowl",
-        "chicken-sweet-potato-power-bowl",
-        "tempeh-kale-salad"
+        "tempeh-kale-salad",
+        "snack-sweet-potato-fries",
+        "chicken-corn-potato-bowl"
       ]
     }
   ]

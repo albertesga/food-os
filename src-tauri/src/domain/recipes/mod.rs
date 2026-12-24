@@ -6,6 +6,7 @@
 //! con los registros importados.
 pub mod advisor;
 pub mod affinity;
+pub mod similarity;
 
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
@@ -70,6 +71,31 @@ pub enum RecipeKind {
 pub enum Difficulty {
     Easy,
     Medium,
+}
+
+/// Lo que el usuario ha decidido sobre una receta. Sin marca = ninguna de las dos.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RecipePreference {
+    Favorite,
+    Dislike,
+}
+
+impl RecipePreference {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Favorite => "favorite",
+            Self::Dislike => "dislike",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<Self> {
+        match s {
+            "favorite" => Some(Self::Favorite),
+            "dislike" => Some(Self::Dislike),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -178,7 +204,7 @@ impl Catalog {
     }
 }
 
-pub const MIN_RECIPES: usize = 120;
+pub const MIN_RECIPES: usize = 550;
 /// Sitios de los que proceden las fotos: página con autor y licencia.
 const PHOTO_SITES: [&str; 2] = [
     "https://commons.wikimedia.org/",
@@ -388,6 +414,12 @@ mod tests {
         }
         let kinds: HashSet<_> = c.recipes.iter().map(|r| r.kind).collect();
         assert_eq!(kinds.len(), 7);
+        let names: HashSet<_> = c.recipes.iter().map(|r| r.name.to_lowercase()).collect();
+        assert_eq!(names.len(), c.recipes.len(), "nombres repetidos");
+        let light = [RecipeKind::Breakfast, RecipeKind::Snack];
+        let count = |f: &dyn Fn(&Recipe) -> bool| c.recipes.iter().filter(|r| f(r)).count();
+        assert!(count(&|r| light.contains(&r.kind)) >= 200);
+        assert!(count(&|r| r.tags.iter().any(|t| t == "súper-chino")) >= 60);
     }
 
     /// Los elaborados cuya composición depende de la marca se dejan sin datos a propósito: los
@@ -407,7 +439,7 @@ mod tests {
                 unknown.push(&d.key);
             }
         }
-        assert!(unknown.len() <= 17, "{unknown:?}");
+        assert!(unknown.len() <= 18, "{unknown:?}");
         assert_eq!(
             c.def("barley-cooked").allergens,
             vec![Allergen::GlutenCereals]

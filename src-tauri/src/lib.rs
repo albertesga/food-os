@@ -78,6 +78,7 @@ pub fn run() {
             commands::list_focus_ingredients,
             commands::set_focus_ingredients,
             commands::recommend_recipes,
+            commands::set_recipe_preference,
             commands::list_meal_tags,
             commands::get_meal,
             commands::duplicate_meal,

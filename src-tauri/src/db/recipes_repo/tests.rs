@@ -250,3 +250,64 @@ fn guardar_receta_crea_comida_con_preparacion() {
     assert!(m.instructions.as_deref().unwrap().starts_with("1. "));
     assert_eq!(m.version.draft.ingredients.len(), r.ingredients.len());
 }
+
+#[test]
+fn marcar_receta_preferida_o_descartada() {
+    let c = open_in_memory();
+    let mark = |id: &str| {
+        list(&c)
+            .unwrap()
+            .into_iter()
+            .find(|r| r.id == id)
+            .unwrap()
+            .preference
+    };
+    assert_eq!(mark("gazpacho"), None);
+    set_preference(&c, "gazpacho", Some(RecipePreference::Favorite)).unwrap();
+    assert_eq!(mark("gazpacho"), Some(RecipePreference::Favorite));
+    set_preference(&c, "gazpacho", Some(RecipePreference::Dislike)).unwrap();
+    assert_eq!(
+        detail(&c, "gazpacho", &[]).unwrap().preference,
+        Some(RecipePreference::Dislike)
+    );
+    set_preference(&c, "gazpacho", None).unwrap();
+    set_preference(&c, "gazpacho", None).unwrap();
+    assert_eq!(mark("gazpacho"), None);
+    assert!(set_preference(&c, "no-existe", Some(RecipePreference::Favorite)).is_err());
+    let foods: i64 = c
+        .query_row("SELECT COUNT(*) FROM food_preference", [], |r| r.get(0))
+        .unwrap();
+    assert_eq!(foods, 0);
+}
+
+#[test]
+fn comida_de_una_receta_retirada_usa_su_copia() {
+    let mut c = imported_copy();
+    let m = save_as_meal(
+        &mut c,
+        SaveRecipeInput {
+            recipe_id: "gazpacho".into(),
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    assert_eq!(m.recipe_id.as_deref(), Some("gazpacho"));
+    let other = save_as_meal(
+        &mut c,
+        SaveRecipeInput {
+            recipe_id: "lentil-stew".into(),
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    // El origen es inmutable: se simula una versión anterior insertando otro ID.
+    c.execute_batch("DROP TRIGGER meal_recipe_origin_no_update")
+        .unwrap();
+    c.execute(
+        "UPDATE meal_recipe_origin SET recipe_id = 'tofu-poke-bowl' WHERE meal_id = ?1",
+        [other.id],
+    )
+    .unwrap();
+    assert_eq!(meals_repo::recipe_id_of(&c, other.id).unwrap(), None);
+    assert_eq!(meals_repo::recipe_id_of(&c, m.id).unwrap(), m.recipe_id);
+}

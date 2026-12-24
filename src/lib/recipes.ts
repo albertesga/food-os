@@ -7,6 +7,8 @@ import type { Allergen, Origin, PreferenceLevel } from './types';
 
 export type RecipeKind = 'bowl' | 'salad' | 'warm_plate' | 'spoon' | 'wrap' | 'breakfast' | 'snack';
 export type Difficulty = 'easy' | 'medium';
+/** Marca del usuario sobre una receta; `null` = sin marcar. */
+export type RecipePreference = 'favorite' | 'dislike';
 
 export const RECIPE_KINDS: Record<RecipeKind, string> = {
   bowl: 'Bowls',
@@ -15,7 +17,7 @@ export const RECIPE_KINDS: Record<RecipeKind, string> = {
   spoon: 'Cuchara y sopas',
   wrap: 'Wraps y bocadillos',
   breakfast: 'Desayunos',
-  snack: 'Snacks',
+  snack: 'Meriendas',
 };
 
 export interface FitIssue { ingredient: string; message: string }
@@ -71,6 +73,7 @@ export interface RecipeSummary {
   photo: RecipePhoto | null;
   video: RecipeVideo | null;
   focusUses: string[];
+  preference: RecipePreference | null;
 }
 export interface Recipe {
   id: string;
@@ -118,6 +121,7 @@ export interface RecipeDetail {
   video: RecipeVideo | null;
   adaptations: RecipeAdaptation[];
   focusUses: string[];
+  preference: RecipePreference | null;
 }
 export interface Recommendation {
   recipe: RecipeSummary;
@@ -158,6 +162,7 @@ export const recipeApi = {
   get: (id: string, substitutions: Substitution[]) => invoke<RecipeDetail>('get_recipe', { id, substitutions }),
   builderDraft: (id: string, substitutions: Substitution[]) => invoke<MealDraft>('recipe_builder_draft', { id, substitutions }),
   saveAsMeal: (input: SaveRecipeInput) => invoke<MealDetail>('save_recipe_as_meal', { input }),
+  setPreference: (id: string, preference: RecipePreference | null) => invoke<void>('set_recipe_preference', { id, preference }),
   listFocus: () => invoke<FocusIngredient[]>('list_focus_ingredients'),
   setFocus: (conceptIds: string[]) => invoke<FocusIngredient[]>('set_focus_ingredients', { conceptIds }),
   planWeek: (date: string, replace: boolean, seed: number) =>

@@ -22,7 +22,7 @@ use crate::domain::planner::recipe_week::{
 use crate::domain::planner::{check_servings, dates, EntryOrigin};
 use crate::domain::preferences::hints::review_hint;
 use crate::domain::preferences::{evaluate, needs_verified_data, DataStatus, FoodFacts};
-use crate::domain::recipes::{catalog, Catalog};
+use crate::domain::recipes::{catalog, Catalog, RecipePreference};
 use crate::error::{AppError, AppResult};
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -134,6 +134,11 @@ fn usable(r: &RecipeSummary) -> bool {
     r.fit.suitable && r.fit.needs_review.is_empty() && r.per_serving.is_some()
 }
 
+/// El usuario no la quiere ver entre las propuestas.
+fn disliked(r: &RecipeSummary) -> bool {
+    r.preference == Some(RecipePreference::Dislike)
+}
+
 fn candidate(c: &Catalog, r: &RecipeSummary) -> AppResult<RecipeCandidate> {
     let n = r.per_serving.as_ref();
     Ok(RecipeCandidate {
@@ -145,6 +150,7 @@ fn candidate(c: &Catalog, r: &RecipeSummary) -> AppResult<RecipeCandidate> {
         affinity_pct: r.fit.affinity_pct.unwrap_or(0.0),
         main_protein: main_protein(c, &r.id)?,
         has_photo: r.photo.is_some(),
+        favorite: r.preference == Some(RecipePreference::Favorite),
     })
 }
 
@@ -153,7 +159,7 @@ fn candidates(conn: &Connection) -> AppResult<Vec<RecipeCandidate>> {
     let all = recipes_repo::list(conn)?;
     let out = all
         .iter()
-        .filter(|r| usable(r))
+        .filter(|r| usable(r) && !disliked(r))
         .map(|r| candidate(c, r))
         .collect::<AppResult<Vec<_>>>()?;
     if !out.is_empty() {
@@ -166,6 +172,8 @@ fn candidates(conn: &Connection) -> AppResult<Vec<RecipeCandidate>> {
         .any(|r| r.fit.blocks.is_empty() && !r.fit.needs_review.is_empty())
     {
         "Confirma antes los alérgenos de los ingredientes para poder proponerte recetas."
+    } else if all.iter().any(usable) {
+        "Has descartado todas las recetas que encajan. Recupera alguna en Recetas."
     } else {
         "Ninguna receta encaja con tus restricciones."
     };
@@ -336,7 +344,7 @@ pub fn recipe_options(
     };
     let mut out: Vec<(f64, RecipeOption)> = Vec::new();
     for r in recipes_repo::list(conn)? {
-        if !usable(&r) || !recipe_week::fits(slot.meal_type, r.kind) {
+        if !usable(&r) || disliked(&r) || !recipe_week::fits(slot.meal_type, r.kind) {
             continue;
         }
         let cand = candidate(c, &r)?;

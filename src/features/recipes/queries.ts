@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { plannerApi, plk } from '@/lib/planner';
-import { recipeApi, rk, type RecipeSummary, type Substitution } from '@/lib/recipes';
+import { recipeApi, rk, type RecipePreference, type RecipeSummary, type Substitution } from '@/lib/recipes';
 import { shk } from '@/lib/shopping';
 import { tk } from '@/lib/tracking';
 import { mk } from '@/lib/meals';
@@ -11,6 +11,15 @@ export function useRecipes() {
   const q = useQuery({ queryKey: rk.list, queryFn: recipeApi.list });
   const byId = useMemo(() => new Map<string, RecipeSummary>((q.data ?? []).map((r) => [r.id, r])), [q.data]);
   return { ...q, byId };
+}
+
+/** Marca una receta como preferida o descartada (`null` quita la marca). */
+export function useRecipePreference(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (preference: RecipePreference | null) => recipeApi.setPreference(id, preference),
+    onSuccess: () => qc.invalidateQueries({ queryKey: rk.all }),
+  });
 }
 
 /** Tras cambiar el plan o registrar una comida: refresca plan, seguimiento, compra y comidas. */

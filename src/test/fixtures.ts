@@ -53,7 +53,7 @@ export const recipeFit = (pct: number | null, blocks: RecipeFit['blocks'] = []):
 export const recipeSummary = (id: string, name: string, extra: Partial<RecipeSummary> = {}): RecipeSummary => ({
   id, name, kind: 'bowl', format: 'warm_bowl', minutes: 25, difficulty: 'easy', tags: ['test'], ingredientNames: ['Sintético A', 'Sintético B'],
   plate: [{ name: 'Patata', role: 'carbohydrate', grams: 150 }, { name: 'Pollo', role: 'protein', grams: 120 }], fit: recipeFit(50),
-  perServing: { energyKcal: 512.4, proteinG: 40.2, carbohydrateG: 50, fatG: 12, fiberG: 6 }, missingSources: [], photo: null, video: null, focusUses: [], ...extra,
+  perServing: { energyKcal: 512.4, proteinG: 40.2, carbohydrateG: 50, fatG: 12, fiberG: 6 }, missingSources: [], photo: null, video: null, focusUses: [], preference: null, ...extra,
 });
 /** Ficha sintética; con sustituciones, la patata pasa a quinoa. */
 export const recipeDetail = (subs: unknown[] = []): RecipeDetail => ({
@@ -69,4 +69,5 @@ export const recipeDetail = (subs: unknown[] = []): RecipeDetail => ({
   fit: recipeFit(78.4), evaluation: null, missingSources: [], photo: null, video: null,
   adaptations: [{ position: 0, fromName: 'Patata', toConceptId: 'quinoa', toName: 'Quinoa', grams: 150, toFoodId: 'usda-fdc-sr-legacy:168917' }],
   focusUses: ['Pechuga de pollo'],
+  preference: null,
 });
