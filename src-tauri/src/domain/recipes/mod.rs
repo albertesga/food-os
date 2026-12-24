@@ -446,6 +446,70 @@ mod tests {
         assert!(validate(&bad).is_err());
     }
 
+    /// Duración en segundos según la cabecera `mvhd` (versión 0) de un MP4.
+    fn mp4_seconds(bytes: &[u8]) -> f64 {
+        let at = bytes.windows(4).position(|w| w == b"mvhd").expect("mvhd") + 4;
+        assert_eq!(bytes[at], 0, "mvhd de versión distinta de 0");
+        let u32_at = |o: usize| u32::from_be_bytes(bytes[at + o..at + o + 4].try_into().unwrap());
+        f64::from(u32_at(16)) / f64::from(u32_at(12))
+    }
+
+    #[test]
+    fn videos_incluidos_breves_y_sin_recetas_repetidas() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../public/recipe-videos");
+        let credits = std::fs::read_to_string(dir.join("ATTRIBUTION.md")).unwrap();
+        let file: VideosFile = serde_json::from_str(VIDEOS_JSON).unwrap();
+        let mut recipes = HashSet::new();
+        for e in &file.videos {
+            let v = &e.video;
+            let mp4 =
+                std::fs::read(dir.join(&v.file)).unwrap_or_else(|_| panic!("falta {}", v.file));
+            assert!(mp4_seconds(&mp4) < 60.0, "{} dura 60 s o más", v.file);
+            assert!(dir.join(&v.poster).is_file(), "falta {}", v.poster);
+            assert!(
+                !v.author.trim().is_empty() && !v.license.trim().is_empty(),
+                "{}",
+                v.id
+            );
+            assert!(credits.contains(&v.source_url), "{} sin crédito", v.id);
+            assert!(!e.recipes.is_empty(), "{} sin recetas", v.id);
+            for r in &e.recipes {
+                assert!(recipes.insert(r), "{r} tiene más de un vídeo");
+            }
+        }
+    }
+
+    /// `showsAnimalFoods` marca los vídeos en los que se ve carne, pescado, huevo o lácteos.
+    #[test]
+    fn recetas_vegetales_sin_videos_con_alimentos_animales() {
+        let conn = crate::db::open_in_memory();
+        let c = catalog().unwrap();
+        let has_animal = |recipe: &str| {
+            c.recipe(recipe).unwrap().ingredients.iter().any(|i| {
+                let d = c.def(&i.key);
+                let concept_origin = d.concept_id.as_ref().and_then(|cid| {
+                    conn.query_row("SELECT origin FROM food WHERE id = ?1", [cid], |r| {
+                        r.get::<_, Option<String>>(0)
+                    })
+                    .unwrap()
+                });
+                d.origin.is_some_and(|o| o != Origin::Plant)
+                    || concept_origin.is_some_and(|o| o != "plant")
+            })
+        };
+        assert!(has_animal("chicken-plate-veg") && !has_animal("black-bean-tacos"));
+        let file: serde_json::Value = serde_json::from_str(VIDEOS_JSON).unwrap();
+        for v in file["videos"].as_array().unwrap() {
+            let shows = v["showsAnimalFoods"]
+                .as_bool()
+                .unwrap_or_else(|| panic!("{} sin showsAnimalFoods", v["id"]));
+            for r in v["recipes"].as_array().unwrap() {
+                let r = r.as_str().unwrap();
+                assert!(!shows || has_animal(r), "{r} es vegetal y {} no", v["id"]);
+            }
+        }
+    }
+
     #[test]
     fn borrador_conserva_cantidades_y_roles() {
         let c = catalog().unwrap();

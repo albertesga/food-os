@@ -12,7 +12,7 @@ Tu semana de comidas, sin pensarla: eliges un objetivo, un botón crea la semana
 
 Las herramientas avanzadas (constructor de platos, generador, planificador, despensa y precios, cocina por lotes, base de alimentos, informes, copias de seguridad) están en **Más**.
 
-Estado: fases 1 a 10 implementadas (detalle en [docs/product/](docs/product/)). Todo funciona sin conexión: fotos y vídeos van dentro de la app, con su autor y licencia en `public/recipe-photos/ATTRIBUTION.md` y `public/recipe-videos/ATTRIBUTION.md`.
+Estado: fases 1 a 10 implementadas (detalle en [docs/product/](docs/product/)). Todo funciona sin conexión: fotos (138 recetas) y vídeos de técnica (22, en 52 recetas) van dentro de la app, con su autor y licencia en `public/recipe-photos/ATTRIBUTION.md` y `public/recipe-videos/ATTRIBUTION.md`.
 
 ## Instalar en macOS (sin programar)
 

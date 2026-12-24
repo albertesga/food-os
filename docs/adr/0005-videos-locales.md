@@ -12,7 +12,8 @@ El rediseño `simplify-happy-path` pide vídeos embebidos en las recetas. FOOD O
 1. **Vídeos incluidos en la app, no incrustados desde internet.** MP4 H.264 sin audio, 640×360, recortados a menos de un minuto, en `public/recipe-videos/` con su fotograma de portada. Solo licencias que permiten redistribuir y adaptar (dominio público, CC0, CC BY, CC BY-SA), con autor, licencia y página de origen en `videos.json`, en la ficha y en `ATTRIBUTION.md`.
 2. **Reproducción desde un `blob:`.** El componente pide el fichero entero con `fetch` al propio origen y reproduce el `blob:`. WebKit pide los vídeos por rangos y el protocolo de recursos de Tauri no garantiza responderlos.
 3. **CSP mínima.** Se añade `'self'` a `connect-src` (leer el fichero empaquetado) y `media-src 'self' blob:`. Ningún host remoto.
-4. Cada vídeo se presenta como «técnica parecida», nunca como la elaboración exacta de la receta.
+4. Cada vídeo se presenta como «técnica parecida», nunca como la elaboración exacta de la receta. `showsAnimalFoods` en `videos.json` marca los que enseñan carne, pescado, huevo o lácteos: no se asocian a recetas sin alimentos animales (lo comprueba una prueba).
+5. **Descarga de originales**: Wikimedia Commons, de uno en uno y con un contacto en el `User-Agent` (la URL del repositorio, autorizada por Tito el 2026-12-23), como pide su política de robots.
 
 ## Alternativas descartadas
 
@@ -22,6 +23,6 @@ El rediseño `simplify-happy-path` pide vídeos embebidos en las recetas. FOOD O
 ## Consecuencias
 
 - (+) Funcionan sin conexión y sin rastreo de terceros.
-- (−) Cada vídeo suma entre 0,5 y 1,5 MB al instalador.
+- (−) Cada vídeo suma entre 0,5 y 2 MB al instalador (unos 24 MB en total con `add-more-recipe-videos`).
 - (−) La oferta con licencia libre es limitada: no todas las recetas tienen vídeo, y algunos llevan rótulos en inglés.
 - Pendiente: comprobar la reproducción en WKWebView (macOS) con el instalador. En la ventana de prueba de Linux se usa WebKitGTK.
